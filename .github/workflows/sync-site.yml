@@ -1,0 +1,54 @@
+name: Sync the site
+
+# The profile page is a copy of the public site of Aiwa (theodoreyong9/Aiwa_public, folder site/): this keeps it up to date by itself.
+# Every half hour (and by hand) the pages of the site are copied over the ones of Profile/. Only these pages and their pictures are
+# replaced: never aiwa.json, the avatar, the scenarios or anything else of the profile. What was changed by hand in these pages is replaced too.
+
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: sync-site
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: theodoreyong9/Aiwa_public
+          ref: main
+          path: source
+      - name: Copy the pages of the site
+        run: |
+          set -euo pipefail
+          for page in index product architecture research portage; do
+            [ -f "source/site/$page.html" ] && cp "source/site/$page.html" "Profile/$page.html"
+          done
+          for folder in faces aiwa-design; do
+            [ -d "source/site/$folder" ] && rsync -a "source/site/$folder/" "Profile/$folder/"
+          done
+          [ -f source/site/aiwa-head.credit.txt ] && cp source/site/aiwa-head.credit.txt Profile/aiwa-head.credit.txt || true
+          rm -rf source
+      - name: Commit what changed, and publish it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git add Profile
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Profile page: as the site of Aiwa now stands"
+          git push origin HEAD:main
+          # a push made with this token starts no other workflow: the two that publish the page are started here
+          gh workflow run pages.yml --ref main
+          gh workflow run profile-release.yml --ref main
