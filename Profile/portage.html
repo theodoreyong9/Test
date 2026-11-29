@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Talk with Aiwa</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<style>
+:root{--ground:#05040a;--text:#f4efe6;--dim:#9a90ad;--pink:#f47bcb;--violet:#8b50d8;--cyan:#55d9ed;--line:#2c2347;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--ground);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{display:flex;flex-direction:column;min-height:100dvh;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);background:radial-gradient(120% 70% at 50% 0%,#150c26 0%,var(--ground) 60%)}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+header{display:flex;justify-content:center;align-items:center;padding:14px 0 0}
+header #who{font-size:13px;letter-spacing:.22em}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;width:100%;max-width:560px;margin:0 auto;text-align:center}
+.orb{width:min(88vw,44vh);aspect-ratio:1;position:relative;display:grid;place-items:center}
+.orb .halo{position:absolute;inset:-22%;border-radius:50%;background:radial-gradient(circle,rgba(244,123,203,.38),rgba(139,80,216,.22) 45%,transparent 70%);filter:blur(18px);animation:breathe 5s ease-in-out infinite}
+.orb svg{position:relative;width:100%;height:100%;overflow:visible}
+.orb canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.orb.head{width:min(94vw,56vh);aspect-ratio:1/1.18}
+.orb.head .halo{inset:0;background:radial-gradient(circle,rgba(255,224,184,.26),rgba(139,80,216,.16) 48%,transparent 70%)}
+.rib{fill:none;stroke:url(#rib);stroke-width:5;stroke-linecap:round;opacity:.85;animation:drift 7s ease-in-out infinite}
+.rib.b{animation-duration:9s;animation-delay:-3s;opacity:.6}
+.orb.talk .halo{animation-duration:1.1s}
+.orb.talk .rib{animation-duration:2.4s}
+.orb.think .halo{animation-duration:2s;filter:blur(14px) hue-rotate(40deg)}
+@keyframes breathe{50%{transform:scale(1.12);opacity:.8}}
+@keyframes drift{50%{transform:translateX(14px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.say{font-size:clamp(20px,5vw,26px);line-height:1.35;min-height:3.9em;max-width:30ch;font-family:Georgia,"Times New Roman",serif;font-style:italic}
+.you{color:var(--dim);font-size:15px;min-height:1.4em;max-width:40ch}
+#gate{display:flex;flex-direction:column;align-items:center;gap:14px}
+#gate p{margin:0;color:#c9c1d8;max-width:38ch;line-height:1.6}
+form{display:flex;gap:8px;width:100%}
+input{flex:1;min-width:0;height:52px;border-radius:14px;border:1px solid var(--line);background:#0d0a16;color:var(--text);font-size:16px;padding:0 16px}
+input:focus{outline:2px solid var(--pink);outline-offset:1px}
+button{height:52px;min-width:52px;border-radius:14px;border:1px solid var(--line);background:#0d0a16;color:var(--text);font:600 14px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:0 16px;cursor:pointer}
+button.main{background:var(--pink);border-color:var(--pink);color:#1a0b16}
+button:disabled{opacity:.45;cursor:default}
+button.on{border-color:var(--pink);color:var(--pink)}
+#extras a,#extras button{padding:9px 16px;border-radius:99px;border:1px solid rgba(244,239,230,.25);background:rgba(17,15,31,.6);color:#F4EFE6;font:inherit;font-size:14px;text-decoration:none;cursor:pointer}
+.bar{display:flex;gap:10px;width:100%;align-items:center;flex-wrap:wrap}
+#left{margin-left:auto}
+footer{padding:14px 0 18px;text-align:center;color:var(--dim);font-size:12px;line-height:1.55;max-width:56ch;margin:0 auto}
+footer a{color:var(--text)}
+.bigmic{width:68px;height:68px;min-width:68px;border-radius:50%;padding:0;display:grid;place-items:center;border:0;background:linear-gradient(135deg,var(--violet),var(--pink));box-shadow:0 8px 30px rgba(139,80,216,.45)}
+.bigmic svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bigmic.on{box-shadow:0 0 0 6px rgba(244,123,203,.28),0 8px 30px rgba(244,123,203,.55)}
+.dock{display:flex;align-items:center;justify-content:center;gap:18px;width:100%}
+.more{height:40px;min-width:40px;border-radius:50%;padding:0;font-size:18px;line-height:1}
+#drawer{width:100%;display:flex;flex-direction:column;gap:12px;padding:12px;border:1px solid var(--line);border-radius:20px;background:rgba(17,15,31,.72)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><span class="mono" id="who"></span></header>
+<main>
+  <div class="orb" id="orb" aria-hidden="true">
+    <div class="halo"></div>
+    <canvas id="head" hidden></canvas>
+    <svg id="orbsvg" viewBox="0 0 400 400"><defs>
+      <radialGradient id="body" cx="38%" cy="32%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".18" stop-color="#f9a8da"/><stop offset=".55" stop-color="#8b50d8"/><stop offset="1" stop-color="#2b6f9a"/></radialGradient>
+      <linearGradient id="rib" x1="0" x2="1"><stop offset="0" stop-color="#f47bcb"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#55d9ed"/></linearGradient>
+      <clipPath id="clip"><circle cx="200" cy="200" r="150"/></clipPath></defs>
+      <circle cx="200" cy="200" r="150" fill="url(#body)"/>
+      <g clip-path="url(#clip)"><path class="rib" d="M40 190 C 100 120, 150 260, 200 190 S 300 120, 360 200"/><path class="rib b" d="M40 230 C 110 290, 160 170, 220 235 S 310 290, 360 225"/></g>
+      <circle cx="200" cy="200" r="150" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>
+      <ellipse cx="150" cy="130" rx="40" ry="22" fill="#fff" opacity=".4" transform="rotate(-24 150 130)"/></svg>
+  </div>
+  <div id="gate">
+    <p id="gatetext">Loading…</p>
+    <button class="main" id="go" type="button" hidden>Start</button>
+  </div>
+  <div id="talk" hidden style="width:100%;display:flex;flex-direction:column;align-items:center;gap:14px">
+    <div class="you" id="you"></div>
+    <div class="say" id="say"></div>
+    <div class="dock">
+      <button type="button" class="bigmic" id="mic" aria-label="Speak" title="Speak"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></button>
+      <button type="button" class="more" id="more" aria-label="Write or show a picture" title="Write or show a picture">&#8963;</button>
+    </div>
+    <div id="drawer" hidden>
+      <form id="form" autocomplete="off">
+        <input id="msg" placeholder="Write here" aria-label="Your message" enterkeyhint="send">
+        <button class="main" type="submit" id="send" aria-label="Send">Send</button>
+      </form>
+      <div class="bar" id="extras"></div>
+      <div class="bar" id="shots"><button type="button" id="cam">Camera</button><button type="button" id="scr">Screen</button><button type="button" id="clip">Video</button><input type="file" id="clipfile" accept="video/*" hidden><span class="mono" id="state"></span><span class="mono" id="left"></span></div>
+    <div id="preview" hidden style="width:100%;display:flex;flex-direction:column;gap:10px;align-items:center">
+      <video id="vid" playsinline muted style="width:min(100%,260px);border-radius:14px;border:1px solid var(--line);background:#000"></video>
+      <div class="bar"><button class="main" type="button" id="snap">Send a picture</button><button type="button" id="stopcap">Stop</button></div>
+      <div class="mono" id="capnote">Only when you press “Send a picture”. Nothing else leaves your device.</div>
+    </div>
+    </div>
+  </div>
+</main>
+<footer id="foot">An agent of its owner that can only talk: it cannot act on anything. This conversation is kept by its owner so that she can read it, for the days she chose. <a href="https://theodoreyong9.github.io/Aiwa_public/">What is Aiwa?</a><br>The head is adapted from “Lisa – Woman Head with BlendShapes” by skullvez, <a href="https://sketchfab.com/3d-models/lisa-woman-head-with-blendshapes-7670d1c2742b4188a989f1b3205a628b">CC-BY-4.0</a>.</footer>
+
+<script src="head.js"></script>
+<script>document.addEventListener("DOMContentLoaded",function(){var m=document.getElementById("more"),d=document.getElementById("drawer");if(m&&d)m.addEventListener("click",function(){d.hidden=!d.hidden;m.innerHTML=d.hidden?"&#8963;":"&#8964;";});});</script>
+<script>
+(function(){
+'use strict';
+var $=function(id){ return document.getElementById(id); };
+var hash=decodeURIComponent(location.hash.replace(/^#/,'')).trim().split('/');
+var owner=hash[0]||'',secret=hash[1]||'';
+try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}   /* the secret is not left in the address bar or the history */
+var door=null,nonce=null,pair=null,pubB64=null,es=null,ready=false,waiting=null,remaining=null,tick=null,head=null,browserId='';
+try{ browserId=localStorage.getItem('aiwa-portage-browser')||''; }catch(e){}
+if(browserId.length<16){ browserId=(function(){ var a=new Uint8Array(16); crypto.getRandomValues(a); return Array.prototype.map.call(a,function(x){ return ('0'+x.toString(16)).slice(-2); }).join(''); })(); try{ localStorage.setItem('aiwa-portage-browser',browserId); }catch(e){} }
+var enc=new TextEncoder(),dec=new TextDecoder();
+function b64(buf){ var s='',b=new Uint8Array(buf); for(var i=0;i<b.length;i+=0x8000) s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000)); return btoa(s); }
+function unb64(s){ var r=atob(s),b=new Uint8Array(r.length); for(var i=0;i<r.length;i++) b[i]=r.charCodeAt(i); return b; }
+function rand(n){ var a=new Uint8Array(n); crypto.getRandomValues(a); return Array.prototype.map.call(a,function(x){ return ('0'+x.toString(16)).slice(-2); }).join(''); }
+function set(id,t){ $(id).textContent=t; }
+
+/* sealed messages: the same as in the application (RSA-OAEP SHA-256 for the key, AES-GCM for the text) */
+async function seal(pubSpki,text){
+  var aes=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,[ 'encrypt' ]);
+  var iv=crypto.getRandomValues(new Uint8Array(12));
+  var ct=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},aes,enc.encode(text));
+  var pub=await crypto.subtle.importKey('spki',unb64(pubSpki),{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
+  var wrapped=await crypto.subtle.encrypt({name:'RSA-OAEP'},pub,await crypto.subtle.exportKey('raw',aes));
+  return 'aiwa1.'+b64(wrapped)+'.'+b64(iv)+'.'+b64(ct);
+}
+async function open(priv,sealed){
+  var p=sealed.trim().split('.'); if(p.length!==4||p[0]!=='aiwa1') return null;
+  try{
+    var raw=await crypto.subtle.decrypt({name:'RSA-OAEP'},priv,unb64(p[1]));
+    var aes=await crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['decrypt']);
+    return dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(p[2])},aes,unb64(p[3])));
+  }catch(e){ return null; }
+}
+/* long messages travel in numbered frames of about 2 500 characters */
+function frames(payload){ var id='q'+rand(5),n=Math.ceil(payload.length/2500)||1,out=[]; for(var i=0;i<n;i++) out.push(JSON.stringify({id:id,i:i+1,o:n,d:payload.slice(i*2500,(i+1)*2500)})); return out; }
+var pending={};
+function join(f){
+  var id=f.id; if(!id||f.o<1||f.o>60) return null;
+  var p=pending[id]=pending[id]||{}; p[f.i]=f.d;
+  var have=Object.keys(p).length; if(have!==f.o) return null;
+  var s=''; for(var i=1;i<=f.o;i++){ if(p[i]===undefined) return null; s+=p[i]; } delete pending[id]; return s;
+}
+async function send(obj){
+  var sealed=await seal(door.publicKey,JSON.stringify(Object.assign({n:nonce,p:pubB64,s:secret,b:browserId},obj)));
+  var fs=frames(sealed);
+  for(var i=0;i<fs.length;i++) await fetch('https://ntfy.sh/'+door.topic,{method:'POST',body:fs[i]});
+}
+
+/* what the phone answers */
+var messages={'not-invited':'This link is not valid. Ask the person who sent it for a new one.',taken:'This link is already in use by another browser. Ask the person who sent it to release it.',expired:'This invitation has expired.',time:'The time of this invitation is used up. Thank you for talking with me.',tokens:'The share of conversation of this invitation is used up. Thank you for talking with me.',busy:'I could not answer just now. Please say it again.'};
+async function onFrame(text){
+  var f; try{ f=JSON.parse(text); }catch(e){ return; }
+  if(f.n!==nonce) return;
+  var whole=join(f); if(!whole) return;
+  var plain=await open(pair.privateKey,whole); if(!plain) return;
+  var r; try{ r=JSON.parse(plain); }catch(e){ return; }
+  clearTimeout(waiting); setState('');
+  if(r.e){ set('say',messages[r.e]||'Something went wrong.'); setOrb(''); if(r.e!=='busy'){ $('msg').disabled=true; $('send').disabled=true; } return; }
+  if(typeof r.left==='number'){ remaining=r.left; clock(); }
+  show(r.say||'');
+  extras(r);
+}
+/* what the agent hands over: the owner's profile (a link the phone made, never one the model wrote) and a document to keep */
+function extras(r){
+  var box=$('extras'); if(!box) return;
+  if(r.link && /^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(r.link)){
+    var a=document.createElement('a'); a.href=r.link; a.target='_blank'; a.rel='noopener noreferrer'; a.textContent='Profile · '+(r.linkName||''); box.appendChild(a);
+  }
+  if(r.doc && r.doc.text){
+    var b=document.createElement('button'); b.type='button'; b.textContent='Download · '+String(r.doc.title||'Document').slice(0,40);
+    b.onclick=function(){ var u=URL.createObjectURL(new Blob([String(r.doc.title||'')+'\n\n'+String(r.doc.text)],{type:'text/plain;charset=utf-8'})); var l=document.createElement('a'); l.href=u; l.download=(String(r.doc.title||'document').replace(/[^A-Za-z0-9 ._-]/g,'').trim()||'document')+'.txt'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(function(){ URL.revokeObjectURL(u); },4000); };
+    box.appendChild(b);
+  }
+}
+function setOrb(c){ $('orb').className='orb'+(head?' head':'')+(c?' '+c:''); }
+function setState(t){ set('state',t); setOrb(t==='thinking'?'think':''); if(head) head.state({thinks:t==='thinking'?1:0}); }
+function show(text){ set('say',text); speak(text); }
+function speak(text){
+  if(!text) return;
+  if(!('speechSynthesis' in window)){ if(head){ head.speaking(true); setTimeout(function(){ head.speaking(false); },Math.min(15000,text.length*65)); } return; }
+  speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(text); u.lang=navigator.language||'en';
+  u.onstart=function(){ setOrb('talk'); if(head) head.speaking(true); };
+  u.onboundary=function(e){ if(head) head.boundary(text,e.charIndex,e.charLength); };
+  u.onend=u.onerror=function(){ setOrb(''); if(head) head.speaking(false); };
+  speechSynthesis.speak(u);
+}
+function clock(){
+  clearInterval(tick); if(remaining===null) return;
+  var draw=function(){ var m=Math.max(0,Math.ceil(remaining/60)); set('left',m+' min left'); };
+  draw(); tick=setInterval(function(){ remaining=Math.max(0,remaining-1); if(remaining%30===0) draw(); },1000);
+}
+function ask(t,m,extra){
+  setState('thinking'); clearTimeout(waiting);
+  waiting=setTimeout(function(){ setState(''); set('say','No answer. The phone that answers may be off, or Aiwa closed on it. Try again in a moment.'); },60000);
+  send(Object.assign({t:t,m:m},extra||{})).catch(function(){ setState(''); set('say','The message could not be sent. Check your connection.'); });
+}
+
+/* the session: a pair of keys of this tab, the relay, and the first message */
+async function start(){
+  $('gate').hidden=true; $('talk').hidden=false; set('say',''); setState('thinking');
+  if(window.AiwaHead&&!head){ try{ head=await AiwaHead.start($('head')); $('head').hidden=false; $('orbsvg').style.display='none'; setOrb(''); }catch(e){ head=null; } }
+  pair=await crypto.subtle.generateKey({name:'RSA-OAEP',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['decrypt','encrypt']);
+  pubB64=b64(await crypto.subtle.exportKey('spki',pair.publicKey)); nonce=rand(16);
+  es=new EventSource('https://ntfy.sh/'+door.topic+'/sse');
+  es.onmessage=function(ev){ try{ var j=JSON.parse(ev.data); if(j.event==='message') onFrame(j.message); }catch(e){} };
+  await new Promise(function(ok){ es.onopen=ok; setTimeout(ok,4000); });
+  ask('hello','');
+}
+$('form').addEventListener('submit',function(e){
+  e.preventDefault(); var m=$('msg').value.trim(); if(!m||!ready) return;
+  $('msg').value=''; set('you',m); speechSynthesis&&speechSynthesis.cancel(); ask('say',m);
+});
+/* what the guest chooses to show: the camera, or the screen. The browser asks; a picture leaves only when the button is pressed, small, one every minute and a half. */
+var stream=null,kind='camera',lastShot=0;
+function stopCap(){ if(stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream=null; } $('preview').hidden=true; }
+async function capture(k){
+  stopCap();
+  try{ stream=k==='screen'?await navigator.mediaDevices.getDisplayMedia({video:true}):await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}}); }
+  catch(e){ set('you','Not allowed, or not available on this device.'); return; }
+  kind=k; var v=$('vid'); v.srcObject=stream; try{ await v.play(); }catch(e){}
+  $('preview').hidden=false; stream.getVideoTracks()[0].addEventListener('ended',stopCap);
+}
+$('cam').addEventListener('click',function(){ capture('camera'); });
+$('scr').addEventListener('click',function(){ capture('screen'); });
+if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia) $('scr').hidden=true;
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) $('cam').hidden=true;
+$('stopcap').addEventListener('click',stopCap);
+$('snap').addEventListener('click',function(){
+  if(!stream||!ready) return; var v=$('vid');
+  var wait=90000-(Date.now()-lastShot); if(wait>0){ set('you','One picture every minute and a half: wait '+Math.ceil(wait/1000)+' s.'); return; }
+  if(!v.videoWidth) return;
+  var w=Math.min(384,v.videoWidth),h=Math.round(v.videoHeight*w/v.videoWidth),c=document.createElement('canvas'); c.width=w; c.height=h;
+  c.getContext('2d').drawImage(v,0,0,w,h);
+  var jpeg=c.toDataURL('image/jpeg',.55).split(',')[1]; lastShot=Date.now();
+  var cap=$('msg').value.trim(); $('msg').value=''; set('you',cap||'(a picture of your '+kind+')'); speechSynthesis&&speechSynthesis.cancel();
+  ask('image',cap,{i:jpeg,k:kind});
+});
+/* a video of the guest's own: kept on their device, never uploaded. Nine images of it, taken at even steps, are laid out in one grid; only that small picture leaves, and it counts in the share of conversation like any picture. Limits: 60 MB, 10 minutes, one video every 3 minutes. */
+var lastClip=0;
+$('clip').addEventListener('click',function(){ if(ready) $('clipfile').click(); });
+$('clipfile').addEventListener('change',async function(){
+  var f=this.files&&this.files[0]; this.value=''; if(!f||!ready) return;
+  if(!/^video\//.test(f.type)){ set('you','This is not a video.'); return; }
+  if(f.size>60*1024*1024){ set('you','This video is too big (60 MB at most).'); return; }
+  var wait=180000-(Date.now()-lastClip); if(wait>0){ set('you','One video every 3 minutes: wait '+Math.ceil(wait/1000)+' s.'); return; }
+  var url=URL.createObjectURL(f), v=document.createElement('video'); v.muted=true; v.preload='auto'; v.playsInline=true; v.src=url;
+  try{
+    await new Promise(function(ok,no){ v.onloadedmetadata=ok; v.onerror=function(){ no(new Error('read')); }; });
+    if(!v.videoWidth||!isFinite(v.duration)||v.duration>600){ set('you',v.duration>600?'This video is too long (10 minutes at most).':'I cannot read this video.'); return; }
+    var cols=3,rows=3,tw=320,th=Math.max(90,Math.min(240,Math.round(v.videoHeight*tw/v.videoWidth)));
+    var c=document.createElement('canvas'); c.width=cols*tw; c.height=rows*th; var g=c.getContext('2d'); g.fillStyle='#000'; g.fillRect(0,0,c.width,c.height);
+    for(var i=0;i<cols*rows;i++){
+      v.currentTime=Math.min(v.duration-0.05,Math.max(0,v.duration*(i+0.5)/(cols*rows)));
+      await new Promise(function(ok){ v.onseeked=ok; });
+      g.drawImage(v,(i%cols)*tw,Math.floor(i/cols)*th,tw,th);
+    }
+    var jpeg=c.toDataURL('image/jpeg',.55).split(',')[1]; lastClip=Date.now();
+    var cap=$('msg').value.trim(); $('msg').value=''; set('you',cap||'(a video of yours)'); speechSynthesis&&speechSynthesis.cancel();
+    ask('image',cap,{i:jpeg,k:'video'});
+  }catch(e){ set('you','I cannot read this video.'); }
+  finally{ URL.revokeObjectURL(url); }
+});
+window.addEventListener('pagehide',stopCap);
+var rec=null;
+$('mic').addEventListener('click',function(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ set('you','This browser cannot listen: please write.'); return; }
+  if(rec){ rec.stop(); return; }
+  rec=new SR(); rec.lang=navigator.language||'en'; rec.interimResults=false;
+  $('mic').classList.add('on'); speechSynthesis&&speechSynthesis.cancel();
+  rec.onresult=function(ev){ var t=ev.results[0][0].transcript; set('you',t); ask('say',t); };
+  rec.onend=rec.onerror=function(){ rec=null; $('mic').classList.remove('on'); };
+  rec.start();
+});
+
+/* the door: the public file of its owner, then the link's own secret opens it */
+function gate(t,button){ set('gatetext',t); $('go').hidden=!button; }
+async function init(){
+  ready=true;
+  if(!/^[A-Za-z0-9-]{1,39}$/.test(owner)||secret.length<16){ gate('This link is not complete. Ask the person who sent it for the whole link.'); return; }
+  try{
+    var r=await fetch('https://raw.githubusercontent.com/'+owner+'/aiwa-portage/HEAD/Portage/portage.json',{cache:'no-store'});
+    if(!r.ok) throw 0; door=await r.json();
+  }catch(e){ gate('This door does not exist, or is closed.'); return; }
+  if(!door.open){ gate('This door is closed for now.'); return; }
+  set('who','with '+owner);
+  gate(owner+' invited you to talk with an agent of hers. It can only talk. Press Start, then speak or write.',true);
+  $('go').addEventListener('click',function(){ start().catch(function(){ set('say','Something went wrong. Reload the page and try again.'); }); });
+}
+init();
+})();
+</script>
+</body>
+</html>
