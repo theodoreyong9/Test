@@ -12,7 +12,12 @@
 html,body{margin:0;height:100%;background:var(--ground);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
 body{display:flex;flex-direction:column;min-height:100dvh;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);background:radial-gradient(120% 70% at 50% 0%,#150c26 0%,var(--ground) 60%)}
 .mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-header{display:flex;justify-content:center;align-items:center;padding:14px 0 0}
+body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;background:conic-gradient(from 0deg at 50% 36%,transparent 0 6%,rgba(139,80,216,.34) 8% 10%,transparent 12% 24%,rgba(244,123,203,.28) 27% 29%,transparent 31% 46%,rgba(85,217,237,.24) 49% 51%,transparent 53% 68%,rgba(139,80,216,.30) 71% 73%,transparent 76% 88%,rgba(244,123,203,.12) 90% 91%,transparent 93%);filter:blur(5px);animation:aurarays 160s linear infinite}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 40% at 22% 24%,rgba(139,80,216,.30),transparent 70%),radial-gradient(55% 38% at 80% 30%,rgba(244,123,203,.22),transparent 70%),radial-gradient(70% 40% at 50% 86%,rgba(85,217,237,.18),transparent 70%)}
+@keyframes aurarays{to{transform:rotate(360deg)}}
+#look{background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--line);border-radius:50%;width:34px;height:34px;padding:0;font:inherit;font-size:16px;line-height:1;cursor:pointer}
+header{display:flex;justify-content:center;align-items:center;gap:12px;padding:14px 0 0}
+#lang{background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font:inherit;font-size:12px}
 header #who{font-size:13px;letter-spacing:.22em}
 main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;width:100%;max-width:560px;margin:0 auto;text-align:center}
 .orb{width:min(88vw,44vh);aspect-ratio:1;position:relative;display:grid;place-items:center}
@@ -55,7 +60,7 @@ footer a{color:var(--text)}
 </style>
 </head>
 <body>
-<header><span class="mono" id="who"></span></header>
+<header><span class="mono" id="who"></span><select id="lang" aria-label="Language" translate="no"></select><button type="button" id="look" aria-label="Orb or face" translate="no">&#9786;</button></header>
 <main>
   <div class="orb" id="orb" aria-hidden="true">
     <div class="halo"></div>
@@ -103,6 +108,25 @@ footer a{color:var(--text)}
 (function(){
 'use strict';
 var $=function(id){ return document.getElementById(id); };
+/* the page in the guest's language: the ten languages of Aiwa; the guest chooses (the browser's language first) */
+var TAG={en:'en-US',fr:'fr-FR',es:'es-ES',de:'de-DE',it:'it-IT',pt:'pt-BR',nl:'nl-NL',ru:'ru-RU',zh:'zh-CN',ar:'ar-SA'};
+var NAMES={en:'English',fr:'Français',es:'Español',de:'Deutsch',it:'Italiano',pt:'Português',nl:'Nederlands',ru:'Русский',zh:'中文',ar:'العربية'};
+var T={
+en:{load:'Loading…',start:'Start',nolink:'This link is not complete. Ask the person who sent it for the whole link.',nodoor:'This door does not exist, or is closed.',closed:'This door is closed for now.',with:'with {o}',invited:'{o} invited you to talk with their agent. It can only talk. Press Start, then speak or write.',e_not_invited:'This link is not valid. Ask the person who sent it for a new one.',e_taken:'This link is already in use by another browser. Ask the person who sent it to release it.',e_expired:'This invitation has expired.',e_time:'The time of this invitation is used up. Thank you for talking with me.',e_tokens:'The share of conversation of this invitation is used up. Thank you for talking with me.',e_busy:'I could not answer just now. Please say it again.',e_other:'Something went wrong.',ph:'Write here',send:'Send',cam:'Camera',scr:'Screen',clip:'Video',snap:'Send a picture',stop:'Stop',capnote:'Only when you press “Send a picture”. Nothing else leaves your device.',mic:'Speak',more:'Write or show a picture',left:'{n} min left',noans:'No answer. The phone that answers may be off, or Aiwa closed on it. Try again in a moment.',notsent:'The message could not be sent. Check your connection.',notallowed:'Not allowed, or not available on this device.',onepic:'One picture every minute and a half: wait {n} s.',pic:'(a picture)',notvideo:'This is not a video.',toobig:'This video is too big (60 MB at most).',onevid:'One video every 3 minutes: wait {n} s.',toolong:'This video is too long (10 minutes at most).',noread:'I cannot read this video.',vidcap:'(a video of yours)',nolisten:'This browser cannot listen: please write.',wrong:'Something went wrong. Reload the page and try again.',profile:'Profile · ',download:'Download · ',doc:'Document',foot:'An agent of its owner that can only talk: it cannot act on anything. This conversation is kept by its owner so that they can read it, for the days they chose.',aiwa:'What is Aiwa?'},
+fr:{load:'Chargement…',start:'Commencer',nolink:'Ce lien est incomplet. Demande le lien entier à la personne qui te l\'a envoyé.',nodoor:'Cette porte n\'existe pas, ou elle est fermée.',closed:'Cette porte est fermée pour le moment.',with:'avec {o}',invited:'{o} t\'invite à parler avec son agent. Il peut seulement parler. Appuie sur Commencer, puis parle ou écris.',e_not_invited:'Ce lien n\'est pas valide. Demande-en un nouveau à la personne qui te l\'a envoyé.',e_taken:'Ce lien est déjà utilisé par un autre navigateur. Demande à la personne qui te l\'a envoyé de le libérer.',e_expired:'Cette invitation a expiré.',e_time:'Le temps de cette invitation est écoulé. Merci d\'avoir parlé avec moi.',e_tokens:'La part de conversation de cette invitation est épuisée. Merci d\'avoir parlé avec moi.',e_busy:'Je n\'ai pas pu répondre à l\'instant. Dis-le-moi encore.',e_other:'Quelque chose s\'est mal passé.',ph:'Écris ici',send:'Envoyer',cam:'Caméra',scr:'Écran',clip:'Vidéo',snap:'Envoyer une image',stop:'Arrêter',capnote:'Seulement quand tu appuies sur « Envoyer une image ». Rien d\'autre ne quitte ton appareil.',mic:'Parler',more:'Écrire ou montrer une image',left:'{n} min restantes',noans:'Pas de réponse. Le téléphone qui répond est peut-être éteint, ou Aiwa y est fermé. Réessaie dans un instant.',notsent:'Le message n\'a pas pu être envoyé. Vérifie ta connexion.',notallowed:'Refusé, ou indisponible sur cet appareil.',onepic:'Une image toutes les minutes et demie : attends {n} s.',pic:'(une image)',notvideo:'Ce n\'est pas une vidéo.',toobig:'Cette vidéo est trop lourde (60 Mo au plus).',onevid:'Une vidéo toutes les 3 minutes : attends {n} s.',toolong:'Cette vidéo est trop longue (10 minutes au plus).',noread:'Je ne peux pas lire cette vidéo.',vidcap:'(une vidéo de toi)',nolisten:'Ce navigateur ne peut pas écouter : écris, s\'il te plaît.',wrong:'Quelque chose s\'est mal passé. Recharge la page et réessaie.',profile:'Profil · ',download:'Télécharger · ',doc:'Document',foot:'Un agent de son propriétaire qui peut seulement parler : il ne peut rien faire d\'autre. Cette conversation est gardée par son propriétaire pour qu\'il puisse la lire, pendant les jours qu\'il a choisis.',aiwa:'Qu\'est-ce qu\'Aiwa ?'},
+es:{load:'Cargando…',start:'Empezar',nolink:'Este enlace está incompleto. Pide el enlace entero a quien te lo envió.',nodoor:'Esta puerta no existe, o está cerrada.',closed:'Esta puerta está cerrada por ahora.',with:'con {o}',invited:'{o} te invita a hablar con su agente. Solo puede hablar. Pulsa Empezar y luego habla o escribe.',e_not_invited:'Este enlace no es válido. Pide uno nuevo a quien te lo envió.',e_taken:'Este enlace ya lo usa otro navegador. Pide a quien te lo envió que lo libere.',e_expired:'Esta invitación ha caducado.',e_time:'Se ha agotado el tiempo de esta invitación. Gracias por hablar conmigo.',e_tokens:'Se ha agotado la parte de conversación de esta invitación. Gracias por hablar conmigo.',e_busy:'No he podido responder ahora. Dímelo otra vez, por favor.',e_other:'Algo ha salido mal.',ph:'Escribe aquí',send:'Enviar',cam:'Cámara',scr:'Pantalla',clip:'Vídeo',snap:'Enviar una imagen',stop:'Parar',capnote:'Solo cuando pulsas «Enviar una imagen». Nada más sale de tu dispositivo.',mic:'Hablar',more:'Escribir o mostrar una imagen',left:'{n} min restantes',noans:'Sin respuesta. Puede que el teléfono que responde esté apagado o que Aiwa esté cerrada en él. Inténtalo de nuevo en un momento.',notsent:'No se pudo enviar el mensaje. Comprueba tu conexión.',notallowed:'No permitido, o no disponible en este dispositivo.',onepic:'Una imagen cada minuto y medio: espera {n} s.',pic:'(una imagen)',notvideo:'Esto no es un vídeo.',toobig:'Este vídeo es demasiado grande (60 MB como máximo).',onevid:'Un vídeo cada 3 minutos: espera {n} s.',toolong:'Este vídeo es demasiado largo (10 minutos como máximo).',noread:'No puedo leer este vídeo.',vidcap:'(un vídeo tuyo)',nolisten:'Este navegador no puede escuchar: escribe, por favor.',wrong:'Algo ha salido mal. Recarga la página e inténtalo de nuevo.',profile:'Perfil · ',download:'Descargar · ',doc:'Documento',foot:'Un agente de su propietario que solo puede hablar: no puede actuar sobre nada. Esta conversación la guarda su propietario para poder leerla, durante los días que eligió.',aiwa:'¿Qué es Aiwa?'},
+de:{load:'Lädt…',start:'Starten',nolink:'Dieser Link ist unvollständig. Frag die Person, die ihn geschickt hat, nach dem ganzen Link.',nodoor:'Diese Tür gibt es nicht, oder sie ist geschlossen.',closed:'Diese Tür ist im Moment geschlossen.',with:'mit {o}',invited:'{o} lädt dich ein, mit seinem Agenten zu sprechen. Er kann nur sprechen. Drücke Starten, dann sprich oder schreibe.',e_not_invited:'Dieser Link ist ungültig. Bitte die Person, die ihn geschickt hat, um einen neuen.',e_taken:'Dieser Link wird schon von einem anderen Browser benutzt. Bitte die Person, die ihn geschickt hat, ihn freizugeben.',e_expired:'Diese Einladung ist abgelaufen.',e_time:'Die Zeit dieser Einladung ist aufgebraucht. Danke für das Gespräch.',e_tokens:'Der Gesprächsanteil dieser Einladung ist aufgebraucht. Danke für das Gespräch.',e_busy:'Ich konnte gerade nicht antworten. Bitte sag es noch einmal.',e_other:'Etwas ist schiefgelaufen.',ph:'Hier schreiben',send:'Senden',cam:'Kamera',scr:'Bildschirm',clip:'Video',snap:'Bild senden',stop:'Stopp',capnote:'Nur wenn du „Bild senden“ drückst. Sonst verlässt nichts dein Gerät.',mic:'Sprechen',more:'Schreiben oder ein Bild zeigen',left:'noch {n} Min.',noans:'Keine Antwort. Das antwortende Telefon ist vielleicht aus, oder Aiwa ist dort geschlossen. Versuche es gleich noch einmal.',notsent:'Die Nachricht konnte nicht gesendet werden. Prüfe deine Verbindung.',notallowed:'Nicht erlaubt oder auf diesem Gerät nicht verfügbar.',onepic:'Ein Bild alle anderthalb Minuten: warte {n} s.',pic:'(ein Bild)',notvideo:'Das ist kein Video.',toobig:'Dieses Video ist zu groß (höchstens 60 MB).',onevid:'Ein Video alle 3 Minuten: warte {n} s.',toolong:'Dieses Video ist zu lang (höchstens 10 Minuten).',noread:'Ich kann dieses Video nicht lesen.',vidcap:'(ein Video von dir)',nolisten:'Dieser Browser kann nicht zuhören: bitte schreibe.',wrong:'Etwas ist schiefgelaufen. Lade die Seite neu und versuche es noch einmal.',profile:'Profil · ',download:'Herunterladen · ',doc:'Dokument',foot:'Ein Agent seines Besitzers, der nur sprechen kann: er kann nichts tun. Dieses Gespräch wird von seinem Besitzer aufbewahrt, damit er es lesen kann, für die Tage, die er gewählt hat.',aiwa:'Was ist Aiwa?'},
+it:{load:'Caricamento…',start:'Inizia',nolink:'Questo link è incompleto. Chiedi il link intero a chi te l\'ha mandato.',nodoor:'Questa porta non esiste, o è chiusa.',closed:'Questa porta per ora è chiusa.',with:'con {o}',invited:'{o} ti invita a parlare con il suo agente. Può solo parlare. Premi Inizia, poi parla o scrivi.',e_not_invited:'Questo link non è valido. Chiedine uno nuovo a chi te l\'ha mandato.',e_taken:'Questo link è già usato da un altro browser. Chiedi a chi te l\'ha mandato di liberarlo.',e_expired:'Questo invito è scaduto.',e_time:'Il tempo di questo invito è esaurito. Grazie di aver parlato con me.',e_tokens:'La parte di conversazione di questo invito è esaurita. Grazie di aver parlato con me.',e_busy:'Non ho potuto rispondere adesso. Ripetilo, per favore.',e_other:'Qualcosa è andato storto.',ph:'Scrivi qui',send:'Invia',cam:'Fotocamera',scr:'Schermo',clip:'Video',snap:'Invia un\'immagine',stop:'Ferma',capnote:'Solo quando premi «Invia un\'immagine». Nient\'altro lascia il tuo dispositivo.',mic:'Parla',more:'Scrivi o mostra un\'immagine',left:'{n} min rimasti',noans:'Nessuna risposta. Il telefono che risponde potrebbe essere spento, o Aiwa chiusa. Riprova tra un attimo.',notsent:'Impossibile inviare il messaggio. Controlla la connessione.',notallowed:'Non consentito, o non disponibile su questo dispositivo.',onepic:'Un\'immagine ogni minuto e mezzo: aspetta {n} s.',pic:'(un\'immagine)',notvideo:'Questo non è un video.',toobig:'Questo video è troppo grande (60 MB al massimo).',onevid:'Un video ogni 3 minuti: aspetta {n} s.',toolong:'Questo video è troppo lungo (10 minuti al massimo).',noread:'Non riesco a leggere questo video.',vidcap:'(un tuo video)',nolisten:'Questo browser non può ascoltare: scrivi, per favore.',wrong:'Qualcosa è andato storto. Ricarica la pagina e riprova.',profile:'Profilo · ',download:'Scarica · ',doc:'Documento',foot:'Un agente del suo proprietario che può solo parlare: non può agire su nulla. Questa conversazione è conservata dal proprietario perché possa leggerla, per i giorni che ha scelto.',aiwa:'Che cos\'è Aiwa?'},
+pt:{load:'Carregando…',start:'Começar',nolink:'Este link está incompleto. Peça o link inteiro a quem o enviou.',nodoor:'Esta porta não existe, ou está fechada.',closed:'Esta porta está fechada por enquanto.',with:'com {o}',invited:'{o} convidou você para falar com o agente dele. Ele só pode falar. Toque em Começar e depois fale ou escreva.',e_not_invited:'Este link não é válido. Peça um novo a quem o enviou.',e_taken:'Este link já está sendo usado por outro navegador. Peça a quem o enviou que o libere.',e_expired:'Este convite expirou.',e_time:'O tempo deste convite acabou. Obrigado por conversar comigo.',e_tokens:'A parte de conversa deste convite acabou. Obrigado por conversar comigo.',e_busy:'Não consegui responder agora. Diga de novo, por favor.',e_other:'Algo deu errado.',ph:'Escreva aqui',send:'Enviar',cam:'Câmera',scr:'Tela',clip:'Vídeo',snap:'Enviar uma imagem',stop:'Parar',capnote:'Só quando você toca em “Enviar uma imagem”. Nada mais sai do seu dispositivo.',mic:'Falar',more:'Escrever ou mostrar uma imagem',left:'{n} min restantes',noans:'Sem resposta. O telefone que responde pode estar desligado, ou o Aiwa fechado nele. Tente de novo daqui a pouco.',notsent:'Não foi possível enviar a mensagem. Verifique sua conexão.',notallowed:'Não permitido, ou indisponível neste dispositivo.',onepic:'Uma imagem a cada minuto e meio: espere {n} s.',pic:'(uma imagem)',notvideo:'Isto não é um vídeo.',toobig:'Este vídeo é grande demais (60 MB no máximo).',onevid:'Um vídeo a cada 3 minutos: espere {n} s.',toolong:'Este vídeo é longo demais (10 minutos no máximo).',noread:'Não consigo ler este vídeo.',vidcap:'(um vídeo seu)',nolisten:'Este navegador não consegue ouvir: escreva, por favor.',wrong:'Algo deu errado. Recarregue a página e tente de novo.',profile:'Perfil · ',download:'Baixar · ',doc:'Documento',foot:'Um agente do seu dono que só pode falar: ele não pode agir sobre nada. Esta conversa é guardada pelo dono para que ele possa lê-la, pelos dias que escolheu.',aiwa:'O que é o Aiwa?'},
+nl:{load:'Laden…',start:'Starten',nolink:'Deze link is niet compleet. Vraag de hele link aan wie hem stuurde.',nodoor:'Deze deur bestaat niet, of is gesloten.',closed:'Deze deur is nu gesloten.',with:'met {o}',invited:'{o} nodigt je uit om met zijn agent te praten. Die kan alleen praten. Druk op Starten en spreek of schrijf dan.',e_not_invited:'Deze link is niet geldig. Vraag een nieuwe aan wie hem stuurde.',e_taken:'Deze link wordt al door een andere browser gebruikt. Vraag wie hem stuurde om hem vrij te geven.',e_expired:'Deze uitnodiging is verlopen.',e_time:'De tijd van deze uitnodiging is op. Bedankt voor het gesprek.',e_tokens:'Het gespreksdeel van deze uitnodiging is op. Bedankt voor het gesprek.',e_busy:'Ik kon nu niet antwoorden. Zeg het alsjeblieft nog eens.',e_other:'Er ging iets mis.',ph:'Schrijf hier',send:'Verstuur',cam:'Camera',scr:'Scherm',clip:'Video',snap:'Stuur een afbeelding',stop:'Stop',capnote:'Alleen als je op “Stuur een afbeelding” drukt. Verder verlaat niets je apparaat.',mic:'Spreken',more:'Schrijven of een afbeelding tonen',left:'nog {n} min',noans:'Geen antwoord. De telefoon die antwoordt staat misschien uit, of Aiwa is erop gesloten. Probeer het zo nog eens.',notsent:'Het bericht kon niet worden verstuurd. Controleer je verbinding.',notallowed:'Niet toegestaan, of niet beschikbaar op dit apparaat.',onepic:'Eén afbeelding per anderhalve minuut: wacht {n} s.',pic:'(een afbeelding)',notvideo:'Dit is geen video.',toobig:'Deze video is te groot (maximaal 60 MB).',onevid:'Eén video per 3 minuten: wacht {n} s.',toolong:'Deze video is te lang (maximaal 10 minuten).',noread:'Ik kan deze video niet lezen.',vidcap:'(een video van jou)',nolisten:'Deze browser kan niet luisteren: schrijf alsjeblieft.',wrong:'Er ging iets mis. Laad de pagina opnieuw en probeer het nog eens.',profile:'Profiel · ',download:'Downloaden · ',doc:'Document',foot:'Een agent van zijn eigenaar die alleen kan praten: hij kan nergens iets mee doen. Dit gesprek wordt door de eigenaar bewaard zodat hij het kan lezen, voor de dagen die hij koos.',aiwa:'Wat is Aiwa?'},
+ru:{load:'Загрузка…',start:'Начать',nolink:'Эта ссылка неполная. Попросите целую ссылку у того, кто её прислал.',nodoor:'Этой двери нет, или она закрыта.',closed:'Эта дверь сейчас закрыта.',with:'с {o}',invited:'{o} приглашает вас поговорить с его агентом. Он умеет только разговаривать. Нажмите «Начать», затем говорите или пишите.',e_not_invited:'Эта ссылка недействительна. Попросите новую у того, кто её прислал.',e_taken:'Эта ссылка уже используется другим браузером. Попросите того, кто её прислал, освободить её.',e_expired:'Срок этого приглашения истёк.',e_time:'Время этого приглашения закончилось. Спасибо за разговор.',e_tokens:'Доля разговора этого приглашения исчерпана. Спасибо за разговор.',e_busy:'Я не смог ответить сейчас. Повторите, пожалуйста.',e_other:'Что-то пошло не так.',ph:'Пишите здесь',send:'Отправить',cam:'Камера',scr:'Экран',clip:'Видео',snap:'Отправить картинку',stop:'Стоп',capnote:'Только когда вы нажимаете «Отправить картинку». Больше ничего не покидает ваше устройство.',mic:'Говорить',more:'Написать или показать картинку',left:'осталось {n} мин',noans:'Нет ответа. Телефон, который отвечает, может быть выключен, или Aiwa на нём закрыта. Попробуйте ещё раз чуть позже.',notsent:'Не удалось отправить сообщение. Проверьте соединение.',notallowed:'Не разрешено или недоступно на этом устройстве.',onepic:'Одна картинка раз в полторы минуты: подождите {n} с.',pic:'(картинка)',notvideo:'Это не видео.',toobig:'Это видео слишком большое (не более 60 МБ).',onevid:'Одно видео раз в 3 минуты: подождите {n} с.',toolong:'Это видео слишком длинное (не более 10 минут).',noread:'Я не могу прочитать это видео.',vidcap:'(ваше видео)',nolisten:'Этот браузер не может слушать: пожалуйста, пишите.',wrong:'Что-то пошло не так. Перезагрузите страницу и попробуйте снова.',profile:'Профиль · ',download:'Скачать · ',doc:'Документ',foot:'Агент своего владельца, который умеет только разговаривать: он ничего не может делать. Этот разговор хранит его владелец, чтобы прочитать его, в течение выбранных им дней.',aiwa:'Что такое Aiwa?'},
+zh:{load:'加载中…',start:'开始',nolink:'此链接不完整。请向发送者索取完整链接。',nodoor:'这扇门不存在，或已关闭。',closed:'这扇门暂时关闭。',with:'与 {o}',invited:'{o} 邀请你与其智能体交谈。它只能说话。点击“开始”，然后说话或输入。',e_not_invited:'此链接无效。请向发送者索取新的链接。',e_taken:'此链接已被另一个浏览器使用。请让发送者将其释放。',e_expired:'此邀请已过期。',e_time:'此邀请的时间已用完。感谢与我交谈。',e_tokens:'此邀请的对话额度已用完。感谢与我交谈。',e_busy:'我刚才没能回答。请再说一遍。',e_other:'出了点问题。',ph:'在此输入',send:'发送',cam:'相机',scr:'屏幕',clip:'视频',snap:'发送图片',stop:'停止',capnote:'只有在你点击“发送图片”时才会发送。其他内容都不会离开你的设备。',mic:'说话',more:'输入或展示图片',left:'剩余 {n} 分钟',noans:'没有回应。负责回答的手机可能已关机，或其上的 Aiwa 已关闭。请稍后再试。',notsent:'消息无法发送。请检查网络连接。',notallowed:'不被允许，或此设备不支持。',onepic:'每一分半钟一张图片：请等待 {n} 秒。',pic:'（一张图片）',notvideo:'这不是视频。',toobig:'此视频太大（最大 60 MB）。',onevid:'每 3 分钟一个视频：请等待 {n} 秒。',toolong:'此视频太长（最长 10 分钟）。',noread:'我无法读取此视频。',vidcap:'（你的一段视频）',nolisten:'此浏览器无法收听：请输入文字。',wrong:'出了点问题。请刷新页面后重试。',profile:'个人资料 · ',download:'下载 · ',doc:'文档',foot:'其所有者的智能体，只能说话：它无法执行任何操作。此对话由其所有者保存，以便阅读，保存天数由所有者选定。',aiwa:'Aiwa 是什么？'},
+ar:{load:'جارٍ التحميل…',start:'ابدأ',nolink:'هذا الرابط غير كامل. اطلب الرابط كاملاً ممن أرسله.',nodoor:'هذا الباب غير موجود، أو مغلق.',closed:'هذا الباب مغلق حالياً.',with:'مع {o}',invited:'يدعوك {o} إلى التحدث مع وكيله. لا يستطيع إلا الكلام. اضغط «ابدأ» ثم تحدث أو اكتب.',e_not_invited:'هذا الرابط غير صالح. اطلب رابطاً جديداً ممن أرسله.',e_taken:'هذا الرابط مستخدم بالفعل في متصفح آخر. اطلب ممن أرسله أن يحرره.',e_expired:'انتهت صلاحية هذه الدعوة.',e_time:'انتهى وقت هذه الدعوة. شكراً لحديثك معي.',e_tokens:'انتهت حصة المحادثة في هذه الدعوة. شكراً لحديثك معي.',e_busy:'لم أستطع الرد الآن. أعد ما قلته من فضلك.',e_other:'حدث خطأ ما.',ph:'اكتب هنا',send:'إرسال',cam:'الكاميرا',scr:'الشاشة',clip:'فيديو',snap:'إرسال صورة',stop:'إيقاف',capnote:'فقط عندما تضغط «إرسال صورة». لا يغادر جهازك أي شيء آخر.',mic:'تحدث',more:'اكتب أو أظهر صورة',left:'بقي {n} دقيقة',noans:'لا يوجد رد. قد يكون الهاتف المجيب مطفأً أو Aiwa مغلقاً عليه. حاول مرة أخرى بعد قليل.',notsent:'تعذر إرسال الرسالة. تحقق من اتصالك.',notallowed:'غير مسموح، أو غير متاح على هذا الجهاز.',onepic:'صورة واحدة كل دقيقة ونصف: انتظر {n} ثانية.',pic:'(صورة)',notvideo:'هذا ليس فيديو.',toobig:'هذا الفيديو كبير جداً (60 ميغابايت كحد أقصى).',onevid:'فيديو واحد كل 3 دقائق: انتظر {n} ثانية.',toolong:'هذا الفيديو طويل جداً (10 دقائق كحد أقصى).',noread:'لا أستطيع قراءة هذا الفيديو.',vidcap:'(فيديو منك)',nolisten:'هذا المتصفح لا يستطيع الاستماع: اكتب من فضلك.',wrong:'حدث خطأ ما. أعد تحميل الصفحة وحاول مرة أخرى.',profile:'الملف الشخصي · ',download:'تنزيل · ',doc:'مستند',foot:'وكيل لصاحبه لا يستطيع إلا الكلام: لا يمكنه فعل أي شيء. يحتفظ صاحبه بهذه المحادثة ليقرأها، للأيام التي اختارها.',aiwa:'ما هو Aiwa؟'}
+};
+var L='en';
+try{ var saved=localStorage.getItem('aiwa-portage-lang'); var nav=(navigator.language||'en').slice(0,2).toLowerCase(); L=T[saved]?saved:(T[nav]?nav:'en'); }catch(e){ L='en'; }
+function tr(k,v){ var s=(T[L]&&T[L][k])||T.en[k]||k; if(v){ for(var x in v) s=s.split('{'+x+'}').join(v[x]); } return s; }
+
 var hash=decodeURIComponent(location.hash.replace(/^#/,'')).trim().split('/');
 var owner=hash[0]||'',secret=hash[1]||'';
 try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}   /* the secret is not left in the address bar or the history */
@@ -114,6 +138,21 @@ function b64(buf){ var s='',b=new Uint8Array(buf); for(var i=0;i<b.length;i+=0x8
 function unb64(s){ var r=atob(s),b=new Uint8Array(r.length); for(var i=0;i<r.length;i++) b[i]=r.charCodeAt(i); return b; }
 function rand(n){ var a=new Uint8Array(n); crypto.getRandomValues(a); return Array.prototype.map.call(a,function(x){ return ('0'+x.toString(16)).slice(-2); }).join(''); }
 function set(id,t){ $(id).textContent=t; }
+function esc(x){ return String(x).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+var CREDIT='<br>The head is adapted from “Lisa – Woman Head with BlendShapes” by skullvez, <a href="https://sketchfab.com/3d-models/lisa-woman-head-with-blendshapes-7670d1c2742b4188a989f1b3205a628b">CC-BY-4.0</a>.';
+function applyLang(){
+  document.documentElement.lang=L; document.body.dir=(L==='ar')?'rtl':'ltr';
+  $('go').textContent=tr('start'); $('msg').placeholder=tr('ph'); $('msg').setAttribute('aria-label',tr('ph')); $('send').textContent=tr('send'); $('send').setAttribute('aria-label',tr('send'));
+  $('cam').textContent=tr('cam'); $('scr').textContent=tr('scr'); $('clip').textContent=tr('clip'); $('snap').textContent=tr('snap'); $('stopcap').textContent=tr('stop'); $('capnote').textContent=tr('capnote');
+  $('mic').setAttribute('aria-label',tr('mic')); $('mic').title=tr('mic'); $('more').setAttribute('aria-label',tr('more')); $('more').title=tr('more');
+  $('foot').innerHTML=esc(tr('foot'))+' <a href="https://theodoreyong9.github.io/Aiwa_public/">'+esc(tr('aiwa'))+'</a>'+CREDIT;
+  renderGate(); if(remaining!==null) clock(); applyLook();
+}
+(function(){
+  var sel=$('lang'); for(var c in NAMES){ var o=document.createElement('option'); o.value=c; o.textContent=NAMES[c]; sel.appendChild(o); } sel.value=L;
+  sel.addEventListener('change',function(){ L=sel.value; try{ localStorage.setItem('aiwa-portage-lang',L); }catch(e){} applyLang(); });
+})();
+
 
 /* sealed messages: the same as in the application (RSA-OAEP SHA-256 for the key, AES-GCM for the text) */
 async function seal(pubSpki,text){
@@ -142,13 +181,13 @@ function join(f){
   var s=''; for(var i=1;i<=f.o;i++){ if(p[i]===undefined) return null; s+=p[i]; } delete pending[id]; return s;
 }
 async function send(obj){
-  var sealed=await seal(door.publicKey,JSON.stringify(Object.assign({n:nonce,p:pubB64,s:secret,b:browserId},obj)));
+  var sealed=await seal(door.publicKey,JSON.stringify(Object.assign({n:nonce,p:pubB64,s:secret,b:browserId,lg:L},obj)));
   var fs=frames(sealed);
   for(var i=0;i<fs.length;i++) await fetch('https://ntfy.sh/'+door.topic,{method:'POST',body:fs[i]});
 }
 
 /* what the phone answers */
-var messages={'not-invited':'This link is not valid. Ask the person who sent it for a new one.',taken:'This link is already in use by another browser. Ask the person who sent it to release it.',expired:'This invitation has expired.',time:'The time of this invitation is used up. Thank you for talking with me.',tokens:'The share of conversation of this invitation is used up. Thank you for talking with me.',busy:'I could not answer just now. Please say it again.'};
+function errText(e){ var m={'not-invited':'e_not_invited',taken:'e_taken',expired:'e_expired',time:'e_time',tokens:'e_tokens',busy:'e_busy'}; return tr(m[e]||'e_other'); }
 async function onFrame(text){
   var f; try{ f=JSON.parse(text); }catch(e){ return; }
   if(f.n!==nonce) return;
@@ -156,7 +195,7 @@ async function onFrame(text){
   var plain=await open(pair.privateKey,whole); if(!plain) return;
   var r; try{ r=JSON.parse(plain); }catch(e){ return; }
   clearTimeout(waiting); setState('');
-  if(r.e){ set('say',messages[r.e]||'Something went wrong.'); setOrb(''); if(r.e!=='busy'){ $('msg').disabled=true; $('send').disabled=true; } return; }
+  if(r.e){ set('say',errText(r.e)); setOrb(''); if(r.e!=='busy'){ $('msg').disabled=true; $('send').disabled=true; } return; }
   if(typeof r.left==='number'){ remaining=r.left; clock(); }
   show(r.say||'');
   extras(r);
@@ -165,22 +204,25 @@ async function onFrame(text){
 function extras(r){
   var box=$('extras'); if(!box) return;
   if(r.link && /^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(r.link)){
-    var a=document.createElement('a'); a.href=r.link; a.target='_blank'; a.rel='noopener noreferrer'; a.textContent='Profile · '+(r.linkName||''); box.appendChild(a);
+    var a=document.createElement('a'); a.href=r.link; a.target='_blank'; a.rel='noopener noreferrer'; a.textContent=tr('profile')+(r.linkName||''); box.appendChild(a);
   }
   if(r.doc && r.doc.text){
-    var b=document.createElement('button'); b.type='button'; b.textContent='Download · '+String(r.doc.title||'Document').slice(0,40);
+    var b=document.createElement('button'); b.type='button'; b.textContent=tr('download')+String(r.doc.title||tr('doc')).slice(0,40);
     b.onclick=function(){ var u=URL.createObjectURL(new Blob([String(r.doc.title||'')+'\n\n'+String(r.doc.text)],{type:'text/plain;charset=utf-8'})); var l=document.createElement('a'); l.href=u; l.download=(String(r.doc.title||'document').replace(/[^A-Za-z0-9 ._-]/g,'').trim()||'document')+'.txt'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(function(){ URL.revokeObjectURL(u); },4000); };
     box.appendChild(b);
   }
 }
-function setOrb(c){ $('orb').className='orb'+(head?' head':'')+(c?' '+c:''); }
+var look='head'; try{ look=localStorage.getItem('aiwa-portage-look')||'head'; }catch(e){}
+function setOrb(c){ $('orb').className='orb'+(head&&look!=='orb'?' head':'')+(c?' '+c:''); }
+function applyLook(){ $('look').textContent=(look==='orb')?'\u263A':'\u25C9'; if(!head) return; var h=(look!=='orb'); $('head').hidden=!h; $('orbsvg').style.display=h?'none':''; setOrb(''); }
+$('look').addEventListener('click',function(){ look=(look==='orb')?'head':'orb'; try{ localStorage.setItem('aiwa-portage-look',look); }catch(e){} applyLook(); });
 function setState(t){ set('state',t); setOrb(t==='thinking'?'think':''); if(head) head.state({thinks:t==='thinking'?1:0}); }
 function show(text){ set('say',text); speak(text); }
 function speak(text){
   if(!text) return;
   if(!('speechSynthesis' in window)){ if(head){ head.speaking(true); setTimeout(function(){ head.speaking(false); },Math.min(15000,text.length*65)); } return; }
   speechSynthesis.cancel();
-  var u=new SpeechSynthesisUtterance(text); u.lang=navigator.language||'en';
+  var u=new SpeechSynthesisUtterance(text); u.lang=TAG[L]||'en-US';
   u.onstart=function(){ setOrb('talk'); if(head) head.speaking(true); };
   u.onboundary=function(e){ if(head) head.boundary(text,e.charIndex,e.charLength); };
   u.onend=u.onerror=function(){ setOrb(''); if(head) head.speaking(false); };
@@ -188,19 +230,19 @@ function speak(text){
 }
 function clock(){
   clearInterval(tick); if(remaining===null) return;
-  var draw=function(){ var m=Math.max(0,Math.ceil(remaining/60)); set('left',m+' min left'); };
+  var draw=function(){ var m=Math.max(0,Math.ceil(remaining/60)); set('left',tr('left',{n:m})); };
   draw(); tick=setInterval(function(){ remaining=Math.max(0,remaining-1); if(remaining%30===0) draw(); },1000);
 }
 function ask(t,m,extra){
   setState('thinking'); clearTimeout(waiting);
-  waiting=setTimeout(function(){ setState(''); set('say','No answer. The phone that answers may be off, or Aiwa closed on it. Try again in a moment.'); },60000);
-  send(Object.assign({t:t,m:m},extra||{})).catch(function(){ setState(''); set('say','The message could not be sent. Check your connection.'); });
+  waiting=setTimeout(function(){ setState(''); set('say',tr('noans')); },60000);
+  send(Object.assign({t:t,m:m},extra||{})).catch(function(){ setState(''); set('say',tr('notsent')); });
 }
 
 /* the session: a pair of keys of this tab, the relay, and the first message */
 async function start(){
   $('gate').hidden=true; $('talk').hidden=false; set('say',''); setState('thinking');
-  if(window.AiwaHead&&!head){ try{ head=await AiwaHead.start($('head')); $('head').hidden=false; $('orbsvg').style.display='none'; setOrb(''); }catch(e){ head=null; } }
+  if(window.AiwaHead&&!head){ try{ head=await AiwaHead.start($('head')); applyLook(); }catch(e){ head=null; } }
   pair=await crypto.subtle.generateKey({name:'RSA-OAEP',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['decrypt','encrypt']);
   pubB64=b64(await crypto.subtle.exportKey('spki',pair.publicKey)); nonce=rand(16);
   es=new EventSource('https://ntfy.sh/'+door.topic+'/sse');
@@ -218,7 +260,7 @@ function stopCap(){ if(stream){ stream.getTracks().forEach(function(t){ t.stop()
 async function capture(k){
   stopCap();
   try{ stream=k==='screen'?await navigator.mediaDevices.getDisplayMedia({video:true}):await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}}); }
-  catch(e){ set('you','Not allowed, or not available on this device.'); return; }
+  catch(e){ set('you',tr('notallowed')); return; }
   kind=k; var v=$('vid'); v.srcObject=stream; try{ await v.play(); }catch(e){}
   $('preview').hidden=false; stream.getVideoTracks()[0].addEventListener('ended',stopCap);
 }
@@ -229,12 +271,12 @@ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) $('cam').hidde
 $('stopcap').addEventListener('click',stopCap);
 $('snap').addEventListener('click',function(){
   if(!stream||!ready) return; var v=$('vid');
-  var wait=90000-(Date.now()-lastShot); if(wait>0){ set('you','One picture every minute and a half: wait '+Math.ceil(wait/1000)+' s.'); return; }
+  var wait=90000-(Date.now()-lastShot); if(wait>0){ set('you',tr('onepic',{n:Math.ceil(wait/1000)})); return; }
   if(!v.videoWidth) return;
   var w=Math.min(384,v.videoWidth),h=Math.round(v.videoHeight*w/v.videoWidth),c=document.createElement('canvas'); c.width=w; c.height=h;
   c.getContext('2d').drawImage(v,0,0,w,h);
   var jpeg=c.toDataURL('image/jpeg',.55).split(',')[1]; lastShot=Date.now();
-  var cap=$('msg').value.trim(); $('msg').value=''; set('you',cap||'(a picture of your '+kind+')'); speechSynthesis&&speechSynthesis.cancel();
+  var cap=$('msg').value.trim(); $('msg').value=''; set('you',cap||tr('pic')); speechSynthesis&&speechSynthesis.cancel();
   ask('image',cap,{i:jpeg,k:kind});
 });
 /* a video of the guest's own: kept on their device, never uploaded. Nine images of it, taken at even steps, are laid out in one grid; only that small picture leaves, and it counts in the share of conversation like any picture. Limits: 60 MB, 10 minutes, one video every 3 minutes. */
@@ -242,13 +284,13 @@ var lastClip=0;
 $('clip').addEventListener('click',function(){ if(ready) $('clipfile').click(); });
 $('clipfile').addEventListener('change',async function(){
   var f=this.files&&this.files[0]; this.value=''; if(!f||!ready) return;
-  if(!/^video\//.test(f.type)){ set('you','This is not a video.'); return; }
-  if(f.size>60*1024*1024){ set('you','This video is too big (60 MB at most).'); return; }
-  var wait=180000-(Date.now()-lastClip); if(wait>0){ set('you','One video every 3 minutes: wait '+Math.ceil(wait/1000)+' s.'); return; }
+  if(!/^video\//.test(f.type)){ set('you',tr('notvideo')); return; }
+  if(f.size>60*1024*1024){ set('you',tr('toobig')); return; }
+  var wait=180000-(Date.now()-lastClip); if(wait>0){ set('you',tr('onevid',{n:Math.ceil(wait/1000)})); return; }
   var url=URL.createObjectURL(f), v=document.createElement('video'); v.muted=true; v.preload='auto'; v.playsInline=true; v.src=url;
   try{
     await new Promise(function(ok,no){ v.onloadedmetadata=ok; v.onerror=function(){ no(new Error('read')); }; });
-    if(!v.videoWidth||!isFinite(v.duration)||v.duration>600){ set('you',v.duration>600?'This video is too long (10 minutes at most).':'I cannot read this video.'); return; }
+    if(!v.videoWidth||!isFinite(v.duration)||v.duration>600){ set('you',v.duration>600?tr('toolong'):tr('noread')); return; }
     var cols=3,rows=3,tw=320,th=Math.max(90,Math.min(240,Math.round(v.videoHeight*tw/v.videoWidth)));
     var c=document.createElement('canvas'); c.width=cols*tw; c.height=rows*th; var g=c.getContext('2d'); g.fillStyle='#000'; g.fillRect(0,0,c.width,c.height);
     for(var i=0;i<cols*rows;i++){
@@ -257,18 +299,18 @@ $('clipfile').addEventListener('change',async function(){
       g.drawImage(v,(i%cols)*tw,Math.floor(i/cols)*th,tw,th);
     }
     var jpeg=c.toDataURL('image/jpeg',.55).split(',')[1]; lastClip=Date.now();
-    var cap=$('msg').value.trim(); $('msg').value=''; set('you',cap||'(a video of yours)'); speechSynthesis&&speechSynthesis.cancel();
+    var cap=$('msg').value.trim(); $('msg').value=''; set('you',cap||tr('vidcap')); speechSynthesis&&speechSynthesis.cancel();
     ask('image',cap,{i:jpeg,k:'video'});
-  }catch(e){ set('you','I cannot read this video.'); }
+  }catch(e){ set('you',tr('noread')); }
   finally{ URL.revokeObjectURL(url); }
 });
 window.addEventListener('pagehide',stopCap);
 var rec=null;
 $('mic').addEventListener('click',function(){
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){ set('you','This browser cannot listen: please write.'); return; }
+  if(!SR){ set('you',tr('nolisten')); return; }
   if(rec){ rec.stop(); return; }
-  rec=new SR(); rec.lang=navigator.language||'en'; rec.interimResults=false;
+  rec=new SR(); rec.lang=TAG[L]||'en-US'; rec.interimResults=false;
   $('mic').classList.add('on'); speechSynthesis&&speechSynthesis.cancel();
   rec.onresult=function(ev){ var t=ev.results[0][0].transcript; set('you',t); ask('say',t); };
   rec.onend=rec.onerror=function(){ rec=null; $('mic').classList.remove('on'); };
@@ -276,18 +318,19 @@ $('mic').addEventListener('click',function(){
 });
 
 /* the door: the public file of its owner, then the link's own secret opens it */
-function gate(t,button){ set('gatetext',t); $('go').hidden=!button; }
+var gs={k:'load',b:false,v:null};
+function gate(k,button,v){ gs={k:k,b:!!button,v:v||null}; renderGate(); }
+function renderGate(){ set('gatetext',tr(gs.k,gs.v)); $('go').hidden=!gs.b; if(door&&owner) set('who',tr('with',{o:owner})); }
 async function init(){
-  ready=true;
-  if(!/^[A-Za-z0-9-]{1,39}$/.test(owner)||secret.length<16){ gate('This link is not complete. Ask the person who sent it for the whole link.'); return; }
+  ready=true; applyLang();
+  if(!/^[A-Za-z0-9-]{1,39}$/.test(owner)||secret.length<16){ gate('nolink'); return; }
   try{
     var r=await fetch('https://raw.githubusercontent.com/'+owner+'/aiwa-portage/HEAD/Portage/portage.json',{cache:'no-store'});
     if(!r.ok) throw 0; door=await r.json();
-  }catch(e){ gate('This door does not exist, or is closed.'); return; }
-  if(!door.open){ gate('This door is closed for now.'); return; }
-  set('who','with '+owner);
-  gate(owner+' invited you to talk with an agent of hers. It can only talk. Press Start, then speak or write.',true);
-  $('go').addEventListener('click',function(){ start().catch(function(){ set('say','Something went wrong. Reload the page and try again.'); }); });
+  }catch(e){ gate('nodoor'); return; }
+  if(!door.open){ gate('closed'); return; }
+    gate('invited',true,{o:owner});
+  $('go').addEventListener('click',function(){ start().catch(function(){ set('say',tr('wrong')); }); });
 }
 init();
 })();
