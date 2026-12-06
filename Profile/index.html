@@ -28,7 +28,7 @@ a:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
 @keyframes d3{to{transform:translate(16vmax,-8vmax) scale(1.2)}}
 @media (prefers-reduced-motion:reduce){.aura i{animation:none}}
 /* the bands of glass, across the whole width, behind the face */
-.bands{position:absolute;left:0;right:0;bottom:calc(7svh + 54px);display:grid;gap:8px;z-index:1}
+.bands{position:static;display:grid;gap:8px;margin-top:14px}
 .band{display:flex;align-items:center;justify-content:space-between;height:clamp(54px,9svh,76px);padding:0 clamp(20px,5vw,56px);
   background:linear-gradient(90deg,rgba(255,255,255,.24),rgba(255,255,255,.09) 55%,rgba(255,255,255,.03));
   border-top:1px solid rgba(255,255,255,.34);border-bottom:1px solid rgba(255,255,255,.2);transition:background .35s var(--ease)}
@@ -40,16 +40,17 @@ a:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
 .head{position:absolute;z-index:2;pointer-events:none;width:120svh;height:156svh;left:max(calc(42vw - 26.4svh), calc(70vw - 60svh));top:-29.96svh;animation:float 9s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.2svh)}}
 @media (prefers-reduced-motion:reduce){.head{animation:none}}
-.mark{position:absolute;z-index:3;left:clamp(20px,5vw,56px);top:clamp(18px,3svh,32px)}
+.stack{position:absolute;z-index:3;left:0;right:0;top:clamp(18px,3svh,32px)}
+.mark{position:static;padding-left:clamp(20px,5vw,56px)}
 .mark b{display:inline-block;font-weight:700;letter-spacing:.34em;font-size:15px}
 .mark .over{display:block;margin-bottom:6px;font-size:11px;font-weight:400;letter-spacing:.22em;text-transform:uppercase;opacity:.72}
 .mark .sub{display:inline-block;margin-left:14px;font-size:11px;font-weight:400;letter-spacing:.22em;text-transform:uppercase;opacity:.72;vertical-align:1px}
-.mark p{margin:2px 0 0;font-size:clamp(26px,4.2vw,52px);font-weight:300;line-height:1.02;letter-spacing:-.04em;max-width:9ch}
+.mark p{margin:8px 0 0;font-size:clamp(26px,4.2vw,52px);font-weight:300;line-height:1.02;letter-spacing:-.04em;max-width:9ch}
 .tags{position:absolute;z-index:3;left:0;max-width:min(560px,56vw);bottom:calc(7svh + 54px + 2*clamp(54px,9svh,76px) + 20px);display:grid;gap:6px;padding:0 clamp(20px,5vw,56px);text-shadow:0 1px 8px rgba(0,0,0,.7);font-family:var(--mono);font-size:clamp(12px,1.5vw,15px);letter-spacing:.04em;line-height:1.45;color:var(--dim)}
 .tags strong{color:var(--text);font-weight:700}
 /* the lines sit right under the title (not far down, over the bands) */
 .tags:not(.inmark){display:none}
-.inmark{display:grid;position:static;padding:0;margin-top:12px;max-width:min(430px,70vw);font-size:12px;line-height:1.4;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.inmark{display:grid;position:static;padding:0;margin-top:18px;max-width:min(430px,70vw);font-size:12px;line-height:1.4;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 @media (max-height:520px){
   .inmark{font-size:11px;line-height:1.35;max-width:min(430px,50vw)}
   .mark p{font-size:clamp(22px,4.2vw,34px)}
@@ -62,11 +63,14 @@ a:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
 </head>
 <body>
 <div class="aura"><i></i><i></i><i></i></div>
+<div class="stack">
 <div class="mark"><span class="over">Adversarial Agent Architecture</span><b>AIWA</b><p>From agent to <em>angel.</em></p><div class="tags inmark"><span><strong>0$.</strong> No subscription. With the tools you already use.</span><span><strong>Free Unlimited AI interview</strong> for recruiters</span></div></div>
 <div class="tags"><span><strong>0$.</strong> No subscription. With the tools you already use.</span><span><strong>Free Unlimited AI interview</strong> for recruiters</span></div>
 <nav class="bands">
   <a class="band lit" href="https://theodoreyong9.github.io/Aiwa_public/app.html">The App<span aria-hidden="true">→</span></a>
   <a class="band" href="https://theodoreyong9.github.io/Aiwa_public/manifest/agent-centric-value-system.pdf">The Manifest<span aria-hidden="true">→</span></a>
 </nav>
+</div>
+
 </body>
 </html>
