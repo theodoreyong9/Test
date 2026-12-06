@@ -47,11 +47,11 @@ a:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
 .mark p{margin:2px 0 0;font-size:clamp(26px,4.2vw,52px);font-weight:300;line-height:1.02;letter-spacing:-.04em;max-width:9ch}
 .tags{position:absolute;z-index:3;left:0;max-width:min(560px,56vw);bottom:calc(7svh + 54px + 2*clamp(54px,9svh,76px) + 20px);display:grid;gap:6px;padding:0 clamp(20px,5vw,56px);text-shadow:0 1px 8px rgba(0,0,0,.7);font-family:var(--mono);font-size:clamp(12px,1.5vw,15px);letter-spacing:.04em;line-height:1.45;color:var(--dim)}
 .tags strong{color:var(--text);font-weight:700}
-.inmark{display:none}
-/* a short screen (a phone on its side): the lines sit under the title, not over the bands */
+/* the lines sit right under the title (not far down, over the bands) */
+.tags:not(.inmark){display:none}
+.inmark{display:grid;position:static;padding:0;margin-top:12px;max-width:min(430px,70vw);font-size:12px;line-height:1.4;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 @media (max-height:520px){
-  .tags:not(.inmark){display:none}
-  .inmark{display:grid;position:static;padding:0;margin-top:10px;max-width:min(430px,50vw);font-size:11px;line-height:1.35;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+  .inmark{font-size:11px;line-height:1.35;max-width:min(430px,50vw)}
   .mark p{font-size:clamp(22px,4.2vw,34px)}
 }
 .mark em{font-style:normal;font-weight:700;background:linear-gradient(100deg,var(--pink),var(--violet) 55%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
