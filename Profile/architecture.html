@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aiwa — the architecture</title>
-<meta name="description" content="The structure of a mandate and the protocol behind Aiwa.">
+<meta name="description" content="What sits under the one face of Aiwa: the structure of a situation, and the protocol behind it.">
 <meta name="theme-color" content="#050408">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -453,7 +453,7 @@ a.back:hover{color:var(--text)}
 
 <header>
   <a class="logo" href="index.html"><b>AIWA</b></a>
-  <nav class="hn"><a href="product.html">Product</a><a href="architecture.html">Architecture</a></nav><a class="pill" href="https://theodoreyong9.github.io/Aiwa_public/app.html#get">Get it free</a>
+  <nav class="hn"><a href="product.html">Product</a><a href="architecture.html">Architecture</a><a href="manifest/agent-centric-value-system.pdf">Manifest</a></nav><a class="pill" href="https://theodoreyong9.github.io/Aiwa_public/app.html#get">Get it free</a>
 </header>
 
 <main>
@@ -461,12 +461,12 @@ a.back:hover{color:var(--text)}
   <a class="back mono" href="index.html">← Home</a>
   <p class="mono">Architecture</p>
   <h1>How it is built,<br><em class="g">written down.</em></h1>
-  <p class="lead">The structure of a mandate, and the protocol: a value transfer with no global state, and the yellow paper that specifies it.</p>
+  <p class="lead">What sits under the one face: the structure of every situation, and the protocol: a value transfer with no global state, and the yellow paper that specifies it.</p>
 </div>
 <section id="structure">
-  <p class="mono">Mandates, as a structure</p>
-  <h2>A space of mandates.<br><em class="g">Compose one.</em></h2>
-  <p class="lead" style="margin-top:28px;max-width:62ch">A mandate is a tuple: <b>for whom, facing, context, rights, tempo, answers to</b>. The rights are a set. Five rules say which tuples can exist, so a new mandate is placed in the space before anything is built. Pick a coordinate for each, or start from one that exists.</p>
+  <p class="mono">Under the one face, as a structure</p>
+  <h2>A space of situations.<br><em class="g">Compose one.</em></h2>
+  <p class="lead" style="margin-top:28px;max-width:62ch">There is one face, the Angel, and each situation it works in is a tuple (a mandate): <b>for whom, facing, context, rights, tempo, answers to</b>. Your own context is always part of it; the context of the situation completes it. The rights are a set. Five rules say which tuples can exist, so a new mandate is placed in the space before anything is built. Pick a coordinate for each, or start from one that exists.</p>
   <div class="composer" id="composer">
     <p class="sentence" id="sentence"></p>
     <p class="mono presetline" id="presets"></p>
@@ -474,7 +474,7 @@ a.back:hover{color:var(--text)}
   </div>
   <div class="steps">
     <div><span class="mono">Rule 1 · Responsibility</span><h3>Whoever it acts for answers for it.</h3><p>Owner for owner, each speaker for both speakers, each party for its own.</p></div>
-    <div><span class="mono">Rule 2 · At least one right</span><h3>A mandate gives something to do.</h3><p>No right, no mandate.</p></div>
+    <div><span class="mono">Rule 2 · At least one right</span><h3>A situation gives something to do.</h3><p>No right, no situation.</p></div>
     <div><span class="mono">Rule 3 · Least privilege</span><h3>It reads no more than its widest right needs.</h3><p>Acting reads everything. Suggesting reads the momentum and the conversation. Translating reads only the words.</p></div>
     <div><span class="mono">Rule 4 · Target</span><h3>Every right goes toward the one it is for.</h3><p>Acting is on the world, never on a person. A person across is spoken to, translated, or watched for you.</p></div>
     <div><span class="mono">Rule 5 · Clock</span><h3>A tempo is the tempo of something.</h3><p>On demand keeps time with the world and with you, days with you, live with a person, time-boxed with an agent, standing with a guest.</p></div>
@@ -821,7 +821,7 @@ if(h1&&!h1.dataset.split){ h1.dataset.split='1';
   var lines=h1.innerHTML.split(/<br\s*\/?>/i); h1.innerHTML=lines.map(function(l,k){return '<span class="ln"><span style="--k:'+k+'">'+l+'</span></span>';}).join(''); }
 var hero=document.querySelector('.hero'); if(hero){ var cue=el('div','scrollcue mono','Scroll'); hero.appendChild(cue); }
 /* the band */
-if(hero){ var words=['Mandates','Contexting','Living identity','Your GitHub','Bilateral exchange','Beyond the app paradigm']; var one=words.map(function(w){return '<span>'+w+'</span>';}).join('');
+if(hero){ var words=['One face','Contexting','Living identity','Your GitHub','Bilateral exchange','Beyond the app paradigm']; var one=words.map(function(w){return '<span>'+w+'</span>';}).join('');
   var band=el('div','band'); band.setAttribute('aria-hidden','true'); band.innerHTML='<div class="track">'+one+one+'</div>'; hero.parentNode.insertBefore(band,hero.nextSibling); }
 /* the signature before the foot */
 var foot=document.querySelector('footer'); if(foot){ var wm=el('div','wm','AIWA'); wm.setAttribute('aria-hidden','true'); foot.parentNode.insertBefore(wm,foot); }
