@@ -197,7 +197,7 @@ async function onFrame(text){
   clearTimeout(waiting); setState('');
   if(r.e){ set('say',errText(r.e)); setOrb(''); if(r.e!=='busy'){ $('msg').disabled=true; $('send').disabled=true; } return; }
   if(typeof r.left==='number'){ remaining=r.left; clock(); }
-  show(r.say||'');
+  if(r.mode==='interpreter'){ if(!interp){ interp=true; interpListen(); } if(r.say) show(r.say); } else show(r.say||'');
   extras(r);
 }
 /* what the agent hands over: the owner's profile (a link the phone made, never one the model wrote) and a document to keep */
@@ -225,7 +225,7 @@ function speak(text){
   var u=new SpeechSynthesisUtterance(text); u.lang=TAG[L]||'en-US';
   u.onstart=function(){ setOrb('talk'); if(head) head.speaking(true); };
   u.onboundary=function(e){ if(head) head.boundary(text,e.charIndex,e.charLength); };
-  u.onend=u.onerror=function(){ setOrb(''); if(head) head.speaking(false); };
+  u.onend=u.onerror=function(){ setOrb(''); if(head) head.speaking(false); if(interp) setTimeout(interpListen,400); };
   speechSynthesis.speak(u);
 }
 function clock(){
@@ -305,7 +305,16 @@ $('clipfile').addEventListener('change',async function(){
   finally{ URL.revokeObjectURL(url); }
 });
 window.addEventListener('pagehide',stopCap);
-var rec=null;
+var rec=null, interp=false;
+/* the interpreter: the page listens by itself, sends each sentence, says what comes back, listens again */
+function interpListen(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR||rec) return;
+  if(window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending)) return;
+  rec=new SR(); rec.lang=TAG[L]||'en-US'; rec.interimResults=false; $('mic').classList.add('on');
+  rec.onresult=function(ev){ var t=ev.results[0][0].transcript; set('you',t); ask('say',t); };
+  rec.onend=rec.onerror=function(){ rec=null; $('mic').classList.remove('on'); if(interp) setTimeout(interpListen,400); };
+  try{ rec.start(); }catch(e){ rec=null; }
+}
 $('mic').addEventListener('click',function(){
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){ set('you',tr('nolisten')); return; }
