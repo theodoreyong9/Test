@@ -3,229 +3,394 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aiwa — the product</title>
-<meta name="description" content="What Aiwa does today: one face, five zones, context exchanged between people, each with their own AI, free interviews for recruiters, support and sales.">
+<title>Aiwa — what it does</title>
+<meta name="description" content="What Aiwa does today: interviews, support and sales with everyone&#x27;s own AI, a prompter in your calls, an interpreter, a profile that adapts, and value without a chain.">
 <meta name="theme-color" content="#050408">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;500;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;500;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--ground:#050408;--text:#f4efe6;--dim:#a79fb8;--violet:#8b50d8;--pink:#f47bcb;--cyan:#55d9ed;--line:#2c2347;--pad:clamp(20px,5vw,72px);
---sans:'Geist',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+:root{--ground:#050408;--ink:#f4efe6;--dim:#a79fb8;--faint:#5d5473;--violet:#8b50d8;--pink:#f47bcb;--cyan:#55d9ed;--line:#2c2347;--pad:clamp(20px,5vw,72px);--sans:'Geist',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;--ease:cubic-bezier(.2,.7,.1,1);--mx:0;--my:0;--grad:linear-gradient(100deg,var(--pink),var(--violet) 55%,var(--cyan))}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(1100px 640px at 88% -8%,rgba(139,80,216,.24),transparent 62%),radial-gradient(900px 600px at -4% 18%,rgba(244,123,203,.12),transparent 62%),var(--ground);color:var(--text);font:17px/1.6 var(--sans);overflow-x:clip}
+html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
 a{color:inherit}
+img{max-width:100%}
 ::selection{background:var(--pink);color:var(--ground)}
-.mono{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-.g{background:linear-gradient(100deg,var(--pink),var(--violet) 55%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--pad);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(5,4,8,.62);border-bottom:1px solid rgba(255,255,255,.06)}
+em{font-style:normal}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* grain over everything */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.bar{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--grad);z-index:100}
+header{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px var(--pad)}
 .logo{font-weight:700;letter-spacing:.32em;text-decoration:none}
-.hn{display:flex;gap:22px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
-.hn a{text-decoration:none;color:var(--dim)}
-.hn a:hover,.hn a.on{color:var(--text)}
-.pill{border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.hn{display:flex;gap:22px;font:400 12px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.hn a{text-decoration:none;color:var(--dim)}.hn a:hover,.hn a.on{color:var(--ink)}
+.hr{display:flex;gap:10px;align-items:center}
+.pill{border:1px solid var(--line);border-radius:999px;padding:9px 16px;font:400 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;white-space:nowrap;background:rgba(5,4,8,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--ink);cursor:pointer}
 .pill:hover{border-color:var(--pink)}
 @media(max-width:640px){.hn{display:none}}
-main{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
-.hero{display:grid;gap:36px;padding:clamp(36px,6vw,84px) 0 clamp(40px,6vw,80px);align-items:center}
-@media(min-width:900px){.hero{grid-template-columns:1.25fr .75fr}}
-h1{font-weight:300;font-size:clamp(44px,8vw,108px);line-height:.98;letter-spacing:-.045em;margin:12px 0 0}
-h1 em{font-style:normal;font-weight:700}
-h2{font-weight:300;font-size:clamp(32px,5vw,62px);line-height:1.03;letter-spacing:-.04em;margin:12px 0 0;max-width:20ch}
-h2 em{font-style:normal;font-weight:700}
-h3{margin:0 0 6px;font-size:20px;font-weight:700;letter-spacing:-.01em}
-.lead{font-size:clamp(18px,2vw,22px);color:#d8d0e6;max-width:48ch;margin:20px 0 0}
-.promises{display:grid;gap:12px;margin:28px 0 0;max-width:580px}
-.promise{border:1px solid var(--line);border-radius:18px;padding:14px 18px;background:rgba(255,255,255,.025);font-size:16px;color:#e6e0f0}
-.promise b{color:var(--text);font-weight:700}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.btn{display:inline-block;border-radius:999px;padding:14px 26px;text-decoration:none;font-size:16px;border:1px solid var(--line)}
+main{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+.full{width:100vw;margin-left:calc(50% - 50vw)}
+.btn{display:inline-block;border-radius:999px;padding:15px 28px;text-decoration:none;font-size:16px;border:1px solid var(--line);transition:transform .35s var(--ease),filter .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
 .btn.main{background:var(--pink);color:var(--ground);border-color:var(--pink);font-weight:500}
 .btn.main:hover{filter:brightness(1.08)}
 .btn.line:hover{border-color:var(--pink)}
-.face{position:relative;display:grid;place-items:center;min-height:280px}
-.face::before{content:"";position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle,rgba(244,123,203,.34),rgba(139,80,216,.2) 45%,transparent 70%);filter:blur(10px)}
-.face img{position:relative;width:min(78%,340px);height:auto}
-section{padding:clamp(52px,8vw,108px) 0;border-top:1px solid #1d1830}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:34px}
-.card{border:1px solid var(--line);border-radius:18px;padding:20px 22px;background:rgba(255,255,255,.02)}
-.card .mono{display:block;margin-bottom:8px}
+h2{font-weight:300;font-size:clamp(34px,6vw,92px);line-height:.98;letter-spacing:-.05em;margin:14px 0 0;max-width:16ch}
+h2 em{font-weight:700}
+h3{margin:0 0 8px;font-size:21px;font-weight:700;letter-spacing:-.015em}
+.lead{font-size:clamp(18px,1.9vw,22px);color:#d8d0e6;max-width:56ch;margin:22px 0 0}
+section{padding:clamp(70px,10vw,150px) 0}
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100svh;overflow:hidden;display:grid;grid-template-rows:1fr auto;padding:0}
+.hero .bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero .bg i{position:absolute;border-radius:50%;filter:blur(80px);will-change:transform}
+.hero .bg i:nth-child(1){width:62vw;height:62vw;left:-14vw;top:2vh;background:radial-gradient(circle,rgba(244,123,203,.55),transparent 65%);animation:fl1 18s ease-in-out infinite alternate}
+.hero .bg i:nth-child(2){width:56vw;height:56vw;right:-12vw;top:-12vh;background:radial-gradient(circle,rgba(139,80,216,.6),transparent 65%);animation:fl2 21s ease-in-out infinite alternate}
+.hero .bg i:nth-child(3){width:38vw;height:38vw;right:20vw;bottom:-6vh;background:radial-gradient(circle,rgba(85,217,237,.32),transparent 65%);animation:fl1 24s ease-in-out infinite alternate-reverse}
+@keyframes fl1{to{transform:translate3d(9vw,6vh,0) scale(1.15)}}
+@keyframes fl2{to{transform:translate3d(-10vw,10vh,0) scale(.9)}}
+#field{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:.9}
+.stagehero{position:relative;z-index:2;min-height:calc(100svh - 150px);padding:0 var(--pad);display:flex;align-items:center}
+.mega{margin:0;position:absolute;left:var(--pad);right:var(--pad);top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;font-weight:800;text-transform:uppercase;line-height:.8;letter-spacing:-.06em;font-size:clamp(54px,16.2vw,300px);pointer-events:none}
+.mega span{display:block;white-space:nowrap}
+.mega .w1{position:relative;z-index:1;transform:translate3d(calc(var(--mx)*-16px),calc(var(--my)*-8px),0)}
+.mega .w2{margin-top:.04em;z-index:4;transform:translate3d(calc(var(--mx)*12px),calc(var(--my)*8px),0);position:relative;z-index:4}
+.kick{position:absolute;left:var(--pad);top:clamp(90px,14vh,150px);margin:0;font-size:clamp(18px,2.2vw,28px);font-weight:300;color:#d8d0e6}
+.face{position:absolute;z-index:3;right:calc(var(--pad)*.4);bottom:-2%;height:92%;aspect-ratio:1000/1300;pointer-events:none;perspective:1200px}
+.face .head{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:translate3d(calc(var(--mx)*18px),calc(var(--my)*12px),0) rotateY(calc(var(--mx)*-7deg)) rotateX(calc(var(--my)*4deg));-webkit-mask-image:linear-gradient(#000 80%,transparent 99%);mask-image:linear-gradient(#000 80%,transparent 99%);filter:drop-shadow(0 0 60px rgba(244,123,203,.28));animation:bob 7s ease-in-out infinite alternate}
+@keyframes bob{to{translate:0 -1.4%}}
+.face .rings{position:absolute;left:38%;top:34%;width:0;height:0}
+.face .rings i{position:absolute;left:-22vmin;top:-22vmin;width:44vmin;height:44vmin;border:1px solid rgba(244,123,203,.5);border-radius:50%;animation:ring 4.8s ease-out infinite;opacity:0}
+.face .rings i:nth-child(2){animation-delay:1.6s}.face .rings i:nth-child(3){animation-delay:3.2s}
+@keyframes ring{0%{transform:scale(.3);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+.herobot{position:relative;z-index:5;display:grid;gap:22px;padding:22px var(--pad) 30px;border-top:1px solid rgba(255,255,255,.14);background:linear-gradient(transparent,rgba(5,4,8,.7));align-items:end}
+@media(min-width:900px){.herobot{grid-template-columns:1.1fr .9fr}}
+.herobot .lead{margin:0;max-width:50ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+@media(min-width:900px){.cta{justify-content:flex-end}}
+@media(max-width:760px){.face{right:-22%;height:62%;opacity:.95}.mega{font-size:clamp(48px,19vw,130px)}.kick{top:84px}}
+/* strip */
+.strip{overflow:hidden;border-top:1px solid #1d1830;border-bottom:1px solid #1d1830;padding:15px 0;white-space:nowrap}
+.strip div{display:inline-block;animation:run 46s linear infinite;font:400 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.strip b{color:var(--pink);font-weight:400;margin:0 22px}
+@keyframes run{to{transform:translateX(-50%)}}
+/* ---------- SCENES: tall section, sticky stage, --p from the scroll (JS); without JS the end state is shown ---------- */
+.scene{--p:1;position:relative;padding:0;border-top:1px solid #1d1830}
+.js .scene{--p:0;height:var(--h,300vh)}
+.stage{padding:clamp(70px,9vw,130px) 0 clamp(50px,7vw,100px)}
+.js .stage{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:84px 0 30px;overflow:hidden}
+.stage .head{max-width:1320px;margin:0 auto;width:100%;padding:0 var(--pad)}
+.stage h2{font-size:clamp(30px,5vw,74px)}
+.stage .viz{width:100%;max-width:1320px;margin:clamp(20px,3vw,40px) auto 0;padding:0 var(--pad)}
+.js .stage .viz{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.js .stage .viz>*{width:100%;max-height:100%}
+.js .svgviz{height:100%}
+.caps{position:relative;display:grid;gap:10px;max-width:1320px;margin:0 auto;width:100%;padding:0 var(--pad)}
+.cap{margin:0;color:var(--dim);font-size:clamp(16px,1.7vw,21px);max-width:60ch}
+.cap b{color:var(--ink);font-weight:500}
+.js .caps{min-height:4.2em;display:block}
+.js .cap{position:absolute;left:var(--pad);top:0;opacity:0;transition:opacity .45s}
+.js .cap.on{opacity:1}
+.svgviz{width:100%;height:auto;display:block;overflow:visible}
+.svgviz text{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;fill:var(--dim)}
+/* A: contexting */
+.pk{transform-box:fill-box}
+#pk1{transform:translateX(calc(clamp(0,var(--p)/.3,1)*740px))}
+#pk2{transform:translateX(calc((1 - clamp(0,(var(--p) - .55)/.3,1))*740px));opacity:clamp(0,(var(--p) - .52)*30,1)}
+#pk1{opacity:calc(1 - clamp(0,(var(--p) - .32)*40,1)*1)}
+#lock1{opacity:clamp(0,(var(--p) - .12)*9,1)}
+#aiR{opacity:calc(.35 + clamp(0,(var(--p) - .33)*8,1)*.65)}
+#aiRg{opacity:clamp(0,(var(--p) - .33)*8,1) ;transform:scale(calc(1 + clamp(0,(var(--p) - .33)*3,1)*.25));transform-origin:center;transform-box:fill-box}
+#aiL{opacity:calc(.35 + clamp(0,(var(--p) - .86)*10,1)*.65)}
+/* B: the call whispered */
+.call{position:relative;border:1px solid var(--line);border-radius:26px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));padding:clamp(18px,2.6vw,36px);width:100%}
+.call .top{display:flex;align-items:center;gap:14px;font:400 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.call .dot{width:10px;height:10px;border-radius:50%;background:#ff5c7a;animation:ping 1.6s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,92,122,.6)}70%,100%{box-shadow:0 0 0 12px rgba(255,92,122,0)}}
+.call .wave{margin-left:auto;display:flex;gap:3px;align-items:center;height:28px}
+.call .wave i{display:block;width:3px;border-radius:2px;background:linear-gradient(var(--pink),var(--cyan));height:30%;animation:wv 1.1s ease-in-out infinite}
+.call .wave i:nth-child(3n){animation-delay:-.3s}.call .wave i:nth-child(3n+1){animation-delay:-.7s}.call .wave i:nth-child(4n){animation-duration:.8s}
+@keyframes wv{50%{height:100%}}
+.ex{display:grid;gap:14px 40px;padding:26px 0;border-top:1px solid var(--line);margin-top:22px}
+@media(min-width:860px){.ex{grid-template-columns:1fr 1fr;align-items:center}}
+.ex .q{font-size:clamp(28px,4.4vw,64px);line-height:1;letter-spacing:-.045em;font-weight:500;margin:0}
+.ex .w{border-left:2px solid var(--pink);padding:2px 0 2px 22px;font:400 clamp(15px,1.6vw,21px)/1.5 var(--mono);color:#ffd6f0}
+.ex .w .tag{display:inline-block;margin-top:12px;border:1px solid var(--pink);border-radius:999px;padding:5px 14px;font-size:.74em;letter-spacing:.06em;color:#ffd6f0}
+.ex .who{display:block;margin-bottom:8px;font:400 11px var(--mono);letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+.js .ex{position:absolute;left:0;right:0;margin:0;border:0;opacity:0;visibility:hidden;transition:opacity .55s var(--ease),visibility .55s}
+.js .ex.on{opacity:1;visibility:visible}
+.js .ex .q{transform:translateY(26px);transition:transform .8s var(--ease)}
+.js .ex.on .q{transform:none}
+.js .ex .w{clip-path:inset(0 100% 0 0);transition:clip-path 1s var(--ease) .5s}
+.js .ex.on .w{clip-path:inset(0 0 0 0)}
+.exs{position:relative}
+.js .exs{height:clamp(220px,34vh,330px)}
+.dots{display:flex;gap:8px;margin-top:14px}.dots i{width:30px;height:2px;background:#2c2347;transition:background .4s}.dots i.on{background:var(--pink)}
+/* C: tags decide */
+.files{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative}
+@media(max-width:760px){.files{grid-template-columns:repeat(2,1fr)}}
+.file{--g:1;position:relative;border:1px solid var(--line);border-radius:18px;padding:16px 18px 18px;background:rgba(255,255,255,.02);min-height:118px;overflow:hidden}
+.file .n{font-weight:600;letter-spacing:-.02em;font-size:clamp(16px,1.6vw,20px);display:block}
+.file .t{display:inline-block;margin-top:14px;font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:5px 12px;border:1px solid var(--line);color:var(--dim)}
+.file.ok{border-color:rgba(244,123,203,calc(.25 + var(--g)*.75));background:rgba(244,123,203,calc(var(--g)*.09));box-shadow:0 0 calc(var(--g)*40px) rgba(244,123,203,calc(var(--g)*.25))}
+.file.ok .t{border-color:var(--pink);color:#ffd6f0}
+.file.no{opacity:.55}
+.file.no::after{content:"";position:absolute;right:16px;top:16px;width:14px;height:11px;border:2px solid var(--faint);border-radius:3px;background:rgba(0,0,0,.2)}
+.file.ok{--g:clamp(0,calc(var(--p)*11 - var(--i)*.85),1)}
+.beam{position:absolute;left:-2%;right:-2%;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);box-shadow:0 0 24px var(--cyan);top:calc(var(--p)*100%);opacity:calc(1 - clamp(0,(var(--p) - .92)*14,1))}
+.legend{display:flex;gap:26px;flex-wrap:wrap;margin-top:22px;font:400 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+/* D: the ranked, sealed results */
+.rank{position:relative;display:grid;gap:12px}
+.cand{--slot:0;--from:0;display:grid;grid-template-columns:auto 1fr minmax(90px,28%) auto auto;gap:18px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:16px 22px;background:rgba(255,255,255,.025);transform:translateY(calc((var(--from) - var(--slot))*calc(clamp(0,var(--p)*3.2 - .3,1)*-1 + 1)*84px))}
+.cand .av{width:46px;height:46px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-weight:700;color:var(--ground)}
+.cand .nm{font-weight:600;letter-spacing:-.02em;font-size:clamp(17px,1.8vw,22px)}
+.cand .sub{display:block;font:400 12px var(--mono);letter-spacing:.08em;color:var(--dim);text-transform:uppercase;margin-top:2px}
+.cand .sc{width:clamp(110px,22vw,320px);height:8px;border-radius:6px;background:#1b1530;overflow:hidden}
+.cand .sc i{display:block;height:100%;width:calc(var(--s)*1%*clamp(0,var(--p)*2.2,1));background:var(--grad);border-radius:6px}
+.cand .num{font:500 28px var(--mono);min-width:2.2em;text-align:right}
+.cand .seal{font:400 11px var(--mono);letter-spacing:.12em;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--dim);text-transform:uppercase;margin-left:10px;white-space:nowrap}
+/* E: the portage */
+#env1{transform:translateX(calc((var(--p)*2 - floor(var(--p)*2))*0px))}
+.pt{animation:none}
+/* rows, cards, cols */
+.rows{margin-top:clamp(36px,5vw,70px);border-top:1px solid var(--line)}
+.row{position:relative;display:grid;gap:8px 28px;padding:30px 4px;border-bottom:1px solid var(--line);overflow:hidden}
+@media(min-width:900px){.row{grid-template-columns:200px 1fr 1.3fr;align-items:baseline}}
+.row p{margin:0;color:var(--dim);font-size:16px}
+.row h3{font-size:clamp(22px,2.6vw,34px);font-weight:500;letter-spacing:-.03em;margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:clamp(36px,5vw,64px)}
+.card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:22px;padding:24px 26px 30px;background:rgba(255,255,255,.02)}
+.card .mono{display:block;margin-bottom:34px}
 .card p{margin:0;color:var(--dim);font-size:15.5px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;margin-top:34px}
-.steps>div{border-top:1px solid var(--line);padding-top:16px}
-.steps p{margin:6px 0 0;color:var(--dim);font-size:16px}
-.diagram{width:100%;max-width:780px;margin:34px 0 0}
-.diagram text{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;fill:#a79fb8}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:clamp(40px,6vw,80px);border-top:1px solid var(--line)}
+.col{padding:22px 26px 30px 0}
+@media(min-width:900px){.col+.col{padding-left:26px;border-left:1px solid var(--line)}}
+.col .n{font:400 12px var(--mono);color:var(--pink);letter-spacing:.14em}
+.col p{margin:6px 0 0;color:var(--dim);font-size:16px}
+.spot::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--sx,50%) var(--sy,50%),rgba(244,123,203,.14),transparent 60%)}
+.spot:hover::before{opacity:1}
+.big{font-size:clamp(40px,9vw,150px);line-height:.92;letter-spacing:-.065em;font-weight:300;margin:14px 0 0;max-width:12ch}
+.big em{font-weight:700}
+/* forget */
+.cross{display:flex;flex-wrap:wrap;gap:0 .45em;margin:22px 0 0;font-size:clamp(38px,10.2vw,165px);line-height:1.02;letter-spacing:-.06em;font-weight:300;text-transform:uppercase}
+.cross span{position:relative;color:#6a6080}
+.cross span::after{content:"";position:absolute;left:-2%;right:-2%;top:54%;height:.07em;background:var(--pink);transform:scaleX(1);transform-origin:0 50%;transition:transform .8s var(--ease)}
+.js .cross span::after{transform:scaleX(0)}
+.js .cross.in span::after{transform:scaleX(1)}
+.cross span:nth-child(2)::after{transition-delay:.12s}.cross span:nth-child(3)::after{transition-delay:.24s}.cross span:nth-child(4)::after{transition-delay:.36s}.cross span:nth-child(5)::after{transition-delay:.48s}.cross span:nth-child(6)::after{transition-delay:.6s}.cross span:nth-child(7)::after{transition-delay:.72s}
+.ask{font-size:clamp(44px,9vw,150px);line-height:.95;letter-spacing:-.06em;font-weight:700;margin:clamp(30px,5vw,70px) 0 0;text-transform:uppercase}
 .note{margin:28px 0 0;max-width:70ch;color:var(--dim);font-size:15.5px}
-details.more{margin-top:30px}
-details.more summary{cursor:pointer;list-style:none;display:inline-flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:11px 20px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
-details.more summary::-webkit-details-marker{display:none}
-details.more summary::after{content:"+";font-size:16px;color:var(--dim)}
-details.more[open] summary{border-color:var(--pink)}
-.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:30px}
-.dl a{border:1px solid var(--line);border-radius:18px;padding:18px 20px;text-decoration:none;background:rgba(255,255,255,.02)}
-.dl a:hover{border-color:var(--pink)}
-.dl b{display:block;font-size:20px;margin-top:4px}
-.ais{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.ais span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-family:var(--mono);font-size:12px;letter-spacing:.08em}
-.positions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:34px}
-.positions:empty{display:none}
+.positions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:34px}.positions:empty{display:none}
 .pos{border:1px solid var(--line);border-radius:18px;padding:22px 24px 24px;background:rgba(244,123,203,.04)}
 .pos h3{margin:10px 0 18px;font-size:24px;line-height:1.15}
 .pos .nofall{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;line-height:1.6;color:#c9c1d8}
 .pos .nofall a{border-bottom:1px solid var(--pink)}
 .pos .keyline{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
-.pos .keyline code{font-family:var(--mono);font-size:12px;word-break:break-all}
-.pos .keyline button{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:none;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:36px}
-.contacts{margin:36px 0 0}
-.contacts ul{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-.contacts li{padding:9px 16px;border:1px solid var(--line);border-radius:999px;font-family:var(--mono);font-size:12px;letter-spacing:.08em}
-.contacts a{text-decoration:none}
-.contacts a:hover{color:var(--pink)}
-footer{border-top:1px solid #1d1830;padding:clamp(48px,7vw,96px) var(--pad);text-align:center}
-footer h2{margin:0 auto;max-width:none}
-footer p{color:var(--dim);margin:14px 0 0}
-footer nav{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:26px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
-footer nav a{text-decoration:none;color:var(--dim)}
-footer nav a:hover{color:var(--text)}
-.rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
-.rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.pos .keyline code{font:400 12px var(--mono);word-break:break-all}
+.pos .keyline button{font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;background:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.contacts{margin:36px 0 0}.contacts ul{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.contacts li{padding:9px 16px;border:1px solid var(--line);border-radius:999px;font:400 12px var(--mono);letter-spacing:.08em}
+.contacts a{text-decoration:none}.contacts a:hover{color:var(--pink)}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:38px}
+.dl a{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:20px;padding:22px 24px;text-decoration:none;background:rgba(255,255,255,.02)}
+.dl a:hover{border-color:var(--pink)}.dl b{display:block;font-size:24px;margin-top:6px;letter-spacing:-.02em}
+.ais{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.ais span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font:400 12px var(--mono);letter-spacing:.08em}
+.finale{position:relative;overflow:hidden;text-align:left}
+.finale .face2{position:absolute;right:-2%;bottom:-8%;height:96%;opacity:.95;pointer-events:none;-webkit-mask-image:linear-gradient(#000 70%,transparent 99%);mask-image:linear-gradient(#000 70%,transparent 99%);filter:drop-shadow(0 0 70px rgba(139,80,216,.4))}
+footer{border-top:1px solid #1d1830;padding:clamp(60px,9vw,130px) var(--pad) 40px;overflow:hidden}
+footer .huge{font-size:clamp(38px,11vw,185px);line-height:.88;letter-spacing:-.065em;font-weight:700;margin:0;text-transform:uppercase}
+footer p{color:var(--dim);margin:22px 0 0}
+footer nav{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;font:400 12px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+footer nav a{text-decoration:none;color:var(--dim)}footer nav a:hover{color:var(--ink)}
+.rv{opacity:1;transform:none}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.phero{position:relative;padding:clamp(140px,19vw,230px) 0 clamp(20px,4vw,50px)}
+.phero .mega2{margin:0;font-weight:800;text-transform:uppercase;line-height:.84;letter-spacing:-.06em;font-size:clamp(46px,12.5vw,190px)}
+.phero .mega2 span{display:block}
+.pglow{position:absolute;inset:-20% -30% auto;height:90%;z-index:-1;pointer-events:none;background:radial-gradient(60% 60% at 80% 10%,rgba(139,80,216,.4),transparent 70%),radial-gradient(50% 50% at 10% 30%,rgba(244,123,203,.25),transparent 70%)}
+.link{display:inline-block;margin-top:18px;border-bottom:1px solid var(--pink);text-decoration:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .bg i,.strip div,.face .head,.face .rings i,.call .wave i,.call .dot{animation:none}.js .rv{opacity:1;transform:none;transition:none}}
+@media(max-width:760px){
+.mega{font-size:clamp(40px,14.2vw,120px)}
+.cand{grid-template-columns:auto 1fr auto;padding:12px 16px;gap:12px}.cand>span:nth-child(3),.cand .seal,.cand .sub{display:none}
+.file{min-height:78px;padding:11px 13px}.file .n{font-size:15px}.file .t{margin-top:8px;font-size:10px;padding:3px 9px}
+.files{gap:9px}.legend{gap:10px 18px;margin-top:12px;font-size:10px}
+.stage h2{font-size:clamp(28px,8vw,44px)}
+.js .stage{padding-top:76px}
+.ex .q{font-size:clamp(26px,8vw,40px)}
+.js .exs{height:230px}
+}
+.finale .face2{z-index:0;opacity:.5}.finale main{position:relative;z-index:1}
+@media(max-width:760px){.finale .face2{height:58%;right:-30%;opacity:.28;bottom:-4%}}
+/* characters */
+.chars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%}
+@media(max-width:760px){.chars{grid-template-columns:1fr;gap:10px}}
+.char{--k:0;position:relative;border:1px solid var(--line);border-radius:26px;padding:22px 24px;overflow:hidden;background:rgba(255,255,255,.02);display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:center;opacity:calc(.35 + var(--k)*.65);border-color:rgba(244,123,203,calc(.2 + var(--k)*.8));box-shadow:0 0 calc(var(--k)*50px) rgba(244,123,203,calc(var(--k)*.22))}
+@media(min-width:761px){.char{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:26px}}
+.char img{width:96px;height:112px;object-fit:contain;filter:drop-shadow(0 0 22px rgba(139,80,216,calc(.1 + var(--k)*.5)))}
+@media(min-width:761px){.char img{width:130px;height:150px}}
+.char h3{font-size:clamp(26px,3vw,40px);letter-spacing:-.04em;margin:0}
+.char p{margin:6px 0 0;color:var(--dim);font-size:15.5px}
+.char .say{margin-top:14px;border-left:2px solid var(--pink);padding-left:14px;font:400 14px/1.5 var(--mono);color:#ffd6f0}
+#c1.char,.char.c1{--k:clamp(0,var(--p)*6,1)}.char.c2{--k:clamp(0,(var(--p) - .28)*6,1)}.char.c3{--k:clamp(0,(var(--p) - .58)*6,1)}
+/* translation bubbles */
+.tr{display:grid;gap:16px;width:100%}
+.bub{max-width:min(560px,100%);border-radius:24px;padding:18px 24px;font-size:clamp(18px,2.2vw,30px);line-height:1.2;letter-spacing:-.02em}
+.bub small{display:block;font:400 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.bub.a{background:#14101f;border:1px solid var(--line)}
+.bub.b{background:var(--grad);color:#050408;font-weight:600;margin-left:auto}
+.bub.b small{color:rgba(5,4,8,.6)}
+.trp{display:grid;gap:12px}
+.trp .bub:nth-child(1){opacity:clamp(0,var(--p)*9,1)}.trp .bub:nth-child(2){opacity:clamp(0,(var(--p) - .12)*9,1)}.trp .bub:nth-child(3){opacity:clamp(0,(var(--p) - .5)*9,1)}.trp .bub:nth-child(4){opacity:clamp(0,(var(--p) - .62)*9,1)}
+/* value flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;width:100%;align-items:center}
+@media(max-width:760px){.flow{grid-template-columns:1fr 1fr;gap:12px}}
+.node{--k:0;border:1px solid rgba(244,123,203,calc(.18 + var(--k)*.82));border-radius:22px;padding:22px;background:rgba(244,123,203,calc(var(--k)*.08));box-shadow:0 0 calc(var(--k)*40px) rgba(244,123,203,calc(var(--k)*.25));margin:0 10px;min-height:150px;opacity:calc(.4 + var(--k)*.6)}
+.node b{display:block;font-size:clamp(20px,2.2vw,28px);letter-spacing:-.03em;margin-bottom:6px}
+.node p{margin:0;color:var(--dim);font-size:14.5px}
+.node.n1{--k:clamp(0,var(--p)*6,1)}.node.n2{--k:clamp(0,(var(--p) - .22)*6,1)}.node.n3{--k:clamp(0,(var(--p) - .45)*6,1)}.node.n4{--k:clamp(0,(var(--p) - .68)*6,1)}
+/* layers (architecture) */
+.layers{display:grid;gap:12px;width:100%;max-width:900px}
+.layer{--k:0;border:1px solid rgba(244,123,203,calc(.18 + var(--k)*.82));border-radius:20px;padding:18px 24px;display:flex;justify-content:space-between;gap:20px;align-items:baseline;background:rgba(244,123,203,calc(var(--k)*.07));opacity:calc(.3 + var(--k)*.7);transform:translateX(calc((1 - var(--k))*-30px))}
+.layer b{font-size:clamp(18px,2vw,26px);letter-spacing:-.03em}.layer span{color:var(--dim);font-size:15px;text-align:right}
+.layer.l1{--k:clamp(0,var(--p)*7,1)}.layer.l2{--k:clamp(0,(var(--p) - .25)*7,1)}.layer.l3{--k:clamp(0,(var(--p) - .5)*7,1)}.layer.l4{--k:clamp(0,(var(--p) - .75)*7,1)}
+@media(max-width:760px){.layer{flex-direction:column;gap:4px}.layer span{text-align:left}}
+/* tuple */
+.tuple{display:flex;flex-wrap:wrap;gap:12px;width:100%}
+.coord{--k:0;border:1px solid rgba(244,123,203,calc(.18 + var(--k)*.82));border-radius:999px;padding:14px 26px;font-size:clamp(18px,2.4vw,32px);letter-spacing:-.03em;background:rgba(244,123,203,calc(var(--k)*.1));opacity:calc(.35 + var(--k)*.65)}
+.coord:nth-child(1){--k:clamp(0,var(--p)*9,1)}.coord:nth-child(2){--k:clamp(0,(var(--p) - .14)*9,1)}.coord:nth-child(3){--k:clamp(0,(var(--p) - .28)*9,1)}.coord:nth-child(4){--k:clamp(0,(var(--p) - .42)*9,1)}.coord:nth-child(5){--k:clamp(0,(var(--p) - .56)*9,1)}.coord:nth-child(6){--k:clamp(0,(var(--p) - .7)*9,1)}
+/* repos */
+.repos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%}
+@media(max-width:900px){.repos{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.repos{grid-template-columns:1fr}}
+.repo{position:relative;border:1px solid var(--line);border-radius:20px;padding:20px 22px;background:rgba(255,255,255,.02);overflow:hidden}
+.repo code{font:400 13px var(--mono);color:#ffd6f0;display:block;margin-bottom:12px}
+.repo .vis{position:absolute;right:16px;top:16px;font:400 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:3px 10px;border:1px solid var(--line);color:var(--dim)}
+.repo .vis.pub{border-color:var(--cyan);color:var(--cyan)}.repo .vis.prv{border-color:var(--pink);color:var(--pink)}
+.repo p{margin:0;color:var(--dim);font-size:15px}
+
+#cutdot{transform:translateX(calc(clamp(0,(var(--p) - .8)*9,1)*144px));fill:var(--pink)}
+@media(max-width:760px){.char{padding:14px 16px;gap:12px;grid-template-columns:72px 1fr}.char img{width:72px;height:84px}.char h3{font-size:22px}.char p{font-size:13px;line-height:1.35;margin-top:4px}.chars{gap:8px}.layer{padding:14px 18px}}
 </style>
+<script>document.documentElement.className+=' js';
+</script>
 </head>
 <body>
+<div class="bar" id="bar"></div>
 <header>
   <a class="logo" href="index.html">AIWA</a>
   <nav class="hn"><a href="product.html" class="on">Product</a><a href="architecture.html">Architecture</a></nav>
-  <a class="pill" href="index.html#get">Get it free</a>
+  <span class="hr"><button class="pill" id="lang" type="button" aria-label="Français / English">FR</button><a class="pill" data-fr="Gratuit" href="index.html#get">Get it free</a></span>
 </header>
-
-<main>
-<div class="hero" style="grid-template-columns:1fr">
-  <div>
-    <p class="mono">The product</p>
-    <h1>What Aiwa does,<br><em class="g">today.</em></h1>
-    <p class="lead">Everything here works in the application now: how people exchange context and each work it with their own AI, and how the application is laid out.</p>
-  </div>
+<main><div class="phero"><div class="pglow" aria-hidden="true"></div><p class="mono" data-fr="Le produit">The product</p><h1 class="mega2"><span data-fr="Ce que">What it</span><span class="g" data-fr="ça fait.">does.</span></h1><p class="lead" data-fr="Aiwa est un agent vocal qui travaille pour toi dans ton propre GitHub, et laisse chaque personne qui te rencontre travailler avec sa propre IA. Voici ce qui est construit et marche aujourd&#x27;hui.">Aiwa is a voice agent that works for you across your own GitHub, and lets everyone who meets you work with their own AI. This is what is built and working today.</p></div></main>
+<section class="scene full" id="characters" data-h="260"><div class="stage"><div class="head"><p class="mono" data-fr="Trois personnages">Three characters</p><h2 data-fr="Un agent. &lt;em class=&quot;g&quot;&gt;Trois façons d&#x27;être là.&lt;/em&gt;">One agent. <em class="g">Three ways to be there.</em></h2></div><div class="viz"><div class="chars"><div class="char c1"><img src="faces/mohawk.webp" alt="" width="240" height="280"><div><h3 data-fr="Aiwa répond.">Aiwa answers.</h3><p data-fr="Dis-le ou écris-le : elle l&#x27;exécute, dit ce qu&#x27;elle fait, et peut l&#x27;annuler. Tout ce qu&#x27;elle fait est dans un journal.">Say it or write it: she carries it out, says what she is doing, and can undo it. Everything she does is in a journal.</p></div></div><div class="char c2"><img src="faces/sunglasses.webp" alt="" width="240" height="280"><div><h3 data-fr="Le Soldat t&#x27;accompagne.">The Soldier accompanies.</h3><p data-fr="Dans tes appels (normal, WhatsApp, Telegram) il te souffle la réponse, en puisant seulement dans les tags que tu as choisis.">In your calls (normal, WhatsApp, Telegram) it whispers the answer, drawing only on the tags you chose.</p></div></div><div class="char c3"><img src="faces/plain.webp" alt="" width="240" height="280"><div><h3 data-fr="L&#x27;Ange te pousse.">The Angel pushes.</h3><p data-fr="Il surveille tes relations, te dit le prochain pas, et demande avant d&#x27;agir. Il ne fait que ce que tu as permis.">It watches your relationships, tells you the next move, and asks before it acts. It does only what you allowed.</p></div></div></div></div><div class="caps"><p class="cap" data-fr="&lt;b&gt;Tu choisis qui est là,&lt;/b&gt; dans le Visage. Cela ne dépend jamais de la page où tu es."><b>You choose who is there,</b> in the Face. It never depends on the page you are on.</p></div></div></section>
+<main><section id="meet">
+  <p class="mono" data-fr="Rencontrer">Meet</p>
+  <h2 data-fr="Entretiens, support, ventes. &lt;em class=&quot;g&quot;&gt;Sans plateforme.&lt;/em&gt;">Interviews, support, sales. <em class="g">No platform.</em></h2>
+  <p class="lead rv" data-fr="Tu fais une clé ou un lien. Qui l&#x27;ouvre travaille ton contexte avec sa propre IA, et seul un résultat scellé te revient.">You make a key or a link. Whoever opens it works your context with their own AI, and only a sealed result comes back to you.</p>
+<div class="rows">
+<div class="row spot rv"><p class="mono" data-fr="Recruter">Recruit</p><h3 data-fr="Interviewer chaque candidat.">Interview every candidate.</h3><p data-fr="Publie une clé d&#x27;entretien sur ta page. L&#x27;IA du candidat l&#x27;interviewe avec ton brief et te rend un résultat classé et scellé : score, points forts, réserves, son dossier. Il arrive dans ton dépôt privé.">Publish an interview key on your page. The candidate's own AI interviews them with your brief and hands you a ranked, sealed result: score, strengths, reservations, their file. It lands in your private repository.</p></div>
+<div class="row spot rv"><p class="mono" data-fr="Support">Support</p><h3 data-fr="Répondre à chaque client.">Answer every customer.</h3><p data-fr="Envoie un lien qui porte un contexte, seulement les fichiers que tu as choisis, une durée de conversation et un nombre de jours. Le client l&#x27;ouvre dans un navigateur et parle à un agent qui sait exactement ce que tu as décidé de partager.">Send a link that carries a context, only the files you chose, a length of conversation and a number of days. The customer opens it in a browser and talks to an agent that knows exactly what you decided to share.</p></div>
+<div class="row spot rv"><p class="mono" data-fr="Vendre">Sell</p><h3 data-fr="Répondre à chaque question.">Answer every question.</h3><p data-fr="Tes offres sont un contexte. Les IA des visiteurs les travaillent et rapportent les propositions qui valent ton temps, classées selon les tags que tu as choisis.">Your offers are context. Visitors' AIs work them and bring back the proposals worth your time, ranked by the tags you chose.</p></div>
+<div class="row spot rv"><p class="mono" data-fr="Qui paie">Who pays</p><h3 data-fr="Gratuit, ou porté par toi.">Free, or carried by you.</h3><p data-fr="Gratuit : le visiteur utilise sa propre IA sur son propre moteur et ne lit que ce qui est public. Portage : ton téléphone répond sur ton moteur, donc même des dépôts privés peuvent être lus, et l&#x27;invité ne reçoit jamais que des réponses, jamais les fichiers.">Free: the visitor uses their own AI on their own engine and reads only what is public. Portage: your phone answers on your engine, so even private repositories can be read, and the guest only ever gets answers, never the files.</p></div>
 </div>
-
-<section id="does">
-  <p class="mono">Outcomes</p>
-  <h2>Just ask <em class="g">for the outcome.</em></h2>
-  <div class="grid">
-    <div class="card"><span class="mono">Make</span><h3>Campaigns, of production and of communication.</h3><p>Ask for an application, a page, a document, and a tailored version for every person it is for: one creation, a version for each of them.</p></div>
-    <div class="card"><span class="mono">Connect</span><h3>Your services, plugged in.</h3><p>Connect any MCP service. Aiwa reads what its tools can do, uses them, and asks you before anything that changes something.</p></div>
-    <div class="card"><span class="mono">Plan</span><h3>Later, or again and again.</h3><p>Plan an action in a few minutes, or on a rhythm, and Aiwa comes back to it by itself.</p></div>
-    <div class="card"><span class="mono">Meet</span><h3>Matches, personal or professional.</h3><p>Profiles that adapt to whoever looks at them. You choose what is shared; your own description stays on your phone.</p></div>
-    <div class="card"><span class="mono">Speak</span><h3>Say it, or write it.</h3><p>A wake word, a voice you can interrupt, an interpreter between two languages, a natural voice that runs on your device.</p></div>
-    <div class="card"><span class="mono">Keep</span><h3>It stays yours.</h3><p>What you make lives in your own GitHub account, not on a server of ours.</p></div>
-  </div>
 </section>
-
-<section id="places">
-  <p class="mono">One screen</p>
-  <h2>Five zones, <em class="g">wall to wall.</em></h2>
-  <p class="lead">Aiwa opens on its zones, over the whole screen. At the foot, a beautiful orb at the left and the Power button beside it; a touch on a zone shows, at the right of the orb, the buttons of that zone, and each opens its content in the screen. Nothing to set up at the start: each thing is asked when you need it.</p>
-  <div class="steps">
-    <div><span class="mono">At the top</span><h3>Four thin zones.</h3><p>Scan a QR code, show your QR codes (the addresses of your wallet and of your profile), put Aiwa as your wallpaper, open the page of a visitor from an address or a GitHub name.</p></div>
-    <div><span class="mono">Tag</span><h3>Create and develop.</h3><p><b>Create</b>: a tag, what it is (a simple tag, an offer, a request, an adaptation), a text if you want, the tags it is linked to; under it, the management of the tags (delete, unlink, archive, and the files or relations linked to a tag if you choose, with a warning). <b>Develop</b>: a screen of categories (all, offers, requests, adaptations, candidates, proposals, images, videos, pages, profile, apps, contracts, skills, tags), then a list by name or date, a search, a filter by repository; each line has its tag (a touch adds or takes one off) and share, and opens the file for real. In Tags, you choose the category (personal, candidate, support and sales) and tick the tags that belong to it. Agent: Aiwa with the crest.</p></div>
-    <div><span class="mono">Link</span><h3>Create and develop.</h3><p><b>Create</b>: a QR code of your page, or of your agent (you tick the tags). Agent: the prompter, with the moustache. <b>Develop</b>: your relations (photo and GitHub name, professional and personal scores; unrolled: page, tags, proposals, candidacies, delete) and the World (the Worker view: the relation, around or network, and the reach). The GitHub name of each relation is also a tag. Agent: the Angel, bare.</p></div>
-    <div><span class="mono">Value</span><h3>Create and develop.</h3><p><b>Create</b>: Ignite, the wallet. <b>Develop</b>: Shares (a part of each claim offered to relations), Transfers, Create Contract and the Guide, with the Yellow paper and the Book on top.</p></div>
-    <div><span class="mono">Call</span><h3>The prompter, on the phone.</h3><p>You tick the tags the prompter whispers by, then you call: normally, by WhatsApp or by Telegram. It whispers the answer in your ear.</p></div>
-    <div><span class="mono">The orb and Power</span><h3>Face, settings, switches.</h3><p>The orb opens the face: the line to write, the key to speak, the search of a page, and, in the World, the tags put at disposal (one at least). Its settings: engine, GitHub, repositories, system repositories, MCP connectors, language, update, state of Aiwa. Power: only switches (adapt the profile you visit, adapt your profile to visitors, the visitor agent, hide your page, Aiwa in the light, modern voice, ElevenLabs, active with the screen off, the phone's assistant, automatic update).</p></div>
-  </div>
+</main><section class="scene full" id="interpreter" data-h="240"><div class="stage"><div class="head"><p class="mono" data-fr="Interprète">Interpreter</p><h2 data-fr="Parle n&#x27;importe quelle langue. &lt;em class=&quot;g&quot;&gt;Sois compris.&lt;/em&gt;">Speak any language. <em class="g">Be understood.</em></h2></div><div class="viz"><div class="trp"><div class="bub a"><small data-fr="L&#x27;invité parle français">The guest speaks French</small><span data-fr="Bonjour, je voudrais un devis pour deux sites.">Bonjour, je voudrais un devis pour deux sites.</span></div><div class="bub b"><small data-fr="Tu entends, en anglais">You hear, in English</small><span data-fr="Hello, I would like a quote for two websites.">Hello, I would like a quote for two websites.</span></div><div class="bub a"><small data-fr="Tu réponds en anglais">You answer in English</small><span data-fr="Sure. What is your budget?">Sure. What is your budget?</span></div><div class="bub b"><small data-fr="Ils entendent, en français">They hear, in French</small><span data-fr="Bien sûr. Quel est votre budget ?">Bien sûr. Quel est votre budget ?</span></div></div></div><div class="caps"><p class="cap" data-fr="&lt;b&gt;Un lien : l&#x27;autre parle sa langue&lt;/b&gt; et entend ta voix traduite ; tu entends la sienne dans la tienne."><b>A link: the other person speaks their language</b> and hears your voice translated; you hear theirs in yours.</p><p class="cap" data-fr="&lt;b&gt;Avec ton téléphone comme interprète&lt;/b&gt; (portage), ou gratuitement, avec leur propre IA en mode interprète."><b>With your phone as the interpreter</b> (portage), or free, with their own AI in interpreter mode.</p></div></div></section>
+<main><section id="people">
+  <p class="mono" data-fr="Tes gens">Your people</p>
+  <h2 data-fr="Une page, des tags, &lt;em class=&quot;g&quot;&gt;des relations.&lt;/em&gt;">A page, tags, <em class="g">relations.</em></h2>
+  
+<div class="rows">
+<div class="row spot rv"><p class="mono" data-fr="Page">Page</p><h3 data-fr="Un profil qui s&#x27;adapte à qui regarde.">A profile that adapts to who looks.</h3><p data-fr="Ton profil est un site qui porte ton contexte. L&#x27;IA du visiteur l&#x27;adapte sur son propre téléphone ; tu ne sais jamais qui a regardé. Un interrupteur le cache.">Your profile is a website that carries your context. A visitor's AI adapts it on their own phone; you never learn who looked. One switch hides it.</p></div>
+<div class="row spot rv"><p class="mono" data-fr="Tags">Tags</p><h3 data-fr="Un mot décide de ce qui se voit.">One word decides what is seen.</h3><p data-fr="Tout ce que tu fais porte des tags. Ce qui a un tag dans Candidat ou Support &amp; Ventes peut être travaillé par l&#x27;IA d&#x27;un visiteur. Ce qui est Perso ne sort que par un lien que tu construis, avec un tag à toi.">Everything you make carries tags. What has a tag in Candidate or in Support & Sales can be worked by a visitor's AI. What is Personal leaves only through a link you build, with a tag of yours.</p></div>
+<div class="row spot rv"><p class="mono" data-fr="Relations">Relations</p><h3 data-fr="Les gens que tu gardes.">The people you keep.</h3><p data-fr="Qui tu scannes ou choisis devient une relation, et son nom GitHub est un tag. Tu vois son score professionnel et personnel, ses propositions et candidatures, et tu décides qui est sur liste noire.">Someone you scan or choose becomes a relation, and their GitHub name is a tag. You see their professional and personal score, their proposals and candidacies, and you decide who is blacklisted.</p></div>
+<div class="row spot rv"><p class="mono" data-fr="World">World</p><h3 data-fr="Découvrir.">Discover.</h3><p data-fr="Parcours les profils autour de toi ou dans ton réseau, et travaille-les avec les tags que tu mets à leur disposition.">Browse the profiles around you or in your network, and work them with the tags you put at their disposal.</p></div>
+</div>
 </section>
-
-<section id="pair">
-  <p class="mono">Context first</p>
-  <h2>Your AI, <em class="g">on your context.</em></h2>
-  <div class="grid">
-    <div class="card"><span class="mono">Candidate</span><h3>You, with your AI.</h3><p>On a page that turned its agent on, you talk with your own AI, from the page and from your context, and you answer with your own voice. The result is a candidate context, sealed for the owner of the page.</p></div>
-    <div class="card"><span class="mono">Sales / Support</span><h3>You, with your AI.</h3><p>You ask your own AI, which answers with what the page says and with your context. The result is a proposal context for the owner of the page.</p></div>
-    <div class="card"><span class="mono">Translator</span><h3>Two languages, two phones.</h3><p>Between two Aiwa, each asks it of the other and it turns on. With anyone else, a portage carries it: you send the link by mail or on any network, they open it in their browser and speak their language, and you speak yours. One engine, yours. Your phone stays connected.</p></div>
-    <div class="card"><span class="mono">Prompter</span><h3>It goes with you in a mission.</h3><p>Link it to one of your contexts: it hears what you say and what happens, and accompanies you in that mission.</p></div>
-    <div class="card"><span class="mono">What next</span><h3>It tells you the next move.</h3><p>The Angel proposes possibilities drawn from your projects, your files and your contacts. It never acts before you agree.</p></div>
-  </div>
-  <p class="note">Your own context always comes first. The context of the situation completes it and never replaces it.</p>
+</main><section class="scene full" id="value" data-h="260"><div class="stage"><div class="head"><p class="mono" data-fr="Valeur">Value</p><h2 data-fr="La créer. &lt;em class=&quot;g&quot;&gt;La déplacer.&lt;/em&gt;">Create it. <em class="g">Move it.</em></h2></div><div class="viz"><div class="flow"><div class="node n1"><b data-fr="Wallet">Wallet</b><p data-fr="Une valeur issue d&#x27;un vrai travail : un calcul séquentiel que chacun peut vérifier en le rejouant.">Value from real work: sequential computation anyone can check by replaying it.</p></div><div class="node n2"><b data-fr="Parts">Shares</b><p data-fr="Une part de chaque réclamation, offerte à tes relations : divise-la, envoie-la.">A part of each claim, offered to your relations: split it, send it on.</p></div><div class="node n3"><b data-fr="Transferts">Transfers</b><p data-fr="Des actions signées, de personne à personne, même hors ligne.">Signed actions, person to person, even offline.</p></div><div class="node n4"><b data-fr="Contrats">Contracts</b><p data-fr="Des smart contracts comme règles simples, créés depuis ton téléphone.">Smart contracts as plain rules, created from your phone.</p></div></div></div><div style="width:100%;padding:0 var(--pad);max-width:1320px;margin:0 auto"><a class="link" href="https://github.com/theodoreyong9/Aiwa_public/blob/main/docs/yellow-paper.md" data-fr="Lire le yellow paper">Read the yellow paper</a></div><div class="caps"><p class="cap" data-fr="&lt;b&gt;Pas de chaîne sur laquelle tout le monde doive s&#x27;accorder, pas de serveur qui détienne la vérité.&lt;/b&gt; Chaque agent est son propre nœud. Écrit dans le yellow paper."><b>No chain everyone must agree on, no server that holds the truth.</b> Each agent is its own node. Written down in the yellow paper.</p></div></div></section>
+<main><section>
+  <p class="mono" data-fr="Et aussi">And also</p>
+  <h2 data-fr="Tout le reste &lt;em class=&quot;g&quot;&gt;que tu demanderais.&lt;/em&gt;">Everything else <em class="g">you would ask for.</em></h2>
+  
+<div class="cards">
+<div class="card spot rv"><p class="mono" data-fr="Faire">Make</p><h3 data-fr="Des campagnes.">Campaigns.</h3><p data-fr="Demande une application, une page, un document, et une version adaptée à chaque personne à qui il s&#x27;adresse.">Ask for an application, a page, a document, and a version tailored to every person it is for.</p></div>
+<div class="card spot rv"><p class="mono" data-fr="Connecter">Connect</p><h3 data-fr="Tes services.">Your services.</h3><p data-fr="Branche n&#x27;importe quel service MCP. Aiwa lit ce que ses outils savent faire, les utilise, et te demande avant tout ce qui modifie quelque chose.">Plug in any MCP service. Aiwa reads what its tools can do, uses them, and asks you before anything that changes something.</p></div>
+<div class="card spot rv"><p class="mono" data-fr="Planifier">Plan</p><h3 data-fr="Plus tard, ou encore et encore.">Later, or again and again.</h3><p data-fr="Planifie une action dans quelques minutes ou selon un rythme, et Aiwa y revient d&#x27;elle-même.">Plan an action in a few minutes or on a rhythm, and Aiwa comes back to it by herself.</p></div>
+<div class="card spot rv"><p class="mono" data-fr="Parler">Speak</p><h3 data-fr="Dis-le, ou écris-le.">Say it, or write it.</h3><p data-fr="Un mot de réveil, une voix qu&#x27;on peut interrompre, une voix naturelle qui tourne sur ton appareil.">A wake word, a voice you can interrupt, a natural voice that runs on your device.</p></div>
+<div class="card spot rv"><p class="mono" data-fr="Garder">Keep</p><h3 data-fr="Ça reste à toi.">It stays yours.</h3><p data-fr="Ce que tu fais vit dans ton propre compte GitHub, pas sur un serveur à nous.">What you make lives in your own GitHub account, not on a server of ours.</p></div>
+</div>
 </section>
-
-<section id="interview">
-  <p class="mono">Recruit, support, sell</p>
-  <h2>Interviews, free. <em class="g">Each with their own AI.</em></h2>
-  <p class="lead">You make a key. Everyone who comes works it with their own AI, and only a sealed context reaches you. No platform to build, no server to host, no fee per person.</p>
-  <div class="steps">
-    <div><span class="mono">1 · Make a key</span><h3>A title, a brief, a duration.</h3><p>Name the position or the topic, say what to ask and what to know, choose how long it lasts and how many days the answers are kept. Make it in the app, or tell Aiwa.</p></div>
-    <div><span class="mono">2 · Share it</span><h3>Anywhere, or as a button.</h3><p>Paste it in a message, an advert, a page, or show it as a button on your profile.</p></div>
-    <div><span class="mono">3 · They work it with their AI</span><h3>By voice or by text.</h3><p>Their own AI reads your brief, talks with them for the time you set, and uses the file they attached to ask better questions. Nobody's AI talks to another AI.</p></div>
-    <div><span class="mono">4 · A sealed context</span><h3>Only you can read it.</h3><p>Sealed with a key made for this exchange. Delete the key and nothing sent to it can ever be read again.</p></div>
-    <div><span class="mono">5 · You read them ranked</span><h3>In Home, candidates received.</h3><p>Each with a score, a summary, strengths and reservations. Older ones are erased by themselves; you can erase one at any time.</p></div>
-  </div>
-  <p class="note">The score is an aid to your decision, not the decision: the agent judges only what your brief asks, and never age, sex, origin, religion, health or any other protected trait.</p>
-</section>
-
-<section id="profile">
-  <p class="mono">Your profile</p>
-  <h2>One page. <em class="g">Adapted to who looks.</em></h2>
-  <p class="lead">You say, in a sentence or in rules, what may change for whom. The page is adapted on the visitor's own phone, by their own agent: you never learn who they are or what matched.</p>
-  <div class="steps">
-    <div><span class="mono">1 · You choose the zones</span><h3>What may change, nothing else.</h3><p>Title, text, colour, background, what shows, the order of the items: each zone says what is allowed to move.</p></div>
-    <div><span class="mono">2 · You write the rules</span><h3>In your own words.</h3><p>“For recruiters, my skills first.” “For someone who writes in English, the page in English.” A rule is never code.</p></div>
-    <div><span class="mono">3 · The visitor decides</span><h3>Only if they agree.</h3><p>Their own AI reads only what they let it read of them, and only when they chose to see adapted pages.</p></div>
-    <div><span class="mono">4 · The agent greets</span><h3>Talk, interview, hand over.</h3><p>The buttons of your profile are always visible, whoever looks. You can take your face off a visitor's screen at any time.</p></div>
-  </div>
-</section>
-
-<section id="portage">
-  <p class="mono">Portage</p>
-  <h2>A context on a link. <em class="g">Anyone you invite opens it in a browser.</em></h2>
-  <div class="steps">
-    <div><span class="mono">Safe by design</span><h3>It cannot act.</h3><p>No action on your phone, no account, no other file. It knows Aiwa, and of you only the files you choose for each guest.</p></div>
-    <div><span class="mono">Yours alone</span><h3>One link, one person.</h3><p>The first browser that opens a link is bound to it. You set the minutes, the days and, if you want, a time for the appointment: the mail then carries a link that puts it in a calendar. You can release or remove a link whenever you want.</p></div>
-    <div><span class="mono">Remembered</span><h3>A file per client.</h3><p>Each conversation is kept in a private repository of yours and erased after the days you choose. What they suggest is gathered as proposals.</p></div>
-  </div>
-</section>
-
-<section id="devices">
-  <p class="mono">Your devices</p>
-  <h2>It looks. <em class="g">It acts.</em></h2>
-  <div class="grid">
-    <div class="card"><span class="mono">See</span><h3>Your screen, your camera.</h3><p>Ask it to look: it sees your whole screen, or what your camera shows, and answers about it. Nothing is sent until you speak.</p></div>
-    <div class="card"><span class="mono">Act</span><h3>Your phone and your computer.</h3><p>It opens your applications, taps and clicks, types, scrolls and presses keys, as you would. On the phone you turn it on yourself, once, in the accessibility settings.</p></div>
-    <div class="card"><span class="mono">Around you</span><h3>It talks to what is near.</h3><p>Bluetooth headsets and speakers, USB devices, screens and televisions (Chromecast and DLNA), the folders you choose, the phone's own terminal.</p></div>
-    <div class="card"><span class="mono">On your phone</span><h3>It uses it like you do.</h3><p>Notifications on request, calls, alarms and timers, maps, messages, contacts and calendar. It can be the assistant of the phone and the wallpaper behind your icons.</p></div>
-    <div class="card"><span class="mono">It makes things</span><h3>Files that are yours.</h3><p>Documents (PDF, Word, Excel), slides, images, videos, pages, games, notes, small Android applications. Each one is a file in your own GitHub, listed in Production.</p></div>
-    <div class="card"><span class="mono">Any engine, any tool</span><h3>Your brain, your tools.</h3><p>Claude or ChatGPT as the brain, any MCP server as a connector, a voice that runs on the phone, a wake word, ten languages.</p></div>
-  </div>
-</section>
-
-<section id="free">
-  <p class="mono">Yours</p>
-  <h2>Free. <em class="g">And yours.</em></h2>
-  <div class="grid">
-    <div class="card"><span class="mono">100% free</span><p>No plan, no paywall.</p></div>
-    <div class="card"><span class="mono">No ads</span><p>None, anywhere.</p></div>
-    <div class="card"><span class="mono">No data sales</span><p>We never sell it.</p></div>
-    <div class="card"><span class="mono">Your GitHub</span><p>Everything you produce is yours.</p></div>
-  </div>
-  <div class="dl">
-    <a href="https://github.com/theodoreyong9/Aiwa_public/releases/download/android-latest/Aiwa.apk"><span class="mono">Android</span><b>Aiwa.apk</b></a>
-    <a href="https://github.com/theodoreyong9/Aiwa_public/releases/download/android-latest/Aiwa.msi"><span class="mono">Windows</span><b>Aiwa.msi</b></a>
-    <a href="https://github.com/theodoreyong9/Aiwa_public/releases/download/android-latest/Aiwa.dmg"><span class="mono">macOS</span><b>Aiwa.dmg</b></a>
-    <a href="https://github.com/theodoreyong9/Aiwa_public/releases/download/android-latest/Aiwa.deb"><span class="mono">Linux</span><b>Aiwa.deb</b></a>
-  </div>
-
-</section>
-</main>
-<footer>
-  <h2>Your universe.<br><em class="g">Your will.</em></h2>
-  <p>Your agent, your GitHub, your authority.</p>
-  <nav><a href="product.html">Product</a><a href="architecture.html">Architecture</a><a href="https://github.com/theodoreyong9/Aiwa_public">Source and releases</a></nav>
+</main><footer>
+  <p class="huge" data-fr="Contexting is the new &lt;em class=&quot;g&quot;&gt;messaging.&lt;/em&gt;">Contexting is the new <em class="g">messaging.</em></p>
+  <p data-fr="Ton agent, ton GitHub, ton autorité.">Your agent, your GitHub, your authority.</p>
+  <nav><a href="index.html">Home</a><a href="product.html">Product</a><a href="architecture.html">Architecture</a><a href="https://github.com/theodoreyong9/Aiwa_public" data-fr="Code et versions">Source and releases</a></nav>
 </footer>
+<script>window.AIWA_TITLE={"en": "Aiwa \u2014 what it does", "fr": "Aiwa \u2014 ce que \u00e7a fait"};</script>
 <script>
 (function(){
-  var els=document.querySelectorAll('main section>*:not(script), .card, .steps>div');
-  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08});
-  Array.prototype.forEach.call(els,function(t){t.classList.add('rv');io.observe(t);});
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,root=document.documentElement;
+  var $=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
+  /* language: English by default, French with the button (remembered); every text with a French twin is swapped */
+  var btn=document.getElementById('lang');
+  function apply(lang){
+    $('[data-fr]').forEach(function(el){
+      if(el.getAttribute('data-en')===null) el.setAttribute('data-en',el.innerHTML);
+      el.innerHTML=lang==='fr'?el.getAttribute('data-fr'):el.getAttribute('data-en');
+    });
+    root.lang=lang; if(window.AIWA_TITLE) document.title=window.AIWA_TITLE[lang];
+    if(btn) btn.textContent=lang==='fr'?'EN':'FR';
+  }
+  var now='en'; try{ if(localStorage.getItem('aiwa.lang')==='fr') now='fr'; }catch(e){}
+  if(now==='fr') apply('fr');
+  if(btn) btn.addEventListener('click',function(){ now=now==='fr'?'en':'fr'; apply(now); try{ localStorage.setItem('aiwa.lang',now); }catch(e){} });
+  /* reveal on scroll */
+  var rv=$('.rv,.cross');
+  if(!('IntersectionObserver' in window)||reduce){ rv.forEach(function(t){t.classList.add('in');}); }
+  else{ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15}); rv.forEach(function(t){io.observe(t);}); }
+  /* pointer: the whole page leans a little toward it (the face, the words) */
+  var tx=0,ty=0,cx=0,cy=0,raf=0;
+  function lean(){ cx+=(tx-cx)*.08; cy+=(ty-cy)*.08; root.style.setProperty('--mx',cx.toFixed(3)); root.style.setProperty('--my',cy.toFixed(3)); raf=(Math.abs(tx-cx)+Math.abs(ty-cy)>.002)?requestAnimationFrame(lean):0; }
+  if(!reduce) addEventListener('pointermove',function(e){ tx=e.clientX/innerWidth*2-1; ty=e.clientY/innerHeight*2-1; if(!raf) raf=requestAnimationFrame(lean); var s=e.target.closest&&e.target.closest('.spot'); if(s){ var r=s.getBoundingClientRect(); s.style.setProperty('--sx',(e.clientX-r.left)+'px'); s.style.setProperty('--sy',(e.clientY-r.top)+'px'); } },{passive:true});
+  /* scenes: the scroll plays them (--p from 0 to 1 while the stage is pinned) */
+  var scenes=$('.scene'),bar=document.getElementById('bar'),tick=false;
+  scenes.forEach(function(s){ if(s.getAttribute('data-h')) s.style.setProperty('--h',s.getAttribute('data-h')+'vh'); });
+  function frame(){
+    tick=false;
+    var h=root.scrollHeight-innerHeight; if(bar) bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')';
+    scenes.forEach(function(s){
+      var r=s.getBoundingClientRect(),span=r.height-innerHeight,p=span>0?Math.min(1,Math.max(0,-r.top/span)):1;
+      if(reduce) p=1;
+      s.style.setProperty('--p',p.toFixed(4));
+      var caps=$('.cap',s),exs=$('.ex',s),n=Math.max(caps.length,exs.length),i=Math.min(n-1,Math.floor(p*n*.999));
+      if(reduce) i=n-1;
+      caps.forEach(function(c,k){c.classList.toggle('on',k===i);});
+      exs.forEach(function(c,k){c.classList.toggle('on',k===i);});
+      $('.dots i',s).forEach(function(d,k){d.classList.toggle('on',k<=i);});
+    });
+  }
+  addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(frame); } },{passive:true}); addEventListener('resize',frame); frame();
+  /* the field: contexts drifting in the dark, drawn toward whoever looks */
+  var cv=document.getElementById('field');
+  if(cv&&cv.getContext){
+    var g=cv.getContext('2d'),W=0,H=0,dpr=Math.min(devicePixelRatio||1,1.5),P=[],run=true,N=70;
+    function size(){ var b=cv.getBoundingClientRect(); W=b.width; H=b.height; cv.width=W*dpr; cv.height=H*dpr; g.setTransform(dpr,0,0,dpr,0,0); }
+    function init(){ size(); P=[]; for(var i=0;i<N;i++) P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,c:Math.random()<.5?'244,123,203':(Math.random()<.5?'139,80,216':'85,217,237')}); }
+    function draw(){
+      if(!run){ return; }
+      g.clearRect(0,0,W,H);
+      var mx=(cx+1)/2*W,my=(cy+1)/2*H;
+      for(var i=0;i<P.length;i++){ var a=P[i]; a.x+=a.vx; a.y+=a.vy; var dx=mx-a.x,dy=my-a.y,d=Math.sqrt(dx*dx+dy*dy)+1; if(d<260){ a.x+=dx/d*.35; a.y+=dy/d*.35; }
+        if(a.x<0)a.x=W; if(a.x>W)a.x=0; if(a.y<0)a.y=H; if(a.y>H)a.y=0;
+        g.fillStyle='rgba('+a.c+',.85)'; g.beginPath(); g.arc(a.x,a.y,1.6,0,6.3); g.fill();
+        for(var j=i+1;j<P.length;j++){ var b=P[j],ex=a.x-b.x,ey=a.y-b.y,dd=ex*ex+ey*ey; if(dd<16000){ g.strokeStyle='rgba('+a.c+','+(0.22*(1-dd/16000)).toFixed(3)+')'; g.lineWidth=1; g.beginPath(); g.moveTo(a.x,a.y); g.lineTo(b.x,b.y); g.stroke(); } } }
+      requestAnimationFrame(draw);
+    }
+    init(); addEventListener('resize',init);
+    if('IntersectionObserver' in window) new IntersectionObserver(function(es){ var v=es[0].isIntersecting; if(v&&!run){ run=true; draw(); } run=v; }).observe(cv);
+    if(reduce){ run=true; draw(); run=false; } else draw();
+  }
 })();
 </script>
 </body>
