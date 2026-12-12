@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aiwa — passe un entretien</title>
-<meta name="description" content="Entretiens, support, ventes : chacun avec sa propre IA. Contexting is the new messaging. 100 % gratuit, en bêta.">
+<title>Aiwa — take an interview</title>
+<meta name="description" content="Interviews, support, sales: each with their own AI. Contexting is the new messaging. 100% free, in beta.">
 <meta name="theme-color" content="#050408">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;500;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -23,6 +23,8 @@ header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-
 .hn a{text-decoration:none;color:var(--dim)}
 .hn a:hover,.hn a.on{color:var(--text)}
 .pill{border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.hr{display:flex;gap:10px;align-items:center}
+.lg{background:none;color:var(--text);cursor:pointer}
 .pill:hover{border-color:var(--pink)}
 @media(max-width:640px){.hn{display:none}}
 main{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
@@ -97,20 +99,20 @@ footer nav a:hover{color:var(--text)}
 <header>
   <a class="logo" href="index.html">AIWA</a>
   <nav class="hn"><a href="product.html">Product</a><a href="architecture.html">Architecture</a></nav>
-  <a class="pill" href="index.html#get">Gratuit</a>
+  <span class="hr"><button class="pill lg" id="lang" type="button" aria-label="Français / English">FR</button><a class="pill" href="index.html#get">Get it free</a></span>
 </header>
 
 <main>
 <div class="hero">
   <div>
-    <p class="mono">Aujourd'hui en bêta</p>
-    <h1>Tu veux un entretien&nbsp;?<br><em class="g">Passe un entretien.</em></h1>
-    <p class="lead">Un vendeur IA illimité, gratuit&nbsp;: chacun vient avec sa propre IA. Tu veux des clients, des candidats, des propositions adaptées&nbsp;? Et s'il suffisait de demander&nbsp;?</p>
+    <p class="mono">In beta today</p>
+    <h1>You want an interview?<br><em class="g">Take an interview.</em></h1>
+    <p class="lead">An unlimited AI salesperson, free: everyone comes with their own AI. You want customers, candidates, tailored proposals? What if you could just ask?</p>
     <div class="promises">
-      <div class="promise"><b>100&nbsp;% gratuit.</b> Aucun abonnement, avec les outils que tu utilises déjà.</div>
-      <div class="promise"><b>Entretiens illimités</b> pour recruteurs, support et ventes, chacun avec sa propre IA.</div>
+      <div class="promise"><b>100% free.</b> No subscription, with the tools you already use.</div>
+      <div class="promise"><b>Unlimited interviews</b> for recruiters, support and sales, each with their own AI.</div>
     </div>
-    <div class="cta"><a class="btn main" href="#get">Être parmi les premiers</a><a class="btn line" href="#shift">Comment ça marche</a></div>
+    <div class="cta"><a class="btn main" href="#get">Be among the first</a><a class="btn line" href="#shift">How it works</a></div>
   </div>
   <div class="face" role="img" aria-label="Un commercial, le téléphone à une oreille, une oreillette dans l'autre&nbsp;: l'IA lui souffle les réponses">
     <svg viewBox="-30 0 380 340" style="position:relative;width:min(92%,380px);height:auto">
@@ -125,80 +127,111 @@ footer nav a:hover{color:var(--text)}
       <circle cx="98" cy="150" r="6" fill="url(#hg)"/>
       <path d="M36 70 C 56 76, 74 96, 92 142" fill="none" stroke="url(#hg)" stroke-width="1.6" stroke-dasharray="3 7"/>
       <circle cx="30" cy="62" r="20" fill="none" stroke="url(#hg)" stroke-width="1.6"/><circle cx="30" cy="62" r="7" fill="url(#hg)"/>
-      <text x="30" y="106" text-anchor="middle" style="font-family:var(--mono);font-size:10px;letter-spacing:.12em;fill:#a79fb8">AIWA SOUFFLE</text>
-      <text x="262" y="206" text-anchor="middle" style="font-family:var(--mono);font-size:10px;letter-spacing:.12em;fill:#a79fb8">LE CLIENT</text>
+      <text x="30" y="106" text-anchor="middle" style="font-family:var(--mono);font-size:10px;letter-spacing:.12em;fill:#a79fb8">AIWA WHISPERS</text>
+      <text x="262" y="206" text-anchor="middle" style="font-family:var(--mono);font-size:10px;letter-spacing:.12em;fill:#a79fb8">THE CLIENT</text>
     </svg>
   </div>
 </div>
 
 <section id="why">
-  <p class="mono">Oublie</p>
-  <h2>Email, agenda, meetings, CRM, formulaire, <em class="g">téléphone, répondeur.</em></h2>
-  <p class="lead">Oublie. Découvre une toute nouvelle façon de travailler&nbsp;: tu demandes, et le résultat avance avec toi. Tu veux rencontrer, tu veux construire&nbsp;? Demande.</p>
+  <p class="mono">Forget</p>
+  <h2>Email, calendar, meetings, CRM, forms, <em class="g">phone, voicemail.</em></h2>
+  <p class="lead">Forget them. Discover a whole new way to work: you ask, and the result moves forward with you. You want to meet, you want to build? Ask.</p>
 </section>
 
 <section id="shift">
-  <p class="mono">Le principe</p>
+  <p class="mono">The principle</p>
   <h2>Contexting is the new <em class="g">messaging.</em></h2>
-  <p class="lead">Tu n'envoies plus de messages. Tu donnes un contexte&nbsp;: qui tu es, ce que tu offres, ce que tu demandes. L'autre le prend et active sa propre IA dessus, avec lui, quand il veut. Ce qui revient est un nouveau contexte, scellé pour toi. Aucune IA ne parle à ta place.</p>
+  <p class="lead">You stop sending messages. You give context: who you are, what you offer, what you ask. The other person takes it and activates their own AI on it, with themselves, whenever they want. What comes back is a new context, sealed for you. No AI speaks in your place.</p>
   <div class="steps">
-    <div><span class="mono">Le tien d'abord</span><h3>Ton contexte passe toujours en premier.</h3><p>La situation ajoute le sien par-dessus&nbsp;: une page, une offre, un tag que tu as choisi. Il ne remplace jamais le tien.</p></div>
-    <div><span class="mono">Sans lien direct</span><h3>Personne n'a besoin d'être en ligne en même temps.</h3><p>Chaque côté travaille avec sa propre IA, et seul un contexte scellé voyage.</p></div>
-    <div><span class="mono">Sans plateforme</span><h3>Scellé, et à toi.</h3><p>La conclusion est scellée pour son propriétaire et gardée dans son propre GitHub. Aucun de nos serveurs ne la détient. Supprime la clé&nbsp;: elle ne sera plus jamais lisible.</p></div>
+    <div><span class="mono">Yours first</span><h3>Your context always comes first.</h3><p>The situation adds its own on top: a page, an offer, a tag you chose. It never replaces yours.</p></div>
+    <div><span class="mono">No live link</span><h3>Nobody has to be online together.</h3><p>Each side works with its own AI, and only a sealed context travels.</p></div>
+    <div><span class="mono">No platform</span><h3>Sealed, and yours.</h3><p>The conclusion is sealed for its owner and kept in their own GitHub. No server of ours holds it. Delete the key and it can never be read again.</p></div>
   </div>
 </section>
 
 <section id="proof">
-  <p class="mono">Gratuit, illimité, aujourd'hui</p>
-  <h2>Entretiens, support, ventes. <em class="g">Chacun avec sa propre IA.</em></h2>
-  <p class="lead">Tu fais une clé. Chaque personne qui vient travaille avec sa propre IA, et seul un contexte scellé te parvient. Pas de plateforme à construire, pas de serveur à héberger, pas de frais par personne. Autant de monde que tu veux.</p>
+  <p class="mono">Free, unlimited, today</p>
+  <h2>Interviews, support, sales. <em class="g">Each with their own AI.</em></h2>
+  <p class="lead">You make a key. Everyone who comes works it with their own AI, and only a sealed context reaches you. No platform to build, no server to host, no fee per person. However many people come.</p>
   <div class="grid">
-    <div class="card"><span class="mono">Recruter</span><h3>Chaque candidat, interviewé.</h3><p>Il prend ton brief et sa propre IA l'interviewe avec, puis te rend un contexte classé et scellé&nbsp;: score, points forts, réserves, son dossier.</p></div>
-    <div class="card"><span class="mono">Support</span><h3>Chaque client, répondu.</h3><p>Invite-le par un lien&nbsp;: il porte un contexte et seulement les fichiers que tu as choisis, pendant la durée que tu fixes. Il l'ouvre dans son navigateur et travaille dessus.</p></div>
-    <div class="card"><span class="mono">Vendre</span><h3>Chaque question, répondue.</h3><p>Tes offres sont un contexte. Qui vient le travaille avec sa propre IA, et les propositions qui valent ton temps reviennent, classées selon les tags que tu as choisis.</p></div>
+    <div class="card"><span class="mono">Recruit</span><h3>Every candidate, interviewed.</h3><p>They take your brief and their own AI interviews them with it, then hands you a ranked, sealed context: score, strengths, reservations, their file.</p></div>
+    <div class="card"><span class="mono">Support</span><h3>Every customer, answered.</h3><p>Invite them with a link: it carries a context and only the files you chose, within the time you set. They open it in their browser and work it.</p></div>
+    <div class="card"><span class="mono">Sell</span><h3>Every question, answered.</h3><p>Your offers are a context. Whoever comes works it with their own AI, and the proposals worth your time come back, ranked by the tags you chose.</p></div>
   </div>
   <div id="positions" class="positions"></div>
-  <p class="note" id="positions-empty">Aucun poste ouvert sur cette page pour l'instant. Demande à Aiwa&nbsp;: « ouvre un entretien pour un boulanger, dix minutes, et mets-le sur mon profil ».</p>
+  <p class="note" id="positions-empty">No open position on this page yet. Ask Aiwa: “open an interview for a baker, ten minutes, and put it on my profile”.</p>
 </section>
 
 <section id="angel">
-  <p class="mono">Plus d'autonomie</p>
-  <h2>Libère tes relations. <em class="g">Un ange veille sur toi.</em></h2>
-  <p class="lead">Il surveille tes relations, te dit le prochain pas, demande avant d'agir et ne fait que ce que tu as permis. Tes contacts ne sont pas des lignes dans un tableau&nbsp;: c'est un élan, et ton agent le travaille.</p>
+  <p class="mono">More autonomy</p>
+  <h2>Free your relationships. <em class="g">An angel looks after you.</em></h2>
+  <p class="lead">It watches your relationships, tells you the next move, asks before it acts, and does only what you allowed. Your contacts are not rows in a table, they are a momentum, and your agent works it.</p>
   <div class="grid">
-    <div class="card"><span class="mono">Le prochain pas</span><h3>Il te souffle.</h3><p>Ailleurs, c'est toi qui écris le prompt. Ici l'IA te dit qui joindre, quoi dire et quand, et pourquoi.</p></div>
-    <div class="card"><span class="mono">Ton autorité</span><h3>Les limites appartiennent à la situation.</h3><p>Minutes, tokens, quels fichiers, a-t-il le droit d'agir&nbsp;: fixés une fois par situation, pour le laisser travailler sans demander à chaque fois.</p></div>
-    <div class="card"><span class="mono">À toi</span><h3>Ton GitHub, ton agent, ta volonté.</h3><p>Ce que tu fais vit dans ton propre compte. N'importe quelle IA comme cerveau, n'importe quel service comme outil.</p></div>
+    <div class="card"><span class="mono">The next move</span><h3>It prompts you.</h3><p>Everywhere else you write the prompt. Here the AI tells you who to reach, what to say and when, and why.</p></div>
+    <div class="card"><span class="mono">Your authority</span><h3>Limits belong to the situation.</h3><p>Minutes, tokens, which files, whether it may act at all: set once per situation, so you can let it work without asking each time.</p></div>
+    <div class="card"><span class="mono">Yours</span><h3>Your GitHub, your agent, your will.</h3><p>What you make lives in your own account. Any AI as the brain, any service as a tool.</p></div>
   </div>
 </section>
 
 <section id="page">
-  <p class="mono">Ta page</p>
-  <h2>Un profil qui s'adapte <em class="g">à qui regarde.</em></h2>
-  <p class="lead">Ton profil est un site qui porte ton contexte. Il est adapté sur le téléphone du visiteur par sa propre IA&nbsp;: les compétences d'abord pour un recruteur, une autre langue pour qui la préfère. Tu ne sais jamais qui regarde. Découvre des profils, et change ton apparence en direct. Crée des smart contracts et tokenise tes actifs, depuis ton téléphone.</p>
+  <p class="mono">Your page</p>
+  <h2>A profile that adapts <em class="g">to who looks.</em></h2>
+  <p class="lead">Your profile is a website that carries your context. It is adapted on the visitor's own phone by their own AI: skills first for a recruiter, another language for someone who prefers it. You never learn who is looking. Discover profiles, and change your look live. Create smart contracts and tokenise your assets, from your phone.</p>
   <div class="contacts" id="contacts" hidden><p class="mono">Contact</p><ul id="clist"></ul></div>
 </section>
 
 <section id="get">
-  <p class="mono">Aujourd'hui en bêta</p>
-  <h2>Tu veux être parmi <em class="g">les premiers&nbsp;?</em></h2>
-  <p class="lead">Aiwa est gratuit&nbsp;: pas de compte chez nous, pas d'abonnement. Il marche avec l'IA que tu as déjà, et tu continues de payer ce fournisseur comme aujourd'hui. Sur tous tes appareils.</p>
+  <p class="mono">In beta today</p>
+  <h2>Do you want to be <em class="g">among the first?</em></h2>
+  <p class="lead">Aiwa is free: no account with us, no subscription. It works with the AI you already have, and you keep paying that provider the way you do today. On every device.</p>
   <div class="dl">
     <a href="https://github.com/theodoreyong9/Aiwa_public/releases/download/android-latest/Aiwa.apk"><span class="mono">Android</span><b>Aiwa.apk</b></a>
     <a href="https://github.com/theodoreyong9/Aiwa_public/releases/download/android-latest/Aiwa.msi"><span class="mono">Windows</span><b>Aiwa.msi</b></a>
     <a href="https://github.com/theodoreyong9/Aiwa_public/releases/download/android-latest/Aiwa.dmg"><span class="mono">macOS</span><b>Aiwa.dmg</b></a>
     <a href="https://github.com/theodoreyong9/Aiwa_public/releases/download/android-latest/Aiwa.deb"><span class="mono">Linux</span><b>Aiwa.deb</b></a>
   </div>
-  <p class="mono" style="margin-top:28px">Avec les IA que tu utilises déjà</p>
+  <p class="mono" style="margin-top:28px">With the AIs you already use</p>
   <div class="ais"><span>Claude</span><span>ChatGPT</span><span>Gemini</span><span>Grok</span><span>DeepSeek</span></div>
-  <p class="note">Chaque version s'installe par-dessus la précédente.</p>
+  <p class="note">Each build installs over the previous one.</p>
 </section>
 </main>
 <footer>
   <h2>Contexting is the new<br><em class="g">messaging.</em></h2>
-  <p>Ton agent, ton GitHub, ton autorité.</p>
-  <nav><a href="product.html">Product</a><a href="architecture.html">Architecture</a><a href="https://github.com/theodoreyong9/Aiwa_public">Code et versions</a></nav>
+  <p>Your agent, your GitHub, your authority.</p>
+  <nav><a href="product.html">Product</a><a href="architecture.html">Architecture</a><a href="https://github.com/theodoreyong9/Aiwa_public">Source and releases</a></nav>
 </footer>
+<script>
+/* English by default, French with the button at the top right (remembered): every text is swapped for its French twin */
+(function(){
+  var FR={"Get it free": "Gratuit", "In beta today": "Aujourd'hui en bêta", "You want an interview?<br><em class=\"g\">Take an interview.</em>": "Tu veux un entretien&nbsp;?<br><em class=\"g\">Passe un entretien.</em>", "An unlimited AI salesperson, free: everyone comes with their own AI. You want customers, candidates, tailored proposals? What if you could just ask?": "Un vendeur IA illimité, gratuit&nbsp;: chacun vient avec sa propre IA. Tu veux des clients, des candidats, des propositions adaptées&nbsp;? Et s'il suffisait de demander&nbsp;?", "<b>100% free.</b> No subscription, with the tools you already use.": "<b>100&nbsp;% gratuit.</b> Aucun abonnement, avec les outils que tu utilises déjà.", "<b>Unlimited interviews</b> for recruiters, support and sales, each with their own AI.": "<b>Entretiens illimités</b> pour recruteurs, support et ventes, chacun avec sa propre IA.", "Be among the first": "Être parmi les premiers", "How it works": "Comment ça marche", "AIWA WHISPERS": "AIWA SOUFFLE", "THE CLIENT": "LE CLIENT", "Forget": "Oublie", "Email, calendar, meetings, CRM, forms, <em class=\"g\">phone, voicemail.</em>": "Email, agenda, meetings, CRM, formulaire, <em class=\"g\">téléphone, répondeur.</em>", "Forget them. Discover a whole new way to work: you ask, and the result moves forward with you. You want to meet, you want to build? Ask.": "Oublie. Découvre une toute nouvelle façon de travailler&nbsp;: tu demandes, et le résultat avance avec toi. Tu veux rencontrer, tu veux construire&nbsp;? Demande.", "The principle": "Le principe", "You stop sending messages. You give context: who you are, what you offer, what you ask. The other person takes it and activates their own AI on it, with themselves, whenever they want. What comes back is a new context, sealed for you. No AI speaks in your place.": "Tu n'envoies plus de messages. Tu donnes un contexte&nbsp;: qui tu es, ce que tu offres, ce que tu demandes. L'autre le prend et active sa propre IA dessus, avec lui, quand il veut. Ce qui revient est un nouveau contexte, scellé pour toi. Aucune IA ne parle à ta place.", "Yours first": "Le tien d'abord", "Your context always comes first.": "Ton contexte passe toujours en premier.", "The situation adds its own on top: a page, an offer, a tag you chose. It never replaces yours.": "La situation ajoute le sien par-dessus&nbsp;: une page, une offre, un tag que tu as choisi. Il ne remplace jamais le tien.", "No live link": "Sans lien direct", "Nobody has to be online together.": "Personne n'a besoin d'être en ligne en même temps.", "Each side works with its own AI, and only a sealed context travels.": "Chaque côté travaille avec sa propre IA, et seul un contexte scellé voyage.", "No platform": "Sans plateforme", "Sealed, and yours.": "Scellé, et à toi.", "The conclusion is sealed for its owner and kept in their own GitHub. No server of ours holds it. Delete the key and it can never be read again.": "La conclusion est scellée pour son propriétaire et gardée dans son propre GitHub. Aucun de nos serveurs ne la détient. Supprime la clé&nbsp;: elle ne sera plus jamais lisible.", "Free, unlimited, today": "Gratuit, illimité, aujourd'hui", "Interviews, support, sales. <em class=\"g\">Each with their own AI.</em>": "Entretiens, support, ventes. <em class=\"g\">Chacun avec sa propre IA.</em>", "You make a key. Everyone who comes works it with their own AI, and only a sealed context reaches you. No platform to build, no server to host, no fee per person. However many people come.": "Tu fais une clé. Chaque personne qui vient travaille avec sa propre IA, et seul un contexte scellé te parvient. Pas de plateforme à construire, pas de serveur à héberger, pas de frais par personne. Autant de monde que tu veux.", "Recruit": "Recruter", "Every candidate, interviewed.": "Chaque candidat, interviewé.", "They take your brief and their own AI interviews them with it, then hands you a ranked, sealed context: score, strengths, reservations, their file.": "Il prend ton brief et sa propre IA l'interviewe avec, puis te rend un contexte classé et scellé&nbsp;: score, points forts, réserves, son dossier.", "Every customer, answered.": "Chaque client, répondu.", "Invite them with a link: it carries a context and only the files you chose, within the time you set. They open it in their browser and work it.": "Invite-le par un lien&nbsp;: il porte un contexte et seulement les fichiers que tu as choisis, pendant la durée que tu fixes. Il l'ouvre dans son navigateur et travaille dessus.", "Sell": "Vendre", "Every question, answered.": "Chaque question, répondue.", "Your offers are a context. Whoever comes works it with their own AI, and the proposals worth your time come back, ranked by the tags you chose.": "Tes offres sont un contexte. Qui vient le travaille avec sa propre IA, et les propositions qui valent ton temps reviennent, classées selon les tags que tu as choisis.", "No open position on this page yet. Ask Aiwa: “open an interview for a baker, ten minutes, and put it on my profile”.": "Aucun poste ouvert sur cette page pour l'instant. Demande à Aiwa&nbsp;: « ouvre un entretien pour un boulanger, dix minutes, et mets-le sur mon profil ».", "More autonomy": "Plus d'autonomie", "Free your relationships. <em class=\"g\">An angel looks after you.</em>": "Libère tes relations. <em class=\"g\">Un ange veille sur toi.</em>", "It watches your relationships, tells you the next move, asks before it acts, and does only what you allowed. Your contacts are not rows in a table, they are a momentum, and your agent works it.": "Il surveille tes relations, te dit le prochain pas, demande avant d'agir et ne fait que ce que tu as permis. Tes contacts ne sont pas des lignes dans un tableau&nbsp;: c'est un élan, et ton agent le travaille.", "The next move": "Le prochain pas", "It prompts you.": "Il te souffle.", "Everywhere else you write the prompt. Here the AI tells you who to reach, what to say and when, and why.": "Ailleurs, c'est toi qui écris le prompt. Ici l'IA te dit qui joindre, quoi dire et quand, et pourquoi.", "Your authority": "Ton autorité", "Limits belong to the situation.": "Les limites appartiennent à la situation.", "Minutes, tokens, which files, whether it may act at all: set once per situation, so you can let it work without asking each time.": "Minutes, tokens, quels fichiers, a-t-il le droit d'agir&nbsp;: fixés une fois par situation, pour le laisser travailler sans demander à chaque fois.", "Yours": "À toi", "Your GitHub, your agent, your will.": "Ton GitHub, ton agent, ta volonté.", "What you make lives in your own account. Any AI as the brain, any service as a tool.": "Ce que tu fais vit dans ton propre compte. N'importe quelle IA comme cerveau, n'importe quel service comme outil.", "Your page": "Ta page", "A profile that adapts <em class=\"g\">to who looks.</em>": "Un profil qui s'adapte <em class=\"g\">à qui regarde.</em>", "Your profile is a website that carries your context. It is adapted on the visitor's own phone by their own AI: skills first for a recruiter, another language for someone who prefers it. You never learn who is looking. Discover profiles, and change your look live. Create smart contracts and tokenise your assets, from your phone.": "Ton profil est un site qui porte ton contexte. Il est adapté sur le téléphone du visiteur par sa propre IA&nbsp;: les compétences d'abord pour un recruteur, une autre langue pour qui la préfère. Tu ne sais jamais qui regarde. Découvre des profils, et change ton apparence en direct. Crée des smart contracts et tokenise tes actifs, depuis ton téléphone.", "Do you want to be <em class=\"g\">among the first?</em>": "Tu veux être parmi <em class=\"g\">les premiers&nbsp;?</em>", "Aiwa is free: no account with us, no subscription. It works with the AI you already have, and you keep paying that provider the way you do today. On every device.": "Aiwa est gratuit&nbsp;: pas de compte chez nous, pas d'abonnement. Il marche avec l'IA que tu as déjà, et tu continues de payer ce fournisseur comme aujourd'hui. Sur tous tes appareils.", "With the AIs you already use": "Avec les IA que tu utilises déjà", "Each build installs over the previous one.": "Chaque version s'installe par-dessus la précédente.", "Your agent, your GitHub, your authority.": "Ton agent, ton GitHub, ton autorité.", "Source and releases": "Code et versions"};
+  var EN={};Object.keys(FR).forEach(function(k){EN[FR[k]]=k;});
+  var TITLE={en:'Aiwa — take an interview',fr:'Aiwa — passe un entretien'};
+  var DESC={en:'Interviews, support, sales: each with their own AI. Contexting is the new messaging. 100% free, in beta.',fr:'Entretiens, support, ventes : chacun avec sa propre IA. Contexting is the new messaging. 100 % gratuit, en bêta.'};
+  var btn=document.getElementById('lang');
+  function apply(lang){
+    var map=lang==='fr'?FR:EN;
+    var els=document.querySelectorAll('main *, footer *, header *');
+    Array.prototype.forEach.call(els,function(e){
+      if(e.id==='lang') return;
+      var h=e.innerHTML.trim();
+      if(map[h]!==undefined) e.innerHTML=map[h];
+    });
+    document.documentElement.lang=lang;
+    document.title=TITLE[lang];
+    var m=document.querySelector('meta[name=description]'); if(m) m.setAttribute('content',DESC[lang]);
+    btn.textContent=lang==='fr'?'EN':'FR';
+  }
+  var now='en';
+  try{ if(localStorage.getItem('aiwa.lang')==='fr') now='fr'; }catch(e){}
+  if(now==='fr') apply('fr');
+  btn.addEventListener('click',function(){
+    now=now==='fr'?'en':'fr';
+    apply(now);
+    try{ localStorage.setItem('aiwa.lang',now); }catch(e){}
+  });
+})();
+</script>
 <script>
 (function(){
   var els=document.querySelectorAll('main section>*:not(script), .card, .steps>div');
