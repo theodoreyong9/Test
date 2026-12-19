@@ -1,7 +1,7 @@
 {
   "v": 1,
   "pub": "e28332443f721fe449ea81cd000466d90f48e0e52028f43c91fe975a7841d9b5",
-  "adaptable": false,
+  "adaptable": true,
   "rules": "",
   "interviews": [
     "theodoreyong9\/aiwa-interviews~bxc27y9q"
