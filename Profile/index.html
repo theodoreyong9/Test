@@ -279,8 +279,9 @@ next.addEventListener('click',function(){car.scrollTo({left:(cur+1)*car.clientWi
 var userMuted=false,v=document.getElementById('v'),snd=document.getElementById('snd'),sndi=document.getElementById('sndi'),wantOn=true,onFirst=true;
 function icon(){sndi.innerHTML=v.muted?'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>'}
 // inside Aiwa the sound is on by itself (the application lets a page play with its sound): the page tries again until it plays; in a browser, which may refuse, it starts mute and takes the sound at the first touch
-var inApp=/AiwaApp/.test(navigator.userAgent),tries=0;
-function sync(){if(wantOn&&onFirst&&!document.hidden){if(!userMuted)v.muted=false;icon();v.play().catch(function(){if(inApp&&tries++<12){setTimeout(sync,400);return}v.muted=true;icon();v.play().catch(function(){})})}else v.pause()}
+var inApp=/AiwaApp/.test(navigator.userAgent);
+// inside Aiwa the sound is the page's own: it keeps asking until it plays (a pause that cuts a start is no refusal); in a browser, which may refuse, it starts mute and takes the sound at the first tap
+function sync(){if(!v)return;if(wantOn&&onFirst&&!document.hidden){if(!userMuted)v.muted=false;icon();var p=v.play();if(p&&p.catch)p.catch(function(e){if(e&&e.name==='AbortError')return;if(inApp){setTimeout(sync,500);return}v.muted=true;icon();v.play().catch(function(){})})}else v.pause()}
 v.muted=false;icon();
 v.addEventListener('canplay',sync);
 document.addEventListener('visibilitychange',sync);
