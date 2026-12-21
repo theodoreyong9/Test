@@ -54,6 +54,7 @@ html,body{height:100%;background:var(--bg);color:var(--ink);font-family:system-u
 .pg p b{color:var(--ink);font-weight:600}
 .three{display:flex;flex-direction:column;gap:9px;margin-top:4px}
 .three div{display:flex;align-items:center;gap:12px;font-size:clamp(18px,5vw,24px);font-weight:700;letter-spacing:-.01em}
+.three.five{gap:7px}.three.five div{font-size:clamp(16px,4.4vw,20px)}
 .three i{flex:none;width:14px;height:14px;border-radius:50%;box-shadow:0 0 14px currentColor;background:currentColor}
 .three span{color:var(--dim);font-weight:500;font-size:.62em;display:block;letter-spacing:0}
 /* the last page: the links */
@@ -113,23 +114,27 @@ html,body{height:100%;background:var(--bg);color:var(--ink);font-family:system-u
       </div>
     </div></section>
 
-    <!-- 2: one agent, three ways -->
+    <!-- 2: one agent, five ways (the five sets of the agent of the application) -->
     <section class="slide"><div class="pg">
-      <div class="art"><svg viewBox="0 0 360 240">
+      <div class="art" style="max-height:26vh"><svg viewBox="0 0 360 240">
         <ellipse cx="180" cy="120" rx="150" ry="52" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
         <ellipse cx="180" cy="120" rx="100" ry="34" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
-        <g class="orb-spin"><circle cx="330" cy="120" r="15" fill="url(#g-cy)"/></g>
-        <g class="orb-spin slow"><circle cx="80" cy="120" r="13" fill="url(#g-go)"/></g>
+        <g class="orb-spin"><circle cx="330" cy="120" r="14" fill="url(#g-cy)"/></g>
+        <g class="orb-spin slow"><circle cx="80" cy="120" r="12" fill="url(#g-go)"/></g>
         <g class="orb-spin" style="animation-duration:22s"><circle cx="180" cy="68" r="11" fill="url(#g-vi)"/></g>
-        <g class="float"><circle cx="180" cy="120" r="46" fill="url(#g-orb)"/>
-          <g fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2"><path d="M138 106q20-10 42 0t42 0"/><path d="M135 122q22-10 45 0t45 0"/><path d="M140 138q20-10 40 0t40 0"/></g></g>
+        <g class="orb-spin slow" style="animation-duration:34s"><circle cx="280" cy="120" r="10" fill="url(#g-orb)"/></g>
+        <g class="orb-spin" style="animation-duration:19s"><circle cx="130" cy="120" r="9" fill="url(#g-cy)"/></g>
+        <g class="float"><circle cx="180" cy="120" r="42" fill="url(#g-orb)"/>
+          <g fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2"><path d="M142 108q19-9 38 0t38 0"/><path d="M139 123q20-9 41 0t41 0"/><path d="M144 138q18-9 36 0t36 0"/></g></g>
       </svg></div>
       <div class="kick">What it does</div>
-      <h2>One agent.<br><em>Three ways</em> to be there.</h2>
-      <div class="three">
-        <div style="color:var(--pink)"><i></i><b style="color:var(--ink)">Aiwa answers.<span>She carries it out, says what she does, and can undo it.</span></b></div>
-        <div style="color:var(--gold)"><i></i><b style="color:var(--ink)">The Soldier whispers.<span>In your calls, from the tags you chose only.</span></b></div>
-        <div style="color:var(--cyan)"><i></i><b style="color:var(--ink)">The Angel pushes.<span>Tells you the next move. Asks before it acts.</span></b></div>
+      <h2 style="font-size:clamp(26px,7.4vw,44px)">One agent.<br><em>Five ways</em> to work with you.</h2>
+      <div class="three five">
+        <div style="color:var(--pink)"><i></i><b style="color:var(--ink)">She acts for you.<span>She answers you and acts for you.</span></b></div>
+        <div style="color:var(--gold)"><i></i><b style="color:var(--ink)">She reacts with you.<span>Translation, perception: what to say or do after what she heard.</span></b></div>
+        <div style="color:var(--cyan)"><i></i><b style="color:var(--ink)">She discovers with you.<span>You write a few tags; she talks them through with you, at your place and in the world.</span></b></div>
+        <div style="color:var(--violet)"><i></i><b style="color:var(--ink)">She thinks with you.<span>She watches over you and pushes you to act.</span></b></div>
+        <div style="color:var(--pink)"><i></i><b style="color:var(--ink)">She connects you.<span>World and scan: she puts you in touch.</span></b></div>
       </div>
     </div></section>
 
