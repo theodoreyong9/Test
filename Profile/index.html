@@ -5,103 +5,227 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Aiwa</title>
 <style>
-:root{--bg:#050408;--ink:#f4efe6;--dim:rgba(244,239,230,.62);--pink:#ff4fd8;--violet:#8a5cff;--cyan:#40e0ff;--line:rgba(244,239,230,.14);--card:rgba(255,255,255,.045)}
+:root{--bg:#050408;--ink:#f4efe6;--dim:rgba(244,239,230,.66);--pink:#ff4fd8;--violet:#8a5cff;--cyan:#40e0ff;--gold:#ffcf6b;--line:rgba(244,239,230,.14);--card:rgba(255,255,255,.05)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
-#app{height:100%;display:flex;flex-direction:column;max-width:1180px;margin:0 auto}
-/* top: the bar with the logo of Aiwa */
-.bar{flex:none;display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(138,92,255,.16),rgba(5,4,8,0))}
-.bar img{width:34px;height:34px;border-radius:50%;display:block}
-.bar b{font-size:20px;letter-spacing:.34em;font-weight:700}
-.bar span{margin-left:auto;font:11px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;text-align:right}
-/* the carousel: the profile, then the other pages in two */
+#app{height:100%;display:flex;flex-direction:column;max-width:1100px;margin:0 auto}
+/* top: the bar with the logo of Aiwa, and the arrow that says « go on » */
+.bar{flex:none;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 14px 8px;background:linear-gradient(180deg,rgba(138,92,255,.18),rgba(5,4,8,0))}
+.bar img{width:30px;height:30px;border-radius:50%;display:block}
+.bar b{font-size:18px;letter-spacing:.34em;font-weight:700}
+.next{margin-left:auto;display:flex;align-items:center;gap:8px;background:none;border:0;color:var(--ink);font:11px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;padding:6px 4px;transition:opacity .3s}
+.next.gone{opacity:0;pointer-events:none}
+.next svg{width:46px;height:22px;overflow:visible;filter:drop-shadow(0 0 8px var(--pink))}
+.next path{fill:none;stroke:var(--pink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;animation:chev 1.5s ease-in-out infinite}
+.next path:nth-child(2){animation-delay:.18s}.next path:nth-child(3){animation-delay:.36s}
+@keyframes chev{0%{opacity:.12;transform:translateX(-7px)}45%{opacity:1}100%{opacity:.12;transform:translateX(9px)}}
+.dots{flex:none;display:flex;justify-content:center;gap:6px;height:12px;align-items:center}
+.dots s{width:6px;height:6px;border-radius:50%;background:rgba(244,239,230,.25);transition:.25s}
+.dots s.on{width:20px;border-radius:3px;background:var(--pink)}
+/* the carousel: the first page, then the pages that say what Aiwa is, then the links */
 .car{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .car::-webkit-scrollbar{display:none}
 .slide{flex:none;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden}
-/* page 1: the video is the body, the links ride a carousel on the right */
-.stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px 78px 12px 14px}
-.stage video{max-width:100%;max-height:100%;width:100%;border-radius:18px;background:#000;box-shadow:0 0 0 1px var(--line),0 18px 60px rgba(138,92,255,.28);display:block}
-.rail{position:absolute;right:8px;top:12px;bottom:12px;width:62px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;padding:6px 0;-webkit-mask-image:linear-gradient(180deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(180deg,transparent,#000 8%,#000 92%,transparent)}
-.rail::-webkit-scrollbar{display:none}
-.rail a{flex:none;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;color:var(--ink)}
-.rail i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:700 16px/1 system-ui;font-style:normal;background:var(--card);border:1px solid var(--line);box-shadow:0 0 18px rgba(138,92,255,.25);transition:.15s}
-.rail a:active i{transform:scale(.92);border-color:var(--pink)}
-.rail small{font:10px/1.1 ui-monospace,Menlo,monospace;letter-spacing:.06em;color:var(--dim);text-align:center}
-.rail a.off{opacity:.38;pointer-events:none}
-/* pages 2 and 3: the other pages, compressed */
-.pg{position:absolute;inset:0;overflow-y:auto;padding:18px 16px 12px}
-.pg h2{font-size:clamp(26px,6.4vw,44px);line-height:1.02;letter-spacing:-.02em;margin:2px 0 14px}
+/* the keys of the application float over the right edge and the foot of the page: the content keeps clear of them */
+.pg{position:absolute;inset:0;overflow-y:auto;padding:6px 76px 120px 18px;display:flex;flex-direction:column}
+/* page 1: the video on top, the downloads under it */
+.hero{padding:0 0 120px 0;justify-content:flex-start}
+.pg:not(.hero){justify-content:center}
+.hero .film{position:relative;width:100%;aspect-ratio:16/9;background:#000;box-shadow:0 14px 50px rgba(138,92,255,.3)}
+.hero video{width:100%;height:100%;display:block;object-fit:cover}
+.snd{position:absolute;left:10px;bottom:10px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(5,4,8,.6);color:var(--ink);display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px)}
+.snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero .rest{padding:16px 76px 0 18px}
+.hero .dl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dl a{display:block;text-align:center;text-decoration:none;color:var(--ink);padding:15px 10px;border-radius:14px;font:600 14px/1 system-ui;border:1px solid var(--line);background:var(--card)}
+.dl a.main{background:linear-gradient(135deg,var(--pink),var(--violet));border-color:transparent;color:#fff}
+.dl a:active{transform:scale(.96)}
+.hero .big{margin-top:22px;font-size:clamp(34px,10vw,64px);line-height:.98;letter-spacing:-.03em;font-weight:800}
+.hero .big em{font-style:normal;color:var(--pink)}
+.hero .small{margin-top:10px;font:11px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+/* the pages that say it: a picture, a few words */
+.art{flex:none;width:100%;max-height:40vh;aspect-ratio:3/2;margin:4px 0 8px}
+.art svg{width:100%;height:100%;display:block;overflow:visible}
+.kick{font:11px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--pink);margin:6px 0 10px}
+.pg h2{font-size:clamp(28px,8.2vw,50px);line-height:1;letter-spacing:-.03em;margin-bottom:12px;font-weight:800}
 .pg h2 em{font-style:normal;color:var(--pink)}
-.grid{display:grid;grid-template-columns:1fr;gap:10px}
-@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
-.card{padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
-.card h3{font-size:clamp(17px,4.4vw,22px);line-height:1.1;margin-bottom:6px}
-.card h3 b{color:var(--cyan);font-weight:700}
-.card p{font-size:14.5px;line-height:1.4;color:var(--dim)}
-.kick{font:11px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--pink);margin-bottom:8px}
-/* the dots */
-.dots{flex:none;display:flex;justify-content:center;align-items:center;gap:8px;height:22px;pointer-events:none}
-.dots s{width:7px;height:7px;border-radius:50%;background:rgba(244,239,230,.28);text-decoration:none;transition:.2s}
-.dots s.on{width:22px;border-radius:4px;background:var(--pink)}
-/* bottom: the buttons */
-.btns{flex:none;display:flex;gap:8px;padding:10px 12px calc(env(safe-area-inset-bottom) + 12px);border-top:1px solid var(--line);background:rgba(5,4,8,.92);overflow-x:auto;scrollbar-width:none}
-.btns::-webkit-scrollbar{display:none}
-.btns a{flex:1 0 auto;min-width:86px;text-align:center;text-decoration:none;color:var(--ink);padding:12px 14px;border-radius:14px;font:600 13px/1 system-ui;border:1px solid var(--line);background:var(--card)}
-.btns a.main{background:linear-gradient(135deg,var(--pink),var(--violet));border-color:transparent;color:#fff}
-.btns a:active{transform:scale(.96)}
+.pg h2 u{text-decoration:none;color:var(--cyan)}
+.pg p{font-size:clamp(15px,4.2vw,19px);line-height:1.4;color:var(--dim);max-width:34em}
+.pg p b{color:var(--ink);font-weight:600}
+.three{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+.three div{display:flex;align-items:center;gap:12px;font-size:clamp(18px,5vw,24px);font-weight:700;letter-spacing:-.01em}
+.three i{flex:none;width:14px;height:14px;border-radius:50%;box-shadow:0 0 14px currentColor;background:currentColor}
+.three span{color:var(--dim);font-weight:500;font-size:.62em;display:block;letter-spacing:0}
+/* the last page: the links */
+.links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.links a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:112px;text-decoration:none;color:var(--ink);border-radius:20px;border:1px solid var(--line);background:var(--card);box-shadow:0 0 24px rgba(138,92,255,.18);font:600 14px/1 system-ui}
+.links a i{font:800 26px/1 system-ui;font-style:normal;color:var(--pink)}
+.links a:active{transform:scale(.96);border-color:var(--pink)}
+.links a.off{opacity:.34;pointer-events:none}
+/* the animations of the pictures */
+.orb-spin{transform-origin:180px 120px;animation:spin 16s linear infinite}
+.orb-spin.slow{animation-duration:28s;animation-direction:reverse}
+.float{animation:fl 4s ease-in-out infinite}.float.b{animation-delay:-2s}
+.flow{stroke-dasharray:4 9;animation:dash 1.1s linear infinite}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pl 2.4s ease-in-out infinite}
+.blink{animation:bk 2.4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fl{50%{transform:translateY(-7px)}}
+@keyframes dash{to{stroke-dashoffset:-26}}
+@keyframes pl{50%{transform:scale(1.18);opacity:.55}}
+@keyframes bk{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <radialGradient id="g-orb" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffd0f3"/><stop offset=".35" stop-color="#ff4fd8"/><stop offset="1" stop-color="#4a2cc7"/></radialGradient>
+  <radialGradient id="g-cy" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#d6faff"/><stop offset=".4" stop-color="#40e0ff"/><stop offset="1" stop-color="#1f4fb5"/></radialGradient>
+  <radialGradient id="g-vi" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#e4d8ff"/><stop offset=".4" stop-color="#8a5cff"/><stop offset="1" stop-color="#2a1a78"/></radialGradient>
+  <radialGradient id="g-go" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff3cf"/><stop offset=".4" stop-color="#ffcf6b"/><stop offset="1" stop-color="#a5652a"/></radialGradient>
+  <clipPath id="c-orb"><circle cx="0" cy="0" r="1"/></clipPath>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3" fill="#050408" stroke="#ffcf6b" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#ffcf6b" stroke-width="2"/></symbol>
+</defs></svg>
+
 <div id="app">
-  <header class="bar"><img src="logo.png" alt=""><b>AIWA</b><span>Your universe.<br>Your will.</span></header>
+  <header class="bar">
+    <img src="logo.png" alt=""><b>AIWA</b>
+    <button class="next" id="next" aria-label="Next"><svg viewBox="0 0 46 22"><path d="M4 3l8 8-8 8"/><path d="M17 3l8 8-8 8"/><path d="M30 3l8 8-8 8"/></svg></button>
+  </header>
+  <div class="dots" id="dots"></div>
 
   <main class="car" id="car">
-    <section class="slide">
-      <div class="stage">
-        <video controls playsinline preload="metadata" poster="poster.jpg" src="film.mp4"></video>
+    <!-- 1: the film on top, the downloads under it -->
+    <section class="slide"><div class="pg hero">
+      <div class="film">
+        <video id="v" src="film.mp4" poster="poster.jpg" autoplay loop playsinline preload="auto"></video>
+        <button class="snd" id="snd" aria-label="Sound"><svg viewBox="0 0 24 24" id="sndi"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
       </div>
-      <nav class="rail" id="rail" aria-label="Links"></nav>
-    </section>
-
-    <section class="slide"><div class="pg">
-      <div class="kick">What it does</div>
-      <h2>One agent. <em>Three ways</em> to be there.</h2>
-      <div class="grid">
-        <div class="card"><h3><b>Aiwa</b> answers.</h3><p>Say it or write it: she carries it out, says what she is doing, and can undo it. Everything she does is in a journal.</p></div>
-        <div class="card"><h3>The <b>Soldier</b> accompanies.</h3><p>In your calls (normal, WhatsApp, Telegram) it whispers the answer, drawing only on the tags you chose.</p></div>
-        <div class="card"><h3>The <b>Angel</b> pushes.</h3><p>It watches your relationships, tells you the next move, and asks before it acts. It does only what you allowed.</p></div>
-        <div class="card"><h3>Interviews, support, sales. <b>No platform.</b></h3><p>You make a key or a link. Whoever opens it works your context with their own AI, and only a sealed result comes back to you.</p></div>
-        <div class="card"><h3>A page, tags, relations.</h3><p>A profile that adapts to who looks. One word decides what is seen.</p></div>
-        <div class="card"><h3>It stays <b>yours</b>.</h3><p>What you make lives in your own GitHub account, not on a server of ours.</p></div>
+      <div class="rest">
+        <div class="dl">
+          <a class="main" href="https://github.com/theodoreyong9/Aiwa_public/releases/download/android-latest/Aiwa.apk" target="_blank" rel="noopener">Android</a>
+          <a href="https://github.com/theodoreyong9/Aiwa_public/releases/download/android-latest/Aiwa.msi" target="_blank" rel="noopener">Windows</a>
+          <a href="https://github.com/theodoreyong9/Aiwa_public/releases/download/android-latest/Aiwa.dmg" target="_blank" rel="noopener">macOS</a>
+          <a href="https://github.com/theodoreyong9/Aiwa_public/releases/download/android-latest/Aiwa.deb" target="_blank" rel="noopener">Linux</a>
+        </div>
+        <div class="big">Your universe.<br><em>Your will.</em></div>
+        <div class="small">Free · in beta today</div>
       </div>
     </div></section>
 
+    <!-- 2: one agent, three ways -->
     <section class="slide"><div class="pg">
-      <div class="kick">How it holds</div>
-      <h2>Your AI works for you. <em>Even when it meets someone else's.</em></h2>
-      <div class="grid">
-        <div class="card"><h3>It knows <b>your context</b>.</h3><p>Your files, your offers, your history, your rules: your agent works from what is yours, under your authority.</p></div>
-        <div class="card"><h3>Tags are the <b>only door</b>.</h3><p>Every file, offer and relation carries tags. Tags decide who sees what.</p></div>
-        <div class="card"><h3>Your repositories. <b>Nothing of ours.</b></h3><p>Aiwa keeps what you make in your own GitHub account, in a few repositories with one job each.</p></div>
-        <div class="card"><h3>A door on your phone.</h3><p>One link, one guest. Nobody hands over files.</p></div>
-        <div class="card"><h3>Value moves. <b>No global state.</b></h3><p>No chain everyone must agree on, no server that holds the truth: each agent is its own node.</p></div>
-        <div class="card"><h3>Created from <b>real work</b>.</h3><p>Sequential computation that anyone can check by replaying it.</p></div>
+      <div class="art"><svg viewBox="0 0 360 240">
+        <ellipse cx="180" cy="120" rx="150" ry="52" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
+        <ellipse cx="180" cy="120" rx="100" ry="34" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
+        <g class="orb-spin"><circle cx="330" cy="120" r="15" fill="url(#g-cy)"/></g>
+        <g class="orb-spin slow"><circle cx="80" cy="120" r="13" fill="url(#g-go)"/></g>
+        <g class="orb-spin" style="animation-duration:22s"><circle cx="180" cy="68" r="11" fill="url(#g-vi)"/></g>
+        <g class="float"><circle cx="180" cy="120" r="46" fill="url(#g-orb)"/>
+          <g fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2"><path d="M138 106q20-10 42 0t42 0"/><path d="M135 122q22-10 45 0t45 0"/><path d="M140 138q20-10 40 0t40 0"/></g></g>
+      </svg></div>
+      <div class="kick">What it does</div>
+      <h2>One agent.<br><em>Three ways</em> to be there.</h2>
+      <div class="three">
+        <div style="color:var(--pink)"><i></i><b style="color:var(--ink)">Aiwa answers.<span>She carries it out, says what she does, and can undo it.</span></b></div>
+        <div style="color:var(--gold)"><i></i><b style="color:var(--ink)">The Soldier whispers.<span>In your calls, from the tags you chose only.</span></b></div>
+        <div style="color:var(--cyan)"><i></i><b style="color:var(--ink)">The Angel pushes.<span>Tells you the next move. Asks before it acts.</span></b></div>
       </div>
+    </div></section>
+
+    <!-- 3: interviews, support, sales -->
+    <section class="slide"><div class="pg">
+      <div class="art"><svg viewBox="0 0 360 240">
+        <g class="float"><rect x="20" y="78" width="84" height="84" rx="22" fill="rgba(255,255,255,.06)" stroke="#ff4fd8" stroke-width="2.5"/>
+          <path d="M48 120h28M70 108l12 12-12 12" fill="none" stroke="#ff4fd8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <path class="flow" d="M110 120H190" stroke="#ff4fd8" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <g class="float b"><circle cx="232" cy="120" r="40" fill="url(#g-cy)"/>
+          <g fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"><path d="M198 108q17-8 34 0t34 0"/><path d="M196 124q18-8 36 0t36 0"/></g></g>
+        <path class="flow" d="M276 120H306" stroke="#ffcf6b" stroke-width="3" fill="none" stroke-linecap="round" style="animation-direction:reverse"/>
+        <g class="pulse"><rect x="304" y="96" width="46" height="48" rx="8" fill="#14101f" stroke="#ffcf6b" stroke-width="2.5"/><path d="M304 100l23 20 23-20" fill="none" stroke="#ffcf6b" stroke-width="2.5"/><use href="#lock" x="318" y="122" width="18" height="18"/></g>
+      </svg></div>
+      <div class="kick">Interviews · support · sales</div>
+      <h2>No platform.<br><u>Just a link.</u></h2>
+      <p>You make a key or a link. Whoever opens it works <b>your context with their own AI</b>, and only a <b>sealed result</b> comes back to you.</p>
+    </div></section>
+
+    <!-- 4: one AI per person -->
+    <section class="slide"><div class="pg">
+      <div class="art"><svg viewBox="0 0 360 240">
+        <g class="float"><circle cx="70" cy="120" r="44" fill="url(#g-orb)"/><g fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2"><path d="M34 108q18-8 36 0t36 0"/><path d="M32 126q19-8 38 0t38 0"/></g></g>
+        <g class="float b"><circle cx="290" cy="120" r="44" fill="url(#g-cy)"/><g fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2"><path d="M254 108q18-8 36 0t36 0"/><path d="M252 126q19-8 38 0t38 0"/></g></g>
+        <path class="flow" d="M122 120H238" stroke="rgba(255,255,255,.35)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <g><rect x="160" y="100" width="40" height="40" rx="12" fill="#14101f" stroke="#ffcf6b" stroke-width="2.5"/><use href="#lock" x="168" y="108" width="24" height="24"/>
+          <animateTransform attributeName="transform" type="translate" values="-40 0;40 0;-40 0" dur="5s" repeatCount="indefinite"/></g>
+        <text x="70" y="192" fill="#f4efe6" font-size="14" text-anchor="middle" font-family="ui-monospace,monospace" letter-spacing="2">YOURS</text>
+        <text x="290" y="192" fill="#f4efe6" font-size="14" text-anchor="middle" font-family="ui-monospace,monospace" letter-spacing="2">THEIRS</text>
+      </svg></div>
+      <div class="kick">How it holds</div>
+      <h2>Your AI works for you.<br><em>Even when it meets someone else's.</em></h2>
+      <p>Your files, offers, history and rules: it works from what is <b>yours</b>, under your authority. <b>Nobody hands over files.</b></p>
+    </div></section>
+
+    <!-- 5: tags are the only door -->
+    <section class="slide"><div class="pg">
+      <div class="art"><svg viewBox="0 0 360 240">
+        <g><path d="M130 210V98a50 50 0 0 1 100 0v112z" fill="rgba(255,255,255,.05)" stroke="#8a5cff" stroke-width="3"/>
+          <circle cx="180" cy="128" r="10" fill="#ffcf6b" class="blink"/><path d="M180 136v26" stroke="#ffcf6b" stroke-width="5" stroke-linecap="round" class="blink"/></g>
+        <g class="float" font-family="ui-monospace,monospace" font-size="13" fill="#050408" font-weight="700">
+          <rect x="22" y="52" width="80" height="26" rx="13" fill="#ff4fd8"/><text x="62" y="70" text-anchor="middle">#offer</text></g>
+        <g class="float b" font-family="ui-monospace,monospace" font-size="13" fill="#050408" font-weight="700">
+          <rect x="258" y="64" width="84" height="26" rx="13" fill="#40e0ff"/><text x="300" y="82" text-anchor="middle">#file</text></g>
+        <g class="float" font-family="ui-monospace,monospace" font-size="13" fill="#050408" font-weight="700" style="animation-delay:-1s">
+          <rect x="248" y="150" width="96" height="26" rx="13" fill="#ffcf6b"/><text x="296" y="168" text-anchor="middle">#relation</text></g>
+        <path class="flow" d="M104 66C140 70 160 100 176 122" stroke="#ff4fd8" stroke-width="2" fill="none"/>
+      </svg></div>
+      <div class="kick">Who sees what</div>
+      <h2>Tags are the <em>only door.</em></h2>
+      <p>Every file, offer and relation carries tags. <b>Tags decide who sees what</b> — and who follows it.</p>
+    </div></section>
+
+    <!-- 6: it stays yours -->
+    <section class="slide"><div class="pg">
+      <div class="art"><svg viewBox="0 0 360 240">
+        <g class="float"><rect x="28" y="62" width="70" height="120" rx="14" fill="rgba(255,255,255,.06)" stroke="#ff4fd8" stroke-width="2.5"/><circle cx="63" cy="164" r="4" fill="#ff4fd8"/><circle cx="63" cy="112" r="20" fill="url(#g-orb)"/></g>
+        <path class="flow" d="M108 122H208" stroke="#ff4fd8" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <g>
+          <g fill="rgba(255,255,255,.07)" stroke="#40e0ff" stroke-width="2.5"><ellipse cx="270" cy="82" rx="46" ry="13"/><path d="M224 82v24a46 13 0 0 0 92 0V82"/>
+          <path d="M224 112v24a46 13 0 0 0 92 0v-24"/><path d="M224 142v24a46 13 0 0 0 92 0v-24"/></g>
+          <circle cx="240" cy="108" r="3" fill="#40e0ff" class="blink"/><circle cx="240" cy="138" r="3" fill="#40e0ff" class="blink" style="animation-delay:-.8s"/><circle cx="240" cy="168" r="3" fill="#40e0ff" class="blink" style="animation-delay:-1.6s"/>
+        </g>
+        <g opacity=".7" stroke="#ff4f6a" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M160 34q-18 0-18-14t18-14q6-14 24-6 14-2 18 12 14 2 10 16z" stroke="rgba(255,255,255,.3)" stroke-width="2"/><path d="M150 4l62 40M212 4l-62 40" /></g>
+      </svg></div>
+      <div class="kick">Nothing of ours</div>
+      <h2>It stays <em>yours.</em></h2>
+      <p>What you make lives in <b>your own GitHub account</b>, in a few repositories with one job each. No server of ours holds it.</p>
+    </div></section>
+
+    <!-- 7: value moves -->
+    <section class="slide"><div class="pg">
+      <div class="art"><svg viewBox="0 0 360 240">
+        <g stroke="rgba(255,255,255,.2)" stroke-width="1.8" fill="none"><path d="M60 70L150 40 250 80 300 170 190 200 80 170z"/><path d="M60 70L190 120 300 170M150 40L190 120 80 170M250 80L190 120"/></g>
+        <g class="flow" stroke="#ff4fd8" stroke-width="2.4" fill="none"><path d="M60 70L190 120"/><path d="M190 120L300 170"/></g>
+        <g class="flow" stroke="#40e0ff" stroke-width="2.4" fill="none" style="animation-direction:reverse"><path d="M150 40L190 120"/><path d="M190 120L80 170"/></g>
+        <circle cx="190" cy="120" r="20" fill="url(#g-orb)" class="pulse"/>
+        <circle cx="60" cy="70" r="11" fill="url(#g-cy)"/><circle cx="150" cy="40" r="11" fill="url(#g-vi)"/><circle cx="250" cy="80" r="11" fill="url(#g-go)"/>
+        <circle cx="300" cy="170" r="11" fill="url(#g-cy)"/><circle cx="80" cy="170" r="11" fill="url(#g-go)"/><circle cx="190" cy="200" r="11" fill="url(#g-vi)"/>
+      </svg></div>
+      <div class="kick">Value</div>
+      <h2>Value moves.<br><em>No global state.</em></h2>
+      <p>No chain everyone must agree on, no server that holds the truth: <b>each agent is its own node</b>. Created from real work that anyone can check by replaying it.</p>
+    </div></section>
+
+    <!-- 8: the links -->
+    <section class="slide"><div class="pg">
+      <div class="kick">Find me</div>
+      <h2>Go further.</h2>
+      <nav class="links" id="links"></nav>
     </div></section>
   </main>
-
-  <div class="dots" id="dots"><s class="on"></s><s></s><s></s></div>
-
-  <footer class="btns">
-    <a class="main" href="https://github.com/theodoreyong9/Aiwa_public/releases/download/android-latest/Aiwa.apk" target="_blank" rel="noopener">Android</a>
-    <a href="https://github.com/theodoreyong9/Aiwa_public/releases/download/android-latest/Aiwa.msi" target="_blank" rel="noopener">Windows</a>
-    <a href="https://github.com/theodoreyong9/Aiwa_public/releases/download/android-latest/Aiwa.dmg" target="_blank" rel="noopener">macOS</a>
-    <a href="https://github.com/theodoreyong9/Aiwa_public/releases/download/android-latest/Aiwa.deb" target="_blank" rel="noopener">Linux</a>
-  </footer>
 </div>
 
 <script>
-// the links of the carousel on the right: an empty address is shown dimmed until it is written here
+// the links of the last page: an address left empty is shown dimmed until it is written here
 var LINKS=[
   {n:'LinkedIn',s:'in',u:''},
   {n:'YouTube',s:'▶',u:''},
@@ -109,12 +233,28 @@ var LINKS=[
   {n:'Yellow paper',s:'YP',u:'https://github.com/theodoreyong9/Aiwa_public/blob/main/docs/yellow-paper.md'},
   {n:'Book',s:'B',u:''}
 ];
-var rail=document.getElementById('rail');
-LINKS.forEach(function(l){var a=document.createElement('a');if(l.u){a.href=l.u;a.target='_blank';a.rel='noopener'}else a.className='off';
-  a.innerHTML='<i>'+l.s+'</i><small>'+l.n+'</small>';rail.appendChild(a)});
-// the dots follow the carousel
-var car=document.getElementById('car'),dots=document.querySelectorAll('#dots s');
-car.addEventListener('scroll',function(){var i=Math.round(car.scrollLeft/car.clientWidth);dots.forEach(function(d,k){d.className=k===i?'on':''})},{passive:true});
+var box=document.getElementById('links');
+LINKS.forEach(function(l){var a=document.createElement('a');if(l.u){a.href=l.u;a.target='_blank';a.rel='noopener'}else a.className='off';a.innerHTML='<i>'+l.s+'</i>'+l.n;box.appendChild(a)});
+
+// the dots and the arrow follow the carousel; the arrow goes to the next page
+var car=document.getElementById('car'),dots=document.getElementById('dots'),next=document.getElementById('next'),N=car.children.length,cur=0;
+for(var k=0;k<N;k++)dots.appendChild(document.createElement('s'));
+function mark(){var i=Math.round(car.scrollLeft/Math.max(1,car.clientWidth));cur=i;[].forEach.call(dots.children,function(d,j){d.className=j===i?'on':''});next.className='next'+(i>=N-1?' gone':'');onFirst=(i===0);sync()}
+car.addEventListener('scroll',mark,{passive:true});
+next.addEventListener('click',function(){car.scrollTo({left:(cur+1)*car.clientWidth,behavior:'smooth'})});
+
+// the film: it starts by itself, loops, with its sound; where a browser refuses the sound it starts mute and takes the sound at the first touch
+var v=document.getElementById('v'),snd=document.getElementById('snd'),sndi=document.getElementById('sndi'),wantOn=true,onFirst=true;
+function icon(){sndi.innerHTML=v.muted?'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>'}
+function sync(){if(wantOn&&onFirst&&!document.hidden){v.play().catch(function(){v.muted=true;icon();v.play().catch(function(){})})}else v.pause()}
+v.muted=false;icon();
+v.addEventListener('canplay',sync);
+document.addEventListener('visibilitychange',sync);
+addEventListener('pointerdown',function(){if(v.muted&&wantOn&&onFirst&&userMuted===false){v.muted=false;icon()}},{once:false});
+var userMuted=false;
+snd.addEventListener('click',function(e){e.stopPropagation();v.muted=!v.muted;userMuted=v.muted;icon();if(!v.muted)v.play().catch(function(){})});
+window.__aiwaShow=function(on){wantOn=!!on;sync()};
+sync();mark();
 </script>
 </body>
 </html>
