@@ -288,7 +288,7 @@ document.addEventListener('visibilitychange',sync);
 // a tap anywhere gives the page the right to the sound (a swipe does not): the film then takes it
 function wake(){if(v.muted&&wantOn&&onFirst&&userMuted===false){v.muted=false;icon();v.play().catch(function(){})}}
 ['click','touchend','pointerup','keydown'].forEach(function(e){addEventListener(e,wake,{passive:true})});
-snd.addEventListener('click',function(e){e.stopPropagation();v.muted=!v.muted;userMuted=v.muted;icon();if(!v.muted)v.play().catch(function(){})});
+snd.addEventListener('click',function(e){e.stopPropagation();v.muted=!v.muted;userMuted=v.muted;v.dataset.userMuted=v.muted?'1':'0';icon();if(!v.muted)v.play().catch(function(){})});
 window.__aiwaShow=function(on){wantOn=!!on;sync()};
 sync();mark();
 </script>
