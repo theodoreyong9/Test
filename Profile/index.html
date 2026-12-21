@@ -1,3 +1,120 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aiwa</title>
-<style>html,body{margin:0;height:100%;background:#050408}iframe{border:0;width:100%;height:100%;display:block}</style>
-<iframe src="https://theodoreyong9.github.io/Aiwa_public/" title="Aiwa"></iframe>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aiwa</title>
+<style>
+:root{--bg:#050408;--ink:#f4efe6;--dim:rgba(244,239,230,.62);--pink:#ff4fd8;--violet:#8a5cff;--cyan:#40e0ff;--line:rgba(244,239,230,.14);--card:rgba(255,255,255,.045)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#app{height:100%;display:flex;flex-direction:column;max-width:1180px;margin:0 auto}
+/* top: the bar with the logo of Aiwa */
+.bar{flex:none;display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(138,92,255,.16),rgba(5,4,8,0))}
+.bar img{width:34px;height:34px;border-radius:50%;display:block}
+.bar b{font-size:20px;letter-spacing:.34em;font-weight:700}
+.bar span{margin-left:auto;font:11px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;text-align:right}
+/* the carousel: the profile, then the other pages in two */
+.car{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.car::-webkit-scrollbar{display:none}
+.slide{flex:none;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden}
+/* page 1: the video is the body, the links ride a carousel on the right */
+.stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px 78px 12px 14px}
+.stage video{max-width:100%;max-height:100%;width:100%;border-radius:18px;background:#000;box-shadow:0 0 0 1px var(--line),0 18px 60px rgba(138,92,255,.28);display:block}
+.rail{position:absolute;right:8px;top:12px;bottom:12px;width:62px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;padding:6px 0;-webkit-mask-image:linear-gradient(180deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(180deg,transparent,#000 8%,#000 92%,transparent)}
+.rail::-webkit-scrollbar{display:none}
+.rail a{flex:none;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;color:var(--ink)}
+.rail i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:700 16px/1 system-ui;font-style:normal;background:var(--card);border:1px solid var(--line);box-shadow:0 0 18px rgba(138,92,255,.25);transition:.15s}
+.rail a:active i{transform:scale(.92);border-color:var(--pink)}
+.rail small{font:10px/1.1 ui-monospace,Menlo,monospace;letter-spacing:.06em;color:var(--dim);text-align:center}
+.rail a.off{opacity:.38;pointer-events:none}
+/* pages 2 and 3: the other pages, compressed */
+.pg{position:absolute;inset:0;overflow-y:auto;padding:18px 16px 12px}
+.pg h2{font-size:clamp(26px,6.4vw,44px);line-height:1.02;letter-spacing:-.02em;margin:2px 0 14px}
+.pg h2 em{font-style:normal;color:var(--pink)}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+.card{padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.card h3{font-size:clamp(17px,4.4vw,22px);line-height:1.1;margin-bottom:6px}
+.card h3 b{color:var(--cyan);font-weight:700}
+.card p{font-size:14.5px;line-height:1.4;color:var(--dim)}
+.kick{font:11px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--pink);margin-bottom:8px}
+/* the dots */
+.dots{flex:none;display:flex;justify-content:center;align-items:center;gap:8px;height:22px;pointer-events:none}
+.dots s{width:7px;height:7px;border-radius:50%;background:rgba(244,239,230,.28);text-decoration:none;transition:.2s}
+.dots s.on{width:22px;border-radius:4px;background:var(--pink)}
+/* bottom: the buttons */
+.btns{flex:none;display:flex;gap:8px;padding:10px 12px calc(env(safe-area-inset-bottom) + 12px);border-top:1px solid var(--line);background:rgba(5,4,8,.92);overflow-x:auto;scrollbar-width:none}
+.btns::-webkit-scrollbar{display:none}
+.btns a{flex:1 0 auto;min-width:86px;text-align:center;text-decoration:none;color:var(--ink);padding:12px 14px;border-radius:14px;font:600 13px/1 system-ui;border:1px solid var(--line);background:var(--card)}
+.btns a.main{background:linear-gradient(135deg,var(--pink),var(--violet));border-color:transparent;color:#fff}
+.btns a:active{transform:scale(.96)}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="bar"><img src="logo.png" alt=""><b>AIWA</b><span>Your universe.<br>Your will.</span></header>
+
+  <main class="car" id="car">
+    <section class="slide">
+      <div class="stage">
+        <video controls playsinline preload="metadata" poster="poster.jpg" src="film.mp4"></video>
+      </div>
+      <nav class="rail" id="rail" aria-label="Links"></nav>
+    </section>
+
+    <section class="slide"><div class="pg">
+      <div class="kick">What it does</div>
+      <h2>One agent. <em>Three ways</em> to be there.</h2>
+      <div class="grid">
+        <div class="card"><h3><b>Aiwa</b> answers.</h3><p>Say it or write it: she carries it out, says what she is doing, and can undo it. Everything she does is in a journal.</p></div>
+        <div class="card"><h3>The <b>Soldier</b> accompanies.</h3><p>In your calls (normal, WhatsApp, Telegram) it whispers the answer, drawing only on the tags you chose.</p></div>
+        <div class="card"><h3>The <b>Angel</b> pushes.</h3><p>It watches your relationships, tells you the next move, and asks before it acts. It does only what you allowed.</p></div>
+        <div class="card"><h3>Interviews, support, sales. <b>No platform.</b></h3><p>You make a key or a link. Whoever opens it works your context with their own AI, and only a sealed result comes back to you.</p></div>
+        <div class="card"><h3>A page, tags, relations.</h3><p>A profile that adapts to who looks. One word decides what is seen.</p></div>
+        <div class="card"><h3>It stays <b>yours</b>.</h3><p>What you make lives in your own GitHub account, not on a server of ours.</p></div>
+      </div>
+    </div></section>
+
+    <section class="slide"><div class="pg">
+      <div class="kick">How it holds</div>
+      <h2>Your AI works for you. <em>Even when it meets someone else's.</em></h2>
+      <div class="grid">
+        <div class="card"><h3>It knows <b>your context</b>.</h3><p>Your files, your offers, your history, your rules: your agent works from what is yours, under your authority.</p></div>
+        <div class="card"><h3>Tags are the <b>only door</b>.</h3><p>Every file, offer and relation carries tags. Tags decide who sees what.</p></div>
+        <div class="card"><h3>Your repositories. <b>Nothing of ours.</b></h3><p>Aiwa keeps what you make in your own GitHub account, in a few repositories with one job each.</p></div>
+        <div class="card"><h3>A door on your phone.</h3><p>One link, one guest. Nobody hands over files.</p></div>
+        <div class="card"><h3>Value moves. <b>No global state.</b></h3><p>No chain everyone must agree on, no server that holds the truth: each agent is its own node.</p></div>
+        <div class="card"><h3>Created from <b>real work</b>.</h3><p>Sequential computation that anyone can check by replaying it.</p></div>
+      </div>
+    </div></section>
+  </main>
+
+  <div class="dots" id="dots"><s class="on"></s><s></s><s></s></div>
+
+  <footer class="btns">
+    <a class="main" href="https://github.com/theodoreyong9/Aiwa_public/releases/download/android-latest/Aiwa.apk" target="_blank" rel="noopener">Android</a>
+    <a href="https://github.com/theodoreyong9/Aiwa_public/releases/download/android-latest/Aiwa.msi" target="_blank" rel="noopener">Windows</a>
+    <a href="https://github.com/theodoreyong9/Aiwa_public/releases/download/android-latest/Aiwa.dmg" target="_blank" rel="noopener">macOS</a>
+    <a href="https://github.com/theodoreyong9/Aiwa_public/releases/download/android-latest/Aiwa.deb" target="_blank" rel="noopener">Linux</a>
+  </footer>
+</div>
+
+<script>
+// the links of the carousel on the right: an empty address is shown dimmed until it is written here
+var LINKS=[
+  {n:'LinkedIn',s:'in',u:''},
+  {n:'YouTube',s:'▶',u:''},
+  {n:'GitHub',s:'{ }',u:'https://github.com/theodoreyong9'},
+  {n:'Yellow paper',s:'YP',u:'https://github.com/theodoreyong9/Aiwa_public/blob/main/docs/yellow-paper.md'},
+  {n:'Book',s:'B',u:''}
+];
+var rail=document.getElementById('rail');
+LINKS.forEach(function(l){var a=document.createElement('a');if(l.u){a.href=l.u;a.target='_blank';a.rel='noopener'}else a.className='off';
+  a.innerHTML='<i>'+l.s+'</i><small>'+l.n+'</small>';rail.appendChild(a)});
+// the dots follow the carousel
+var car=document.getElementById('car'),dots=document.querySelectorAll('#dots s');
+car.addEventListener('scroll',function(){var i=Math.round(car.scrollLeft/car.clientWidth);dots.forEach(function(d,k){d.className=k===i?'on':''})},{passive:true});
+</script>
+</body>
+</html>
