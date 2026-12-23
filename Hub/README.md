@@ -2,7 +2,7 @@
 
 ## Projets
 
-- **Test** (`theodoreyong9/Test`) : le dépôt du profil. La page est `Profile/index.html` ; historique dans `history/Test.md`.
+- **Test** (`theodoreyong9/Test`) : le dépôt du profil. La page est `Profile/index.html` ; historique dans `history/Test.md` et `history/Test/<AAAA-MM>.md`.
 
 ## Scénarios
 
