@@ -107,6 +107,9 @@ html.v .car{display:block;overflow:visible;flex:none}
 html.v .slide{height:auto;min-height:100vh;overflow:visible;scroll-snap-align:none;display:flex}
 html.v .pg{position:relative;inset:auto;overflow:visible;padding:56px 24px 72px;min-height:100vh;width:100%}
 html.v .hero{padding-bottom:72px}
+html.v .rv{opacity:0;transform:translateY(48px) scale(.97);filter:blur(6px);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .95s cubic-bezier(.2,.7,.2,1),filter .85s ease}
+html.v .rv.in{opacity:1;transform:none;filter:none}
+@media (prefers-reduced-motion:reduce){html.v .rv{opacity:1;transform:none;filter:none;transition:none}}
 html.v .dots,html.v .next{display:none}
 html.v .bar{position:sticky;top:0;z-index:5;background:rgba(5,4,8,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 html.v .hero .film{max-height:none}
@@ -316,6 +319,15 @@ function wake(){if(v.muted&&wantOn&&onFirst&&userMuted===false){v.muted=false;ic
 snd.addEventListener('click',function(e){e.stopPropagation();v.muted=!v.muted;userMuted=v.muted;v.dataset.userMuted=v.muted?'1':'0';icon();if(!v.muted)v.play().catch(function(){})});
 window.__aiwaShow=function(on){wantOn=!!on;sync()};
 sync();mark();
+</script>
+<script>
+/* in a browser the pages come one under the other: each block rises into place as it enters the screen, instead of a plain scroll */
+(function(){var h=document.documentElement;if(!/(^|\s)v(\s|$)/.test(h.className)||!window.IntersectionObserver||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var pgs=document.querySelectorAll('.slide .pg');
+[].forEach.call(pgs,function(pg){[].forEach.call(pg.children,function(c,i){c.classList.add('rv');c.style.transitionDelay=(i*120)+'ms'})});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+[].forEach.call(document.querySelectorAll('.rv'),function(e){io.observe(e)});
+})();
 </script>
 </body>
 </html>
