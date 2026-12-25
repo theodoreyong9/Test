@@ -98,10 +98,21 @@ html,body{height:100%;background:var(--bg);color:var(--ink);font-family:system-u
 .engines .enote{margin-top:14px}
 html[data-h=short] .engines .enote,html[data-h=tiny] .engines .enote{display:none}
 html[data-h=tiny] .engines .elabel,html[data-h=tiny] .hero .small{display:none}
+/* in a browser (not in Aiwa) the pages come one under the other, as a page that scrolls */
+html.v,html.v body{height:auto;overflow:auto}
+html.v #app{height:auto}
+html.v .car{display:block;overflow:visible;flex:none}
+html.v .slide{height:auto;min-height:100vh;overflow:visible;scroll-snap-align:none;display:flex}
+html.v .pg{position:relative;inset:auto;overflow:visible;padding:56px 24px 72px;min-height:100vh;width:100%}
+html.v .hero{padding-bottom:72px}
+html.v .dots,html.v .next{display:none}
+html.v .bar{position:sticky;top:0;z-index:5;background:rgba(5,4,8,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html.v .hero .film{max-height:none}
 </style>
 <script>
 // the height of the screen, given by the window itself (the units of the viewport may be zero in a web view while the page is made, then it is resized)
 function fit(){var h=innerHeight;document.documentElement.style.setProperty('--vh',h/100+'px');document.documentElement.dataset.h=h<600?'tiny':h<700?'short':'tall'}
+if(navigator.userAgent.indexOf('AiwaApp')<0)document.documentElement.className+=' v';
 fit();addEventListener('resize',fit);
 </script>
 </head>
