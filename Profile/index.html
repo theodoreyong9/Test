@@ -82,6 +82,22 @@ html,body{height:100%;background:var(--bg);color:var(--ink);font-family:system-u
 @keyframes pl{50%{transform:scale(1.18);opacity:.55}}
 @keyframes bk{50%{opacity:.25}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* the first page fits its screen, whatever the phone: nothing scrolls down (the swipe up and down belongs to the profiles) */
+.pg{overflow-y:hidden}
+.hero{padding-bottom:36px}
+.hero .film{max-height:30dvh}
+.hero .rest{padding-top:10px}
+.hero .dl{gap:8px}
+.dl a{padding:clamp(8px,1.7dvh,15px) 10px}
+.hero .big{margin-top:clamp(6px,1.6dvh,22px);font-size:clamp(24px,min(9vw,5dvh),64px)}
+.hero .small{margin-top:6px}
+.engines{margin-top:clamp(6px,1.5dvh,20px)}
+.engines ul{margin-top:6px;gap:8px}
+.engines li{width:46px;gap:3px;font-size:9px}
+.engines svg{width:36px;height:36px;padding:7px}
+.engines .enote{margin-top:6px}
+@media (max-height:700px){.engines .enote{display:none}}
+@media (max-height:600px){.engines .elabel{display:none}.hero .small{display:none}}
 </style>
 </head>
 <body>
