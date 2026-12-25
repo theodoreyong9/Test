@@ -43,6 +43,12 @@ html,body{height:100%;background:var(--bg);color:var(--ink);font-family:system-u
 .hero .big{margin-top:22px;font-size:clamp(34px,10vw,64px);line-height:.98;letter-spacing:-.03em;font-weight:800}
 .hero .big em{font-style:normal;color:var(--pink)}
 .hero .small{margin-top:10px;font:11px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.engines{margin-top:20px}
+.engines .elabel{font:11px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.engines ul{list-style:none;padding:0;margin:10px 0 0;display:flex;gap:10px;flex-wrap:wrap}
+.engines li{display:flex;flex-direction:column;align-items:center;gap:6px;width:54px;font:10px/1 system-ui,sans-serif;color:var(--dim)}
+.engines svg{width:44px;height:44px;padding:9px;border-radius:13px;border:1px solid var(--line);background:var(--card);box-sizing:border-box}
+.engines .enote{margin-top:10px;font:10px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.08em;color:var(--dim)}
 /* the pages that say it: a picture, a few words */
 .art{flex:none;width:100%;max-height:40vh;aspect-ratio:3/2;margin:4px 0 8px}
 .art svg{width:100%;height:100%;display:block;overflow:visible}
@@ -111,6 +117,17 @@ html,body{height:100%;background:var(--bg);color:var(--ink);font-family:system-u
         </div>
         <div class="big">Your universe.<br><em>Your will.</em></div>
         <div class="small">Free · in beta today</div>
+        <div class="engines">
+          <div class="elabel">Works with</div>
+          <ul>
+            <li title="Claude: by subscription or by key"><svg viewBox="0 0 24 24" role="img" aria-label="Claude"><g stroke="#e8825a" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></g></svg>Claude</li>
+            <li title="DeepSeek: by key"><svg viewBox="0 0 24 24" role="img" aria-label="DeepSeek"><path d="M3 15c3-7 9-9 14-5 2 1.5 3.5 3.5 4 6-3-2-6-2-8.5 0C8.5 18 5.5 18.5 3 15z" fill="#4d6bfe"/><circle cx="16" cy="11.2" r="1.1" fill="#fff"/></svg>DeepSeek</li>
+            <li title="OpenAI: by key"><svg viewBox="0 0 24 24" role="img" aria-label="OpenAI"><path d="M12 2.8l7.9 4.6v9.2L12 21.2l-7.9-4.6V7.400z" fill="none" stroke="#10a37f" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="#10a37f" stroke-width="2.2"/></svg>OpenAI</li>
+            <li title="Gemini: by key"><svg viewBox="0 0 24 24" role="img" aria-label="Gemini"><defs><linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#40e0ff"/><stop offset="1" stop-color="#8a5cff"/></linearGradient></defs><path d="M12 2c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10z" fill="url(#gm)"/></svg>Gemini</li>
+            <li title="Grok: by key"><svg viewBox="0 0 24 24" role="img" aria-label="Grok"><circle cx="12" cy="12" r="8" fill="none" stroke="#f4efe6" stroke-width="2.2"/><path d="M7 17L17 7" stroke="#f4efe6" stroke-width="2.2" stroke-linecap="round"/></svg>Grok</li>
+          </ul>
+          <div class="enote">Claude by subscription or by key · the others by key</div>
+        </div>
       </div>
     </div></section>
 
