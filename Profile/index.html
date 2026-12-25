@@ -82,23 +82,28 @@ html,body{height:100%;background:var(--bg);color:var(--ink);font-family:system-u
 @keyframes pl{50%{transform:scale(1.18);opacity:.55}}
 @keyframes bk{50%{opacity:.25}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-/* the first page fits its screen, whatever the phone: nothing scrolls down (the swipe up and down belongs to the profiles) */
+/* the first page fits its screen, whatever the phone: nothing scrolls down (the swipe up and down belongs to the profiles). The height of the screen is taken from the script below (--vh), not from the units of the viewport: in the web view of a phone they may be zero when the page is made */
 .pg{overflow-y:hidden}
 .hero{padding-bottom:36px}
-.hero .film{max-height:30dvh}
+.hero .film{max-height:calc(30*var(--vh,1dvh))}
 .hero .rest{padding-top:10px}
 .hero .dl{gap:8px}
-.dl a{padding:clamp(8px,1.7dvh,15px) 10px}
-.hero .big{margin-top:clamp(6px,1.6dvh,22px);font-size:clamp(24px,min(9vw,5dvh),64px)}
+.dl a{padding:clamp(8px,calc(1.7*var(--vh,1dvh)),15px) 10px}
+.hero .big{margin-top:clamp(6px,calc(1.6*var(--vh,1dvh)),22px);font-size:clamp(24px,min(9vw,calc(5*var(--vh,1dvh))),64px)}
 .hero .small{margin-top:6px}
-.engines{margin-top:clamp(6px,1.5dvh,20px);margin-right:-58px}
+.engines{margin-top:clamp(6px,calc(1.5*var(--vh,1dvh)),20px);margin-right:-58px}
 .engines ul{margin-top:6px;gap:6px}
 .engines li{width:41px;gap:3px;font-size:9px}
 .engines svg{width:34px;height:34px;padding:6px}
 .engines .enote{margin-top:6px}
-@media (max-height:700px){.engines .enote{display:none}}
-@media (max-height:600px){.engines .elabel{display:none}.hero .small{display:none}}
+html[data-h=short] .engines .enote,html[data-h=tiny] .engines .enote{display:none}
+html[data-h=tiny] .engines .elabel,html[data-h=tiny] .hero .small{display:none}
 </style>
+<script>
+// the height of the screen, given by the window itself (the units of the viewport may be zero in a web view while the page is made, then it is resized)
+function fit(){var h=innerHeight;document.documentElement.style.setProperty('--vh',h/100+'px');document.documentElement.dataset.h=h<600?'tiny':h<700?'short':'tall'}
+fit();addEventListener('resize',fit);
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs>
