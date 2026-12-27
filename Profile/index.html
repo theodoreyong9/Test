@@ -15,6 +15,11 @@ html,body{height:100%;background:var(--bg);color:var(--ink);font-family:system-u
 .bar b{font-size:18px;letter-spacing:.34em;font-weight:700}
 .id{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
 .id small{font:9px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.06em;color:rgba(244,239,230,.62);max-width:230px}
+.lang{}
+#lang{flex:none;margin-left:auto;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 8px;font:11px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;appearance:none;-webkit-appearance:none;text-align:center;cursor:pointer}
+#lang option{background:#0e0d12;color:var(--ink)}
+#lang+.next{margin-left:6px}
+h2,p,.c,.three b{overflow-wrap:break-word;hyphens:auto}
 .next{margin-left:auto;display:flex;align-items:center;gap:8px;background:none;border:0;color:var(--ink);font:11px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;padding:6px 4px;transition:opacity .3s}
 .next.gone{opacity:0;pointer-events:none}
 .next svg{width:46px;height:22px;overflow:visible;filter:drop-shadow(0 0 8px var(--blue))}
@@ -154,8 +159,9 @@ fit();addEventListener('resize',fit);
 
 <div id="app">
   <header class="bar">
-    <img src="logo.png" alt=""><div class="id"><b>AIWA</b><small>Social &amp; Economic Operating System for Human &amp; AI cooperation</small></div>
-    <button class="next" id="next" aria-label="Next"><svg viewBox="0 0 46 22"><path d="M4 3l8 8-8 8"/><path d="M17 3l8 8-8 8"/><path d="M30 3l8 8-8 8"/></svg></button>
+    <img src="logo.png" alt=""><div class="id"><b>AIWA</b><small data-i="tag">Social &amp; Economic Operating System for Human &amp; AI cooperation</small></div>
+    <select id="lang" aria-label="Language"></select>
+    <button class="next" id="next" aria-label="Next" data-a="a_next"><svg viewBox="0 0 46 22"><path d="M4 3l8 8-8 8"/><path d="M17 3l8 8-8 8"/><path d="M30 3l8 8-8 8"/></svg></button>
   </header>
   <div class="dots" id="dots"></div>
 
@@ -164,7 +170,7 @@ fit();addEventListener('resize',fit);
     <section class="slide"><div class="pg hero">
       <div class="film">
         <video id="v" src="film.mp4" poster="poster.jpg" autoplay loop playsinline preload="auto"></video>
-        <button class="snd" id="snd" aria-label="Sound"><svg viewBox="0 0 24 24" id="sndi"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
+        <button class="snd" id="snd" aria-label="Sound" data-a="a_sound"><svg viewBox="0 0 24 24" id="sndi"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
       </div>
       <div class="rest">
         <div class="dl">
@@ -173,11 +179,11 @@ fit();addEventListener('resize',fit);
           <a href="https://github.com/theodoreyong9/Aiwa-app/releases/download/latest/Aiwa.dmg" target="_blank" rel="noopener">macOS</a>
           <a href="https://github.com/theodoreyong9/Aiwa-app/releases/download/latest/Aiwa.deb" target="_blank" rel="noopener">Linux</a>
         </div>
-        <div class="nope">Web4 is not compatible with iOS.</div>
-        <div class="big">Your universe.<br><em>Your will.</em></div>
-        <div class="small">Free · in beta today</div>
+        <div class="nope" data-i="nope">Web4 is not compatible with iOS.</div>
+        <div class="big" data-i="big">Your universe.<br><em>Your will.</em></div>
+        <div class="small" data-i="small">Free · in beta today</div>
         <div class="engines">
-          <div class="elabel">Works with</div>
+          <div class="elabel" data-i="elabel">Works with</div>
           <ul>
             <li title="Claude: by subscription or by key"><svg viewBox="0 0 24 24" role="img" aria-label="Claude"><g stroke="#e8825a" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></g></svg>Claude</li>
             <li title="Claude plans: your Claude subscription works as it is"><svg viewBox="0 0 24 24" role="img" aria-label="Claude plans"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="#e8825a" stroke-width="2"/><g stroke="#e8825a" stroke-width="1.8" stroke-linecap="round"><path d="M12 8.5v7M8.5 12h7M9.5 9.5l5 5M14.5 9.5l-5 5"/></g></svg>Plans</li>
@@ -188,7 +194,7 @@ fit();addEventListener('resize',fit);
             <li title="Mistral: by key"><svg viewBox="0 0 24 24" role="img" aria-label="Mistral"><g fill="#fa520f"><rect x="3" y="4" width="4" height="16"/><rect x="17" y="4" width="4" height="16"/><rect x="7" y="8" width="3" height="4" fill="#ffa800"/><rect x="14" y="8" width="3" height="4" fill="#ffa800"/><rect x="10" y="12" width="4" height="4" fill="#ff7000"/></g></svg>Mistral</li>
             <li title="Llama: by key"><svg viewBox="0 0 24 24" role="img" aria-label="Llama"><path d="M6 15c-3.5 0-4-6 0-6 4 0 8 6 12 6 4 0 4-6 0-6-4 0-8 6-12 6z" fill="none" stroke="#0a84ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Llama</li>
           </ul>
-          <a class="gh" href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" role="img" aria-label="GitHub"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>Your files live<br>on your own GitHub</span></a>
+          <a class="gh" href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" role="img" aria-label="GitHub"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span data-i="gh">Your files live<br>on your own GitHub</span></a>
         </div>
       </div>
     </div></section>
@@ -206,11 +212,11 @@ fit();addEventListener('resize',fit);
         <g class="float"><circle cx="180" cy="120" r="42" fill="url(#g-orb)"/>
           <g fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2"><path d="M142 108q19-9 38 0t38 0"/><path d="M139 123q20-9 41 0t41 0"/><path d="M144 138q18-9 36 0t36 0"/></g></g>
       </svg></div>
-      <div class="kick">What it does</div>
-      <h2 style="font-size:clamp(26px,7.4vw,44px)">One agent.<br><em>Two contexts.</em></h2>
+      <div class="kick" data-i="k2">What it does</div>
+      <h2 style="font-size:clamp(26px,7.4vw,44px)" data-i="h2">One agent.<br><em>Two contexts.</em></h2>
       <div class="three five">
-        <div style="color:var(--pink)"><i></i><b style="color:var(--ink)">Your context.<span>She acts for you: she answers you and acts for you.</span></b></div>
-        <div style="color:var(--cyan)"><i></i><b style="color:var(--ink)">Its context.<span>She connects you: World and scan, she puts you in touch.</span></b></div>
+        <div style="color:var(--pink)"><i></i><b style="color:var(--ink)" data-i="c1">Your context.<span>She acts for you: she answers you and acts for you.</span></b></div>
+        <div style="color:var(--cyan)"><i></i><b style="color:var(--ink)" data-i="c2">Its context.<span>She connects you: World and scan, she puts you in touch.</span></b></div>
       </div>
     </div></section>
 
@@ -225,9 +231,9 @@ fit();addEventListener('resize',fit);
         <path class="flow" d="M276 120H306" stroke="#ffcf6b" stroke-width="3" fill="none" stroke-linecap="round" style="animation-direction:reverse"/>
         <g class="pulse"><rect x="304" y="96" width="46" height="48" rx="8" fill="#14101f" stroke="#ffcf6b" stroke-width="2.5"/><path d="M304 100l23 20 23-20" fill="none" stroke="#ffcf6b" stroke-width="2.5"/><use href="#lock" x="318" y="122" width="18" height="18"/></g>
       </svg></div>
-      <div class="kick">Interviews · support · sales</div>
-      <h2>No platform.<br><u>Just a link.</u></h2>
-      <p>You make a key or a link. Whoever opens it works <b>your context with their own AI</b>, and only a <b>sealed result</b> comes back to you.</p>
+      <div class="kick" data-i="k3">Interviews · support · sales</div>
+      <h2 data-i="h3">No platform.<br><u>Just a link.</u></h2>
+      <p data-i="p3">You make a key or a link. Whoever opens it works <b>your context with their own AI</b>, and only a <b>sealed result</b> comes back to you.</p>
     </div></section>
 
     <!-- 4: one AI per person -->
@@ -238,12 +244,12 @@ fit();addEventListener('resize',fit);
         <path class="flow" d="M122 120H238" stroke="rgba(255,255,255,.35)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
         <g><rect x="160" y="100" width="40" height="40" rx="12" fill="#14101f" stroke="#ffcf6b" stroke-width="2.5"/><use href="#lock" x="168" y="108" width="24" height="24"/>
           <animateTransform attributeName="transform" type="translate" values="-40 0;40 0;-40 0" dur="5s" repeatCount="indefinite"/></g>
-        <text x="70" y="192" fill="#f4efe6" font-size="14" text-anchor="middle" font-family="ui-monospace,monospace" letter-spacing="2">YOURS</text>
-        <text x="290" y="192" fill="#f4efe6" font-size="14" text-anchor="middle" font-family="ui-monospace,monospace" letter-spacing="2">THEIRS</text>
+        <text x="70" y="192" fill="#f4efe6" font-size="14" text-anchor="middle" font-family="ui-monospace,monospace" letter-spacing="2" data-i="yours">YOURS</text>
+        <text x="290" y="192" fill="#f4efe6" font-size="14" text-anchor="middle" font-family="ui-monospace,monospace" letter-spacing="2" data-i="theirs">THEIRS</text>
       </svg></div>
-      <div class="kick">How it holds</div>
-      <h2>Your AI works for you.<br><em>Even when it meets someone else's.</em></h2>
-      <p>Your files, offers, history and rules: it works from what is <b>yours</b>, under your authority. <b>Nobody hands over files.</b></p>
+      <div class="kick" data-i="k4">How it holds</div>
+      <h2 data-i="h4">Your AI works for you.<br><em>Even when it meets someone else's.</em></h2>
+      <p data-i="p4">Your files, offers, history and rules: it works from what is <b>yours</b>, under your authority. <b>Nobody hands over files.</b></p>
     </div></section>
 
     <!-- 5: tags are the only door -->
@@ -259,9 +265,9 @@ fit();addEventListener('resize',fit);
           <rect x="248" y="150" width="96" height="26" rx="13" fill="#ffcf6b"/><text x="296" y="168" text-anchor="middle">#relation</text></g>
         <path class="flow" d="M104 66C140 70 160 100 176 122" stroke="#00f8d8" stroke-width="2" fill="none"/>
       </svg></div>
-      <div class="kick">Who sees what</div>
-      <h2>Tags are the <em>only door.</em></h2>
-      <p>Every file, offer and relation carries tags. <b>Tags decide who sees what</b> — and who follows it.</p>
+      <div class="kick" data-i="k5">Who sees what</div>
+      <h2 data-i="h5">Tags are the <em>only door.</em></h2>
+      <p data-i="p5">Every file, offer and relation carries tags. <b>Tags decide who sees what</b> — and who follows it.</p>
     </div></section>
 
     <!-- 6: it stays yours -->
@@ -276,9 +282,9 @@ fit();addEventListener('resize',fit);
         </g>
         <g opacity=".7" stroke="#ff4f6a" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M160 34q-18 0-18-14t18-14q6-14 24-6 14-2 18 12 14 2 10 16z" stroke="rgba(255,255,255,.3)" stroke-width="2"/><path d="M150 4l62 40M212 4l-62 40" /></g>
       </svg></div>
-      <div class="kick">Nothing of ours</div>
-      <h2>It stays <em>yours.</em></h2>
-      <p>What you make lives in <b>your own GitHub account</b>, in a few repositories with one job each. No server of ours holds it.</p>
+      <div class="kick" data-i="k6">Nothing of ours</div>
+      <h2 data-i="h6">It stays <em>yours.</em></h2>
+      <p data-i="p6">What you make lives in <b>your own GitHub account</b>, in a few repositories with one job each. No server of ours holds it.</p>
     </div></section>
 
     <!-- 7: value moves -->
@@ -291,15 +297,15 @@ fit();addEventListener('resize',fit);
         <circle cx="60" cy="70" r="11" fill="url(#g-cy)"/><circle cx="150" cy="40" r="11" fill="url(#g-vi)"/><circle cx="250" cy="80" r="11" fill="url(#g-go)"/>
         <circle cx="300" cy="170" r="11" fill="url(#g-cy)"/><circle cx="80" cy="170" r="11" fill="url(#g-go)"/><circle cx="190" cy="200" r="11" fill="url(#g-vi)"/>
       </svg></div>
-      <div class="kick">Value</div>
-      <h2>Value moves.<br><em>No global state.</em></h2>
-      <p>No chain everyone must agree on, no server that holds the truth: <b>each agent is its own node</b>. Created from real work that anyone can check by replaying it.</p>
+      <div class="kick" data-i="k7">Value</div>
+      <h2 data-i="h7">Value moves.<br><em>No global state.</em></h2>
+      <p data-i="p7">No chain everyone must agree on, no server that holds the truth: <b>each agent is its own node</b>. Created from real work that anyone can check by replaying it.</p>
     </div></section>
 
     <!-- 8: the links -->
     <section class="slide"><div class="pg">
-      <div class="kick">Find me</div>
-      <h2>Go further.</h2>
+      <div class="kick" data-i="k8">Find me</div>
+      <h2 data-i="h8">Go further.</h2>
       <nav class="links" id="links"></nav>
     </div></section>
   </main>
@@ -312,10 +318,26 @@ var LINKS=[
   {n:'YouTube',s:'▶',u:''},
   {n:'GitHub',s:'{ }',u:'https://github.com/theodoreyong9'},
   {n:'Yellow paper',s:'YP',u:'https://github.com/theodoreyong9/Aiwa-app/blob/main/docs/yellow-paper.md'},
-  {n:'Book',s:'B',u:''}
+  {n:'Book',k:'book',s:'B',u:''}
 ];
 var box=document.getElementById('links');
-LINKS.forEach(function(l){var a=document.createElement('a');if(l.u){a.href=l.u;a.target='_blank';a.rel='noopener'}else a.className='off';a.innerHTML='<i>'+l.s+'</i>'+l.n;box.appendChild(a)});
+/* the page speaks the visitor's language: ?lang=, then the last choice, then the browser's; English where nothing matches. The texts are written here, nothing is fetched. */
+var LANGS=['en','fr','es','de','it','pt','nl','ar','zh','ja'],SHORT=['EN','FR','ES','DE','IT','PT','NL','AR','中','日'],NAMES=['English','Français','Español','Deutsch','Italiano','Português','Nederlands','العربية','中文','日本語'];
+var TX={"tag":["Système d'exploitation social et économique pour la coopération entre humains et IA","Sistema operativo social y económico para la cooperación entre humanos e IA","Soziales und wirtschaftliches Betriebssystem für die Zusammenarbeit von Mensch und KI","Sistema operativo sociale ed economico per la cooperazione tra esseri umani e IA","Sistema operacional social e econômico para a cooperação entre humanos e IA","Sociaal en economisch besturingssysteem voor samenwerking tussen mens en AI","نظام تشغيل اجتماعي واقتصادي للتعاون بين البشر والذكاء الاصطناعي","面向人类与 AI 协作的社会与经济操作系统","人間と AI の協力のための、社会・経済オペレーティングシステム"],"nope":["Web4 n'est pas compatible avec iOS.","Web4 no es compatible con iOS.","Web4 ist nicht mit iOS kompatibel.","Web4 non è compatibile con iOS.","O Web4 não é compatível com o iOS.","Web4 is niet compatibel met iOS.","Web4 غير متوافق مع iOS.","Web4 不兼容 iOS。","Web4 は iOS に対応していません。"],"big":["Ton univers.<br><em>Ta volonté.</em>","Tu universo.<br><em>Tu voluntad.</em>","Dein Universum.<br><em>Dein Wille.</em>","Il tuo universo.<br><em>La tua volontà.</em>","Seu universo.<br><em>Sua vontade.</em>","Jouw universum.<br><em>Jouw wil.</em>","عالمك.<br><em>إرادتك.</em>","你的宇宙。<br><em>你的意志。</em>","あなたの宇宙。<br><em>あなたの意志。</em>"],"small":["Gratuit · en bêta aujourd'hui","Gratis · en beta hoy","Kostenlos · heute in der Beta","Gratis · oggi in beta","Grátis · hoje em beta","Gratis · nu in bèta","مجاني · في المرحلة التجريبية اليوم","免费 · 目前为测试版","無料 · 現在ベータ版"],"elabel":["Fonctionne avec","Funciona con","Funktioniert mit","Funziona con","Funciona com","Werkt met","يعمل مع","支持","対応サービス"],"gh":["Tes fichiers vivent<br>sur ton propre GitHub","Tus archivos viven<br>en tu propio GitHub","Deine Dateien leben<br>auf deinem eigenen GitHub","I tuoi file vivono<br>sul tuo GitHub","Seus arquivos vivem<br>no seu próprio GitHub","Je bestanden leven<br>op je eigen GitHub","ملفاتك تعيش<br>على GitHub الخاص بك","你的文件存放在<br>你自己的 GitHub 上","あなたのファイルは<br>あなた自身の GitHub にあります"],"k2":["Ce qu'il fait","Qué hace","Was er tut","Cosa fa","O que faz","Wat het doet","ماذا يفعل","它能做什么","できること"],"h2":["Un agent.<br><em>Deux contextes.</em>","Un agente.<br><em>Dos contextos.</em>","Ein Agent.<br><em>Zwei Kontexte.</em>","Un agente.<br><em>Due contesti.</em>","Um agente.<br><em>Dois contextos.</em>","Eén agent.<br><em>Twee contexten.</em>","وكيل واحد.<br><em>سياقان.</em>","一个智能体。<br><em>两种情境。</em>","1 つのエージェント。<br><em>2 つのコンテキスト。</em>"],"c1":["Ton contexte.<span>Elle agit pour toi : elle te répond et agit pour toi.</span>","Tu contexto.<span>Ella actúa por ti: te responde y actúa por ti.</span>","Dein Kontext.<span>Sie handelt für dich: Sie antwortet dir und handelt für dich.</span>","Il tuo contesto.<span>Lei agisce per te: ti risponde e agisce per te.</span>","Seu contexto.<span>Ela age por você: responde a você e age por você.</span>","Jouw context.<span>Zij handelt voor jou: ze antwoordt je en handelt voor jou.</span>","سياقك.<span>هي تتصرف من أجلك: ترد عليك وتتصرف نيابةً عنك.</span>","你的情境。<span>她为你行动：回答你，并替你办事。</span>","あなたのコンテキスト。<span>彼女はあなたのために動きます。答え、代わりに行動します。</span>"],"c2":["Son contexte.<span>Elle te met en relation : Monde et scan, elle te met en contact.</span>","Su contexto.<span>Ella te conecta: Mundo y escaneo, te pone en contacto.</span>","Sein Kontext.<span>Sie verbindet dich: Welt und Scan, sie stellt den Kontakt her.</span>","Il suo contesto.<span>Lei ti mette in relazione: Mondo e scansione, ti mette in contatto.</span>","O contexto dele.<span>Ela conecta você: Mundo e escaneamento, ela coloca você em contato.</span>","Zijn context.<span>Zij verbindt je: Wereld en scan, ze brengt je in contact.</span>","سياقه.<span>هي تربطك بالآخرين: العالم والمسح، تضعك على اتصال.</span>","对方的情境。<span>她为你牵线：世界与扫描，让你与人建立联系。</span>","相手のコンテキスト。<span>彼女がつなぎます。ワールドとスキャンで、人と引き合わせます。</span>"],"k3":["Entretiens · support · ventes","Entrevistas · soporte · ventas","Interviews · Support · Vertrieb","Interviste · supporto · vendite","Entrevistas · suporte · vendas","Interviews · support · verkoop","مقابلات · دعم · مبيعات","访谈 · 支持 · 销售","インタビュー · サポート · 営業"],"h3":["Pas de plateforme.<br><u>Juste un lien.</u>","Sin plataforma.<br><u>Solo un enlace.</u>","Keine Plattform.<br><u>Nur ein Link.</u>","Nessuna piattaforma.<br><u>Solo un link.</u>","Sem plataforma.<br><u>Só um link.</u>","Geen platform.<br><u>Gewoon een link.</u>","لا منصة.<br><u>مجرد رابط.</u>","没有平台。<br><u>只有一个链接。</u>","プラットフォームはいりません。<br><u>リンクだけ。</u>"],"p3":["Tu crées une clé ou un lien. Celui qui l'ouvre travaille <b>ton contexte avec sa propre IA</b>, et seul un <b>résultat scellé</b> te revient.","Creas una clave o un enlace. Quien lo abre trabaja <b>tu contexto con su propia IA</b>, y a ti solo te vuelve un <b>resultado sellado</b>.","Du erstellst einen Schlüssel oder einen Link. Wer ihn öffnet, bearbeitet <b>deinen Kontext mit seiner eigenen KI</b>, und nur ein <b>versiegeltes Ergebnis</b> kommt zu dir zurück.","Crei una chiave o un link. Chi lo apre lavora <b>il tuo contesto con la propria IA</b>, e a te torna solo un <b>risultato sigillato</b>.","Você cria uma chave ou um link. Quem o abre trabalha <b>o seu contexto com a própria IA</b>, e só um <b>resultado selado</b> volta para você.","Je maakt een sleutel of een link. Wie hem opent, werkt <b>jouw context met zijn eigen AI</b>, en alleen een <b>verzegeld resultaat</b> komt bij jou terug.","تنشئ مفتاحًا أو رابطًا. من يفتحه يعمل على <b>سياقك بذكائه الاصطناعي الخاص</b>، ولا يعود إليك سوى <b>نتيجة مختومة</b>.","你创建一把密钥或一个链接。打开它的人会用<b>他自己的 AI 处理你的情境</b>，回到你手上的只有一份<b>封存的结果</b>。","鍵またはリンクを作ります。開いた人は<b>自分の AI であなたのコンテキストを扱い</b>、あなたに戻るのは<b>封印された結果</b>だけです。"],"k4":["Comment ça tient","Cómo se sostiene","Wie es trägt","Come regge","Como se sustenta","Hoe het standhoudt","كيف يصمد","如何成立","仕組み"],"h4":["Ton IA travaille pour toi.<br><em>Même quand elle rencontre celle d'un autre.</em>","Tu IA trabaja para ti.<br><em>Incluso cuando se encuentra con la de otro.</em>","Deine KI arbeitet für dich.<br><em>Auch wenn sie auf die eines anderen trifft.</em>","La tua IA lavora per te.<br><em>Anche quando incontra quella di un altro.</em>","Sua IA trabalha para você.<br><em>Mesmo quando encontra a de outra pessoa.</em>","Jouw AI werkt voor jou.<br><em>Zelfs wanneer ze die van een ander ontmoet.</em>","ذكاؤك الاصطناعي يعمل من أجلك.<br><em>حتى حين يلتقي بذكاء شخص آخر.</em>","你的 AI 为你工作。<br><em>即使遇到别人的 AI 也一样。</em>","あなたの AI はあなたのために働きます。<br><em>他の人の AI と出会ったときも。</em>"],"p4":["Tes fichiers, offres, historique et règles : il travaille à partir de ce qui est <b>à toi</b>, sous ton autorité. <b>Personne ne remet de fichiers.</b>","Tus archivos, ofertas, historial y reglas: trabaja con lo que es <b>tuyo</b>, bajo tu autoridad. <b>Nadie entrega archivos.</b>","Deine Dateien, Angebote, dein Verlauf und deine Regeln: Sie arbeitet mit dem, was <b>dir gehört</b>, unter deiner Autorität. <b>Niemand gibt Dateien heraus.</b>","I tuoi file, offerte, cronologia e regole: lavora con ciò che è <b>tuo</b>, sotto la tua autorità. <b>Nessuno consegna file.</b>","Seus arquivos, ofertas, histórico e regras: ela trabalha com o que é <b>seu</b>, sob a sua autoridade. <b>Ninguém entrega arquivos.</b>","Je bestanden, aanbiedingen, geschiedenis en regels: ze werkt met wat <b>van jou</b> is, onder jouw gezag. <b>Niemand geeft bestanden uit handen.</b>","ملفاتك وعروضك وسجلّك وقواعدك: يعمل بما هو <b>لك</b>، تحت سلطتك. <b>لا أحد يسلّم ملفات.</b>","你的文件、报价、历史与规则：它只使用<b>属于你的</b>内容，并受你的授权管辖。<b>没有人交出文件。</b>","あなたのファイル、オファー、履歴、ルール。<b>あなたのもの</b>だけを使い、あなたの権限のもとで動きます。<b>誰もファイルを渡しません。</b>"],"yours":["À TOI","TUYO","DEINS","TUO","SEU","JOUW","لك","你的","あなたの"],"theirs":["À EUX","SUYO","IHRS","LORO","DELES","HUN","لهم","他们的","相手の"],"k5":["Qui voit quoi","Quién ve qué","Wer was sieht","Chi vede cosa","Quem vê o quê","Wie wat ziet","من يرى ماذا","谁能看到什么","誰が何を見るか"],"h5":["Les tags sont <em>la seule porte.</em>","Las etiquetas son <em>la única puerta.</em>","Tags sind <em>die einzige Tür.</em>","I tag sono <em>l'unica porta.</em>","As tags são <em>a única porta.</em>","Tags zijn <em>de enige deur.</em>","الوسوم هي <em>الباب الوحيد.</em>","标签是<em>唯一的门。</em>","タグが<em>唯一の入口です。</em>"],"p5":["Chaque fichier, offre et relation porte des tags. <b>Les tags décident qui voit quoi</b> — et qui le suit.","Cada archivo, oferta y relación lleva etiquetas. <b>Las etiquetas deciden quién ve qué</b> — y quién lo sigue.","Jede Datei, jedes Angebot und jede Beziehung trägt Tags. <b>Tags entscheiden, wer was sieht</b> — und wer folgt.","Ogni file, offerta e relazione porta dei tag. <b>I tag decidono chi vede cosa</b> — e chi lo segue.","Cada arquivo, oferta e relação carrega tags. <b>As tags decidem quem vê o quê</b> — e quem acompanha.","Elk bestand, elke aanbieding en elke relatie draagt tags. <b>Tags bepalen wie wat ziet</b> — en wie het volgt.","كل ملف وعرض وعلاقة يحمل وسومًا. <b>الوسوم تقرر من يرى ماذا</b> — ومن يتابعه.","每个文件、报价和关系都带有标签。<b>标签决定谁能看到什么</b>，也决定谁来关注。","すべてのファイル、オファー、関係にはタグが付きます。<b>タグが、誰が何を見るか</b>、そして誰がフォローするかを決めます。"],"k6":["Rien de notre côté","Nada de nuestra parte","Nichts von uns","Niente da parte nostra","Nada do nosso lado","Niets van ons","لا شيء من جانبنا","我们不保管任何东西","私たちは何も預かりません"],"h6":["Ça reste <em>à toi.</em>","Sigue siendo <em>tuyo.</em>","Es bleibt <em>deins.</em>","Resta <em>tuo.</em>","Continua <em>seu.</em>","Het blijft <em>van jou.</em>","يبقى <em>ملكك.</em>","它始终<em>属于你。</em>","ずっと<em>あなたのものです。</em>"],"p6":["Ce que tu crées vit dans <b>ton propre compte GitHub</b>, dans quelques dépôts qui ont chacun un rôle. Aucun serveur de chez nous ne le garde.","Lo que creas vive en <b>tu propia cuenta de GitHub</b>, en unos pocos repositorios con una función cada uno. Ningún servidor nuestro lo guarda.","Was du erstellst, lebt in <b>deinem eigenen GitHub-Konto</b>, in wenigen Repositories mit je einer Aufgabe. Kein Server von uns hält es.","Ciò che crei vive nel <b>tuo account GitHub</b>, in pochi repository con un compito ciascuno. Nessun nostro server lo conserva.","O que você cria vive na <b>sua própria conta do GitHub</b>, em poucos repositórios com uma função cada. Nenhum servidor nosso o guarda.","Wat je maakt leeft in <b>je eigen GitHub-account</b>, in een paar repositories met elk één taak. Geen server van ons bewaart het.","ما تصنعه يعيش في <b>حسابك الخاص على GitHub</b>، في بضعة مستودعات لكل منها مهمة واحدة. لا يحتفظ به أي خادم لدينا.","你创建的一切都保存在<b>你自己的 GitHub 账户</b>里，分布在几个各司其职的仓库中。我们没有任何服务器保存它。","あなたが作ったものは、役割ごとに分かれた少数のリポジトリで、<b>あなた自身の GitHub アカウント</b>に保存されます。私たちのサーバーには何も置かれません。"],"k7":["Valeur","Valor","Wert","Valore","Valor","Waarde","القيمة","价值","価値"],"h7":["La valeur circule.<br><em>Sans état global.</em>","El valor circula.<br><em>Sin estado global.</em>","Wert bewegt sich.<br><em>Ohne globalen Zustand.</em>","Il valore si muove.<br><em>Senza stato globale.</em>","O valor circula.<br><em>Sem estado global.</em>","Waarde beweegt.<br><em>Zonder globale staat.</em>","القيمة تتحرك.<br><em>بلا حالة عامة.</em>","价值在流动。<br><em>没有全局状态。</em>","価値は動きます。<br><em>グローバルな状態はありません。</em>"],"p7":["Pas de chaîne sur laquelle tout le monde doit s'accorder, pas de serveur qui détient la vérité : <b>chaque agent est son propre nœud</b>. Créée à partir d'un vrai travail que chacun peut vérifier en le rejouant.","Sin una cadena en la que todos deban estar de acuerdo, sin un servidor que guarde la verdad: <b>cada agente es su propio nodo</b>. Creado a partir de trabajo real que cualquiera puede comprobar repitiéndolo.","Keine Kette, auf die sich alle einigen müssen, kein Server, der die Wahrheit hält: <b>jeder Agent ist sein eigener Knoten</b>. Entstanden aus echter Arbeit, die jeder durch Nachrechnen prüfen kann.","Nessuna catena su cui tutti debbano concordare, nessun server che custodisca la verità: <b>ogni agente è il proprio nodo</b>. Creato da un lavoro reale che chiunque può verificare rieseguendolo.","Nenhuma cadeia em que todos precisem concordar, nenhum servidor que guarde a verdade: <b>cada agente é o seu próprio nó</b>. Criado a partir de trabalho real que qualquer um pode verificar reexecutando-o.","Geen keten waarover iedereen het eens moet zijn, geen server die de waarheid bewaart: <b>elke agent is zijn eigen node</b>. Gemaakt uit echt werk dat iedereen kan controleren door het opnieuw af te spelen.","لا سلسلة يجب أن يتفق عليها الجميع، ولا خادم يحتفظ بالحقيقة: <b>كل وكيل هو عقدته الخاصة</b>. تُنشأ من عمل حقيقي يمكن لأي أحد التحقق منه بإعادة تشغيله.","没有需要所有人达成共识的链，也没有掌握真相的服务器：<b>每个智能体就是自己的节点</b>。价值源自真实的工作，任何人都可以通过重放来验证。","全員が合意しなければならないチェーンも、真実を握るサーバーもありません。<b>各エージェントがそれぞれ 1 つのノードです</b>。実際の作業から生まれ、誰でも再実行して検証できます。"],"k8":["Me trouver","Encuéntrame","Finde mich","Trovami","Me encontre","Vind mij","تجدني","找到我","連絡先"],"h8":["Va plus loin.","Ve más lejos.","Geh weiter.","Vai oltre.","Vá além.","Ga verder.","اذهب أبعد.","走得更远。","さらに先へ。"],"book":["Livre","Libro","Buch","Libro","Livro","Boek","كتاب","书","本"],"a_next":["Suivant","Siguiente","Weiter","Avanti","Próximo","Volgende","التالي","下一页","次へ"],"a_sound":["Son","Sonido","Ton","Audio","Som","Geluid","الصوت","声音","音声"]};
+var lang='en';
+function T(k){var i=LANGS.indexOf(lang);return i>0&&TX[k]?TX[k][i-1]:null}
+function pickLang(){var want=[];try{var q=/[?&]lang=([a-z]{2})/i.exec(location.search);if(q)want.push(q[1])}catch(e){}try{var m=localStorage.getItem('aiwa.lang');if(m)want.push(m)}catch(e){}[].push.apply(want,navigator.languages||[navigator.language||'en']);for(var j=0;j<want.length;j++){var b=String(want[j]).toLowerCase().split('-')[0];if(LANGS.indexOf(b)>=0)return b}return 'en'}
+function applyLang(l,keep){lang=l;var h=document.documentElement;h.lang=l;
+ [].forEach.call(document.querySelectorAll('[data-i]'),function(e){if(e.dataset.en===undefined)e.dataset.en=e.innerHTML;var s=T(e.dataset.i);e.innerHTML=s===null?e.dataset.en:s;if(e.namespaceURI==='http://www.w3.org/1999/xhtml'){if(l==='ar')e.setAttribute('dir','rtl');else e.removeAttribute('dir')}});
+ [].forEach.call(document.querySelectorAll('[data-a]'),function(e){if(e.dataset.en===undefined)e.dataset.en=e.getAttribute('aria-label');var s=T(e.dataset.a);e.setAttribute('aria-label',s===null?e.dataset.en:s)});
+ renderLinks();sel.value=l;if(keep){try{localStorage.setItem('aiwa.lang',l)}catch(e){}}}
+var sel=document.getElementById('lang');
+LANGS.forEach(function(c,i){var o=document.createElement('option');o.value=c;o.textContent=SHORT[i];o.title=NAMES[i];sel.appendChild(o)});
+sel.addEventListener('change',function(){applyLang(sel.value,true)});
+
+function renderLinks(){box.textContent='';LINKS.forEach(function(l){var a=document.createElement('a');if(l.u){a.href=l.u;a.target='_blank';a.rel='noopener'}else a.className='off';a.innerHTML='<i>'+l.s+'</i>'+((l.k&&T(l.k))||l.n);box.appendChild(a)})}
+
+applyLang(pickLang(),false);
 
 // the dots and the arrow follow the carousel; the arrow goes to the next page
 var car=document.getElementById('car'),dots=document.getElementById('dots'),next=document.getElementById('next'),N=car.children.length,cur=0;
