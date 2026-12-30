@@ -1,11 +1,9 @@
 {
+  "modes": ["application"],
   "v": 2,
-  "tag": "yo",
-  "modes": [
-    "application"
-  ],
-  "context": "",
   "asks": [],
+  "context": "",
   "links": [],
-  "publicKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxxjgAltuuFwTGS5vQYY8mKRqHW1LM8Vc\/6g4EeRHeOQtatYa8JB3rNp+M7CpbZkg87rbi9YmLldNF5E9mrI4+CRJbNqQEWXvbSE6nWq0PbxwTQZvIjGNzr2H96bXj\/UKevUDSdnvBK65y2pT6htw9OB\/t1vH+hzTiN39yMxJdPhTVuQGBHtiRehoZuZZP8rMQySseTaDSrt20m7NgtELV\/UkBOg4HMC2pZ2Je\/0V3s2SePS1n+i6OysH1dcuRGgCiRKdTFfp9smRGVrHz+w3\/GVjrOzQOTHajyRbcpjn2ZI08+sMmWarP8jcfWRMLCcg2ioK0VacHbvReut+HSwePwIDAQAB"
+  "tag": "yo",
+  "publicKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtYsaBr+32rJXbWStvkrXxH16oemMMtS25bLoV2kM1bbukevTXo9J7af7Z3vr8ufoSj8mipwrzXno7bZ3Anz+L45gC+/uySPHNbab9hFEnKDx/zxGL+pPmU5tLkRylqZIpk4e+dqDQlrC2l99hROdL/Z1bg2jUSjbhMaznhe/qV7nwwKwKaX1bdCkZNWn7EqWDX3ZYdsXYNz0b2R9PKlE843FqClVi/wZd1hy8wNen3fatk6fL3Z+SR/7CP8pu8l+vvYdMdIEddqaqYQ/cVqFN3ZXVQM8Z03rGYY5MUypT1t3jbgU3H8xk7qIea1FIK+256YEbPhCxGjTYJFhHPTMlwIDAQAB"
 }
